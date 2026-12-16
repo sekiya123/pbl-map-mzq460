@@ -456,107 +456,78 @@ body {
   border-color: var(--text-primary);
 }
 
-.leaflet-map-box {
+.svg-map-viewport {
   position: relative;
   width: 100%;
-  height: 510px;
-  background: #eef2f6;
-  z-index: 1;
+  background: #fbf8ef;
+  overflow: hidden;
+  user-select: none;
+  touch-action: manipulation;
 }
 
-@media (max-width: 640px) {
-  .leaflet-map-box {
-    height: 390px;
+.illustrated-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.map-zoom-dock {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.zoom-ctrl-btn {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.zoom-ctrl-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.svg-spot-node,
+.svg-road-node {
+  cursor: pointer;
+  transition: opacity 0.2s ease, filter 0.18s ease;
+}
+
+.svg-spot-node:hover,
+.svg-road-node:hover {
+  filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.2));
+}
+
+.svg-node-dimmed {
+  opacity: 0.26;
+}
+
+@keyframes routeDashAnim {
+  to {
+    stroke-dashoffset: -36;
   }
 }
 
-.btn-gps-float {
-  position: absolute;
-  right: 12px;
-  bottom: 24px;
-  z-index: 500;
-  height: 38px;
-  padding: 0 0.85rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-light);
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  box-shadow: var(--shadow-md);
-  color: var(--text-primary);
-  font-size: 0.78rem;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.btn-gps-float:hover {
-  background: #ffffff;
-}
-
-/* カスタムLeafletマーカー（洗練されたドロップ＆ピルデザイン） */
-.custom-map-pin {
-  background: transparent;
-  border: none;
-}
-
-.pin-bubble {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50% 50% 50% 4px;
-  transform: rotate(-45deg);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
-  border: 2.5px solid #ffffff;
-  transition: transform 0.18s ease, opacity 0.2s ease;
-}
-
-.pin-bubble-inner {
-  transform: rotate(45deg);
-  font-size: 15px;
-  line-height: 1;
-}
-
-.pin-selected .pin-bubble {
-  transform: rotate(-45deg) scale(1.22);
-  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.25), 0 8px 18px rgba(15, 23, 42, 0.3);
-}
-
-.pin-dimmed {
-  opacity: 0.28;
-}
-
-.road-badge-pin {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
-  border: 1.5px solid #ffffff;
-  color: #ffffff;
-}
-
-.station-label-pin {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(15, 23, 42, 0.86);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.16);
-  border: 1px solid rgba(255,255,255,0.25);
+.svg-active-route {
+  animation: routeDashAnim 1.1s linear infinite;
 }
 
 /* マップ凡例フッター */

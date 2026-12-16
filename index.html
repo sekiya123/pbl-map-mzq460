@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <title>せたがや・玉川 みんなにやさしい街マップ｜尾山台・等々力・上野毛・九品仏・深沢</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <title>みんなにやさしい街マップ｜等々力駅・尾山台駅周辺エリア</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,8 +20,8 @@
           </svg>
         </div>
         <div class="brand-text-wrap">
-          <span class="brand-eyebrow">SETAGAYA UNIVERSAL MOBILITY MAP</span>
-          <h1 class="brand-title">みんなにやさしい街マップ <span style="font-weight:500;color:var(--text-muted);font-size:0.86em;">尾山台・等々力・世田谷玉川</span></h1>
+          <span class="brand-eyebrow">TODOROKI &amp; OYAMADAI UNIVERSAL MAP</span>
+          <h1 class="brand-title">みんなにやさしい街マップ <span style="font-weight:500;color:var(--text-muted);font-size:0.86em;">等々力駅・尾山台駅周辺</span></h1>
         </div>
       </div>
 
@@ -47,7 +46,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           利用シーン・世代に合わせて情報を最適化
         </h2>
-        <span style="font-size:0.75rem;color:var(--text-muted);">尾山台・等々力・上野毛・九品仏・深沢エリア対応</span>
+        <span style="font-size:0.75rem;color:var(--text-muted);">世田谷区 等々力駅〜尾山台駅エリア</span>
       </div>
 
       <div class="persona-grid" role="group" aria-label="世代別モード切替">
@@ -57,7 +56,7 @@
           </span>
           <span class="persona-meta">
             <span class="persona-name">すべて表示</span>
-            <span class="persona-sub">広域スポット＆道路状況</span>
+            <span class="persona-sub">全スポット＆道の安心情報</span>
           </span>
         </button>
 
@@ -95,19 +94,17 @@
       <div class="persona-context-bar" id="persona-context-bar" aria-live="polite"></div>
     </section>
 
-    <!-- ビュー1：広域マップ探索 -->
-    <section id="view-map" class="view-panel active" aria-label="世田谷広域マップ画面">
+    <!-- ビュー1：等々力駅〜尾山台駅 イラスト街マップ -->
+    <section id="view-map" class="view-panel active" aria-label="街マップ画面">
       <div class="explorer-grid">
         <div id="map-slot-home">
           <div class="map-stage-card" id="shared-map-stage">
-            <!-- エリアクイックジャンプ -->
+            <!-- エリアフォーカス切り替え -->
             <div class="map-stage-header">
-              <div class="area-chips" role="group" aria-label="エリア移動">
-                <button type="button" class="area-chip active" data-area="all">広域全体</button>
-                <button type="button" class="area-chip" data-area="oyamadai">尾山台エリア</button>
-                <button type="button" class="area-chip" data-area="todoroki">等々力エリア</button>
-                <button type="button" class="area-chip" data-area="kaminoge">上野毛・二子玉川</button>
-                <button type="button" class="area-chip" data-area="fukasawa">九品仏・深沢</button>
+              <div class="area-chips" role="group" aria-label="エリア表示切り替え">
+                <button type="button" class="area-chip active" data-area="all">全体（等々力〜尾山台）</button>
+                <button type="button" class="area-chip" data-area="todoroki">等々力駅・渓谷周辺</button>
+                <button type="button" class="area-chip" data-area="oyamadai">尾山台駅・ハッピーロード周辺</button>
               </div>
             </div>
 
@@ -115,34 +112,183 @@
             <div class="layer-bar">
               <div class="layer-pills" role="group" aria-label="表示レイヤー切り替え">
                 <button type="button" class="layer-btn active" data-layer="safeRoutes" aria-pressed="true">
-                  ● フラット推奨道
+                  ● おすすめ安心ルート
                 </button>
                 <button type="button" class="layer-btn active" data-layer="ramps" aria-pressed="true">
-                  ♿ スロープ・EV
+                  ♿ スロープ・EV・ベンチ
                 </button>
                 <button type="button" class="layer-btn active" data-layer="cautions" aria-pressed="true">
-                  ⚠️ 崖線急坂・階段注意
+                  ⚠️ 坂道・階段注意
                 </button>
               </div>
-              <span style="font-size:0.72rem;color:var(--text-muted);">ピンをタップすると詳細を表示</span>
+              <span style="font-size:0.72rem;color:var(--text-muted);">スポットをタップして詳細を表示</span>
             </div>
 
-            <!-- 実地図キャンバス -->
-            <div class="leaflet-map-box" id="setagaya-map" role="region" aria-label="世田谷区 尾山台・等々力・玉川広域インタラクティブマップ">
-              <button type="button" class="btn-gps-float" id="btn-locate-me" title="スマートフォンの現在地を表示">
-                📍 現在地
-              </button>
+            <!-- 親しみやすいイラスト背景 × 洗練ベクターSVGマップ（等々力駅〜尾山台駅） -->
+            <div class="svg-map-viewport">
+              <svg id="neighborhood-svg" class="illustrated-map-svg" viewBox="0 0 920 560" role="region" aria-label="等々力駅・尾山台駅周辺 みんなにやさしい街マップ">
+                <defs>
+                  <linearGradient id="parkFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#dcf5c9"/>
+                    <stop offset="100%" stop-color="#bfe7a5"/>
+                  </linearGradient>
+                  <linearGradient id="riverFill" x1="0" y1="0" x2="0.4" y2="1">
+                    <stop offset="0%" stop-color="#93c5fd"/>
+                    <stop offset="100%" stop-color="#60a5fa"/>
+                  </linearGradient>
+                  <linearGradient id="cliffShade" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#efe6cf" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#fbf8ef" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- ベース背景（あたたかいクリーム色の街並み） -->
+                <rect width="920" height="560" fill="#fbf8ef"/>
+
+                <!-- 街区ブロックのやさしい色分け -->
+                <rect x="40" y="60" width="840" height="365" rx="22" fill="#f7f3e6" opacity="0.55"/>
+
+                <!-- 国分寺崖線（台地から多摩堤通り側へ下る傾斜帯のやさしい陰影） -->
+                <path d="M 20,425 Q 320,408 560,422 T 900,435 L 900,478 Q 560,465 320,450 T 20,468 Z" fill="url(#cliffShade)"/>
+                <path d="M 35,432 Q 320,415 560,428 T 885,440" fill="none" stroke="#d6cbb2" stroke-width="2" stroke-dasharray="6 6"/>
+                <text x="485" y="444" font-size="10.5" font-weight="700" fill="#8c7b5d" letter-spacing="0.06em">〜 国分寺崖線（これより南側は下り坂エリア） 〜</text>
+
+                <!-- 緑地1：等々力渓谷公園（西側中央〜谷沢川沿い） -->
+                <path d="M 162,222 L 325,228 L 340,396 L 155,378 Z" fill="url(#parkFill)" stroke="#9fd683" stroke-width="2" stroke-linejoin="round"/>
+
+                <!-- 緑地2：等々力一丁目公園（南西エリア） -->
+                <rect x="78" y="405" width="175" height="98" rx="24" fill="url(#parkFill)" stroke="#9fd683" stroke-width="2"/>
+                <!-- 公園内の池とベンチ装飾 -->
+                <ellipse cx="132" cy="472" rx="26" ry="12" fill="#bae6fd" opacity="0.85"/>
+                <rect x="195" y="465" width="22" height="8" rx="2" fill="#b45309" opacity="0.7"/>
+
+                <!-- 緑地3：尾山台・キャンパス周辺の緑陰 -->
+                <rect x="548" y="478" width="175" height="62" rx="18" fill="#e6f4dc" stroke="#b9e29f" stroke-width="1.5"/>
+
+                <!-- 谷沢川（等々力渓谷を流れる川） -->
+                <path d="M 268,35 C 262,130 255,215 266,285 C 278,365 298,445 318,545"
+                      fill="none" stroke="url(#riverFill)" stroke-width="24" stroke-linecap="round"/>
+                <path d="M 268,35 C 262,130 255,215 266,285 C 278,365 298,445 318,545"
+                      fill="none" stroke="#e0f2fe" stroke-width="3.5" stroke-dasharray="9 13" stroke-linecap="round"/>
+                <text x="292" y="365" font-size="10.5" font-weight="700" fill="#2563eb" opacity="0.85">谷沢川</text>
+
+                <!-- 主要道路ネットワーク（外枠＋白道路） -->
+                <g stroke="#dfd9c8" stroke-linecap="round" fill="none">
+                  <!-- 目黒通り（上部東西） -->
+                  <line x1="25" y1="108" x2="895" y2="92" stroke-width="26"/>
+                  <!-- 駅南東西連絡道 -->
+                  <line x1="65" y1="246" x2="885" y2="256" stroke-width="20"/>
+                  <!-- 環八通り（中下部東西〜斜め） -->
+                  <line x1="25" y1="382" x2="895" y2="405" stroke-width="26"/>
+                  <!-- 多摩堤通り（南部東西） -->
+                  <line x1="25" y1="518" x2="895" y2="526" stroke-width="22"/>
+                  <!-- 等々力駅前通り（西側南北） -->
+                  <line x1="285" y1="40" x2="245" y2="535" stroke-width="22"/>
+                  <!-- 西側病院通り -->
+                  <line x1="102" y1="85" x2="96" y2="518" stroke-width="18"/>
+                  <!-- 中央連絡通り（等々力〜尾山台間） -->
+                  <line x1="455" y1="55" x2="442" y2="522" stroke-width="20"/>
+                  <!-- ハッピーロード尾山台（尾山台駅から南へ伸びる商店街） -->
+                  <line x1="705" y1="90" x2="662" y2="528" stroke-width="26"/>
+                  <!-- 東側住宅通り -->
+                  <line x1="825" y1="92" x2="808" y2="405" stroke-width="18"/>
+                </g>
+
+                <g stroke="#ffffff" stroke-linecap="round" fill="none">
+                  <line x1="25" y1="108" x2="895" y2="92" stroke-width="20"/>
+                  <line x1="65" y1="246" x2="885" y2="256" stroke-width="14"/>
+                  <line x1="25" y1="382" x2="895" y2="405" stroke-width="20"/>
+                  <line x1="25" y1="518" x2="895" y2="526" stroke-width="16"/>
+                  <line x1="285" y1="40" x2="245" y2="535" stroke-width="16"/>
+                  <line x1="102" y1="85" x2="96" y2="518" stroke-width="13"/>
+                  <line x1="455" y1="55" x2="442" y2="522" stroke-width="14"/>
+                  <line x1="825" y1="92" x2="808" y2="405" stroke-width="13"/>
+                  <line x1="705" y1="90" x2="662" y2="528" stroke-width="20"/>
+                </g>
+
+                <!-- ハッピーロード尾山台（あたたかい石畳カラー舗装表現） -->
+                <line x1="700" y1="202" x2="674" y2="400" stroke="#fef3c7" stroke-width="18" stroke-linecap="round"/>
+                <line x1="700" y1="202" x2="674" y2="400" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 7" opacity="0.55"/>
+
+                <!-- 道路名ラベル -->
+                <text x="145" y="102" font-size="10.5" font-weight="700" fill="#64748b">目黒通り</text>
+                <text x="748" y="92" font-size="10.5" font-weight="700" fill="#64748b">目黒通り</text>
+                <text x="515" y="392" font-size="10.5" font-weight="700" fill="#64748b">環八通り</text>
+                <text x="455" y="516" font-size="10.5" font-weight="700" fill="#64748b">多摩堤通り（多摩川方面）</text>
+                <text x="702" y="366" font-size="10" font-weight="800" fill="#b45309">ハッピーロード尾山台</text>
+
+                <!-- ゴルフ橋（等々力渓谷の木橋モチーフ） -->
+                <g transform="translate(263, 250) rotate(-6)">
+                  <rect x="-24" y="-8" width="48" height="16" rx="4" fill="#c26a1b" stroke="#7c3aed" stroke-opacity="0" />
+                  <rect x="-24" y="-8" width="48" height="16" rx="4" fill="#c26a1b" stroke="#78350f" stroke-width="1.6"/>
+                  <line x1="-14" y1="-8" x2="-14" y2="8" stroke="#fde68a" stroke-width="1.5"/>
+                  <line x1="0" y1="-8" x2="0" y2="8" stroke="#fde68a" stroke-width="1.5"/>
+                  <line x1="14" y1="-8" x2="14" y2="8" stroke="#fde68a" stroke-width="1.5"/>
+                </g>
+
+                <!-- 東急大井町線（等々力駅 ━ 尾山台駅を結ぶ路線イラスト） -->
+                <path d="M 20,176 L 900,204" fill="none" stroke="#fed7aa" stroke-width="11"/>
+                <path d="M 20,176 L 900,204" fill="none" stroke="#ea580c" stroke-width="4"/>
+                <path d="M 20,176 L 900,204" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="7 7"/>
+                <rect x="468" y="178" width="96" height="18" rx="9" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
+                <text x="516" y="191" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">東急大井町線</text>
+
+                <!-- 街路樹・緑のあしらい（元のマップのやさしい雰囲気） -->
+                <g fill="#65a30d" opacity="0.78">
+                  <circle cx="178" cy="252" r="13"/><circle cx="172" cy="348" r="14"/>
+                  <circle cx="316" cy="342" r="13"/><circle cx="105" cy="432" r="13"/>
+                  <circle cx="226" cy="482" r="12"/><circle cx="378" cy="152" r="11"/>
+                  <circle cx="545" cy="148" r="12"/><circle cx="628" cy="156" r="11"/>
+                  <circle cx="765" cy="235" r="12"/><circle cx="848" cy="295" r="13"/>
+                  <circle cx="575" cy="498" r="12"/><circle cx="702" cy="498" r="12"/>
+                </g>
+
+                <!-- 主要交差点の信号機アイコン -->
+                <g transform="translate(281, 104)">
+                  <rect x="-12" y="-5.5" width="24" height="11" rx="5.5" fill="#334155"/>
+                  <circle cx="-6.5" cy="0" r="2.6" fill="#22c55e"/><circle cx="0" cy="0" r="2.6" fill="#eab308"/><circle cx="6.5" cy="0" r="2.6" fill="#ef4444"/>
+                </g>
+                <g transform="translate(446, 391)">
+                  <rect x="-12" y="-5.5" width="24" height="11" rx="5.5" fill="#334155"/>
+                  <circle cx="-6.5" cy="0" r="2.6" fill="#22c55e"/><circle cx="0" cy="0" r="2.6" fill="#eab308"/><circle cx="6.5" cy="0" r="2.6" fill="#ef4444"/>
+                </g>
+                <g transform="translate(674, 398)">
+                  <rect x="-12" y="-5.5" width="24" height="11" rx="5.5" fill="#334155"/>
+                  <circle cx="-6.5" cy="0" r="2.6" fill="#22c55e"/><circle cx="0" cy="0" r="2.6" fill="#eab308"/><circle cx="6.5" cy="0" r="2.6" fill="#ef4444"/>
+                </g>
+
+                <!-- 方位マーク -->
+                <g transform="translate(42, 42)">
+                  <circle cx="0" cy="0" r="17" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+                  <text x="0" y="-21" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">N</text>
+                  <polygon points="0,-11 5.5,8 0,3.5 -5.5,8" fill="#0f766e"/>
+                </g>
+
+                <!-- 動的インタラクティブレイヤー -->
+                <g id="svg-safe-network"></g>
+                <g id="svg-active-route"></g>
+                <g id="svg-road-ramps"></g>
+                <g id="svg-road-cautions"></g>
+                <g id="svg-spots"></g>
+              </svg>
+
+              <!-- ズーム操作ドック -->
+              <div class="map-zoom-dock" aria-label="地図の表示倍率">
+                <button type="button" class="zoom-ctrl-btn" id="btn-zoom-out" title="縮小">−</button>
+                <button type="button" class="zoom-ctrl-btn" id="btn-zoom-reset" title="全体表示に戻す">全体</button>
+                <button type="button" class="zoom-ctrl-btn" id="btn-zoom-in" title="拡大">＋</button>
+              </div>
             </div>
 
             <!-- 凡例 -->
             <div class="map-legend-bar">
-              <span class="legend-chip"><span class="dot-swatch" style="background:#059669"></span>公園・緑道・休憩</span>
+              <span class="legend-chip"><span class="dot-swatch" style="background:#059669"></span>公園・休憩場所</span>
               <span class="legend-chip"><span class="dot-swatch" style="background:#e11d48"></span>子育て支援</span>
-              <span class="legend-chip"><span class="dot-swatch" style="background:#6d28d9"></span>公共・大学拠点</span>
+              <span class="legend-chip"><span class="dot-swatch" style="background:#6d28d9"></span>公共・大学施設</span>
               <span class="legend-chip"><span class="dot-swatch" style="background:#2563eb"></span>医療施設</span>
-              <span class="legend-chip"><span class="dot-swatch" style="background:#ea580c"></span>大井町線各駅</span>
-              <span class="legend-chip"><span class="line-swatch"></span>平坦バリアフリー網</span>
-              <span class="legend-chip"><span class="dot-swatch" style="background:#d97706"></span>国分寺崖線の急坂・階段注意</span>
+              <span class="legend-chip"><span class="dot-swatch" style="background:#ea580c"></span>駅・商店街</span>
+              <span class="legend-chip"><span class="line-swatch" style="background:#f59e0b"></span>おすすめ安心ルート</span>
+              <span class="legend-chip"><span class="dot-swatch" style="background:#d97706"></span>坂道・階段注意</span>
             </div>
           </div>
         </div>
@@ -153,13 +299,13 @@
 
           <div class="directory-card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-              <h2 style="margin:0;font-size:0.9rem;font-weight:800;">地域スポット一覧</h2>
-              <span id="directory-count" class="badge-tag tag-public">16 スポット</span>
+              <h2 style="margin:0;font-size:0.9rem;font-weight:800;">等々力・尾山台スポット一覧</h2>
+              <span id="directory-count" class="badge-tag tag-public">12 スポット</span>
             </div>
 
             <div class="search-box-wrap">
               <svg class="search-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" id="spot-search-input" class="search-field" placeholder="駅名・施設名・設備で検索（例：尾山台、授乳室、エレベーター）" aria-label="スポット検索">
+              <input type="search" id="spot-search-input" class="search-field" placeholder="施設名・設備で検索（例：尾山台、授乳室、ベンチ、トイレ）" aria-label="スポット検索">
             </div>
 
             <div id="directory-list" class="directory-list"></div>
@@ -173,7 +319,7 @@
       <div class="route-hero-card">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;">
           <h2 style="margin:0;font-size:1rem;font-weight:800;">安心して移動できる道・バリアフリールート検索</h2>
-          <span style="font-size:0.77rem;color:var(--text-muted);">国分寺崖線の急勾配や渓谷の階段を避けた平坦ルートを計算します</span>
+          <span style="font-size:0.77rem;color:var(--text-muted);">急な坂道や渓谷の階段を避けた歩きやすいルートを提案します</span>
         </div>
 
         <div class="route-controls-grid">
@@ -196,9 +342,9 @@
       <div id="map-slot-route" style="margin-bottom:1.1rem;"></div>
 
       <div class="surface-card">
-        <h3 style="margin:0 0 0.25rem;font-size:0.95rem;font-weight:800;">世田谷・玉川エリアの坂道・段差・スロープ確認ポイント</h3>
+        <h3 style="margin:0 0 0.25rem;font-size:0.95rem;font-weight:800;">等々力駅〜尾山台駅周辺の坂道・段差・スロープ確認ポイント</h3>
         <p style="margin:0;font-size:0.8rem;color:var(--text-muted);">
-          尾山台〜等々力〜上野毛エリアは多摩川沿いに「国分寺崖線」の急坂が連なっています。カードを押すと地図上で場所を確認できます。
+          カードをクリックすると、イラストマップ上の該当ポイントをハイライト表示します。
         </p>
         <div id="road-points-grid" class="hazard-cards-grid"></div>
       </div>
@@ -208,26 +354,26 @@
     <section id="view-paper" class="view-panel" aria-label="紙マップとQRコード連携画面">
       <div class="print-only-header">
         <h2 style="margin:0;font-size:16pt;color:#0f766e;">みんなにやさしい街マップ（紙×スマホWeb連携シート）</h2>
-        <p style="margin:3px 0 0;font-size:10pt;">QRコードをスマートフォンで読み取ると、尾山台・等々力など世田谷玉川広域マップと坂道回避ルートを確認できます。</p>
+        <p style="margin:3px 0 0;font-size:10pt;">QRコードをスマートフォンで読み取ると、等々力駅・尾山台駅周辺の世代別情報と坂道回避ルートを確認できます。</p>
       </div>
 
       <div class="paper-bridge-grid">
         <!-- 左：地域設置の紙マップ -->
         <div class="surface-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-            <h2 style="margin:0;font-size:0.98rem;font-weight:800;">地域施設に設置する「紙のイラスト街マップ」</h2>
+            <h2 style="margin:0;font-size:0.98rem;font-weight:800;">地域施設に設置する「紙の街マップ」</h2>
             <button type="button" class="btn-outline no-print" id="btn-print-sheet" style="min-height:36px;padding:0.35rem 0.8rem;">
               🖨️ このページをA4印刷
             </button>
           </div>
           <p style="margin:0.45rem 0 0;font-size:0.83rem;color:var(--text-secondary);">
-            地域の窓口や掲示板では親しみやすい<strong>紙のイラストマップ</strong>で全体像をつかみ、尾山台・二子玉川・深沢まで含めた広域検索や坂道回避ナビは<strong>QRコードからWeb版</strong>でシームレスに利用できます。
+            地域の窓口では親しみやすい<strong>紙のマップ</strong>で全体像をつかみ、等々力駅〜尾山台駅周辺の世代別絞り込みや安心ルート案内は<strong>QRコードからWeb版</strong>で確認できます。
           </p>
           <div class="paper-showcase">
             <img src="assets/paper-map.jpg" alt="とどろき みんなにやさしい街マップ 紙マップ">
           </div>
           <div>
-            <strong style="font-size:0.8rem;color:var(--text-primary);">紙マップ設置・配布想定スポット（世田谷区玉川エリア）：</strong>
+            <strong style="font-size:0.8rem;color:var(--text-primary);">紙マップ設置・配布想定スポット（等々力・尾山台エリア）：</strong>
             <div id="placement-spots-list" class="spot-pills-wrap"></div>
           </div>
         </div>
@@ -257,7 +403,7 @@
     <!-- フッター -->
     <footer class="app-footer">
       <strong>ご利用にあたって（大学PBL授業プロトタイプ）</strong><br>
-      本サイトは大学のPBL授業における地域課題解決提案用の試作Webマップです。世田谷区（尾山台・等々力・上野毛・九品仏・深沢・二子玉川周辺）の施設設備および坂道・段差回避ルートは提案モデルを含みます。実際の移動時は現地の案内標識や各施設の最新情報をご確認ください。
+      本サイトは大学のPBL授業における地域課題解決提案用の試作Webマップです。等々力駅・尾山台駅周辺の施設設備および坂道・段差回避ルートはデフォルメした提案モデルを含みます。実際の移動時は現地の案内や各施設の公式情報をご確認ください。
     </footer>
   </main>
 
@@ -266,7 +412,7 @@
     <div class="bottom-dock-inner" role="tablist">
       <button type="button" class="dock-btn active" data-view="map" role="tab" aria-selected="true">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-        <span>広域マップ</span>
+        <span>街マップ</span>
       </button>
       <button type="button" class="dock-btn" data-view="route" role="tab" aria-selected="false">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
@@ -295,7 +441,6 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="qr.js"></script>
   <script src="app.js"></script>
 </body>
