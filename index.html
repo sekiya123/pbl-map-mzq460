@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <title>【授業用試作版】とどろき みんなにやさしい街マップ 〜等々力一丁目・周辺エリア〜</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ヘッダー -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-title-wrap">
+        <div class="brand-badge" aria-hidden="true">🌈</div>
+        <div>
+          <h1 class="brand-title">とどろき みんなにやさしい街マップ</h1>
+          <p class="brand-subtitle">〜等々力一丁目・周辺エリア〜 紙×スマホ連携（PBL授業プロトタイプ）</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-utility" id="btn-font-size" aria-pressed="false" title="文字サイズを大きくする">
+          🔍 文字を大きく
+        </button>
+        <button type="button" class="btn-utility" id="btn-open-qr" title="紙マップとQRコード連携画面を開く">
+          📄 紙マップ・QR
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- 1. 世代・対象別に必要な情報をまとめるセレクター -->
+    <section class="persona-section" aria-label="世代・利用対象別フィルター">
+      <div class="section-heading-row">
+        <h2 class="section-label">① あなたの目的に合わせて情報を切り替え</h2>
+        <span style="font-size:0.77rem;color:var(--text-sub);font-weight:600;">タップするとマップと施設一覧が最適化されます</span>
+      </div>
+      <div class="persona-tabs" role="group" aria-label="世代・対象別モード">
+        <button type="button" class="persona-btn active" data-mode="all" aria-pressed="true">
+          <span class="p-top">🏘️ すべて表示</span>
+          <span class="p-desc">全施設と道の安心情報を一覧表示</span>
+        </button>
+        <button type="button" class="persona-btn" data-mode="parenting" aria-pressed="false">
+          <span class="p-top">👶 子育て世帯</span>
+          <span class="p-desc">授乳室・おむつ台・ベビーカー安心道</span>
+        </button>
+        <button type="button" class="persona-btn" data-mode="senior" aria-pressed="false">
+          <span class="p-top">🧓 高齢者</span>
+          <span class="p-desc">休憩ベンチ・トイレ・坂道を避けた道</span>
+        </button>
+        <button type="button" class="persona-btn" data-mode="disability" aria-pressed="false">
+          <span class="p-top">♿ 障害のある方</span>
+          <span class="p-desc">スロープ・多目的トイレ・段差注意</span>
+        </button>
+      </div>
+      <div class="persona-summary-banner" id="persona-banner" aria-live="polite"></div>
+    </section>
+
+    <!-- ビュー1：スマホインタラクティブマップ＆施設情報 -->
+    <section id="view-map" class="view-panel active" aria-label="スマホマップ画面">
+      <div class="map-workspace">
+        <!-- 左/上：インタラクティブマップスロット -->
+        <div id="map-slot-home">
+          <div class="map-card" id="shared-map-card">
+            <div class="map-toolbar">
+              <div class="layer-toggles" role="group" aria-label="マップ表示レイヤー">
+                <button type="button" class="chip-toggle active" data-layer="safeRoutes" aria-pressed="true">
+                  🧡 おすすめルート
+                </button>
+                <button type="button" class="chip-toggle active" data-layer="ramps" aria-pressed="true">
+                  ♿ スロープ・ベンチ
+                </button>
+                <button type="button" class="chip-toggle active" data-layer="cautions" aria-pressed="true">
+                  ⚠️ 段差・坂道注意
+                </button>
+              </div>
+              <div class="map-zoom-controls" aria-label="地図の拡大縮小">
+                <button type="button" class="zoom-btn" id="zoom-out" aria-label="縮小">−</button>
+                <button type="button" class="zoom-btn" id="zoom-reset" aria-label="標準サイズ" style="font-size:0.74rem;width:auto;padding:0 0.45rem;">100%</button>
+                <button type="button" class="zoom-btn" id="zoom-in" aria-label="拡大">＋</button>
+              </div>
+            </div>
+
+            <div class="map-viewport">
+              <!-- 紙マップのやさしい街並みイラストを再現したインタラクティブSVGマップ -->
+              <svg id="todoroki-svg" class="todoroki-svg" viewBox="0 0 840 530" role="region" aria-label="等々力一丁目・周辺エリア インタラクティブ街マップ">
+                <defs>
+                  <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#93c5fd"/>
+                    <stop offset="100%" stop-color="#60a5fa"/>
+                  </linearGradient>
+                  <linearGradient id="parkGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d9f5c4"/>
+                    <stop offset="100%" stop-color="#bce8a2"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- 背景街区 -->
+                <rect width="840" height="530" fill="#fbf8ee"/>
+
+                <!-- 緑地1：等々力一丁目公園エリア -->
+                <polygon points="52,135 248,155 215,342 36,315" rx="18" fill="url(#parkGrad)" stroke="#9ed682" stroke-width="2"/>
+                <!-- 公園内の池・遊具・ベンチ装飾 -->
+                <ellipse cx="145" cy="278" rx="34" ry="15" fill="#bae6fd" opacity="0.8"/>
+                <rect x="195" y="246" width="22" height="9" rx="2" fill="#b45309" opacity="0.75"/>
+
+                <!-- 緑地2：等々力渓谷公園エリア -->
+                <polygon points="585,180 785,188 805,455 565,375" fill="url(#parkGrad)" stroke="#9ed682" stroke-width="2"/>
+
+                <!-- 谷沢川（等々力渓谷） -->
+                <path d="M 745,75 C 720,165 695,245 715,320 C 735,385 775,435 812,485"
+                      fill="none" stroke="url(#riverGrad)" stroke-width="26" stroke-linecap="round"/>
+                <path d="M 745,75 C 720,165 695,245 715,320 C 735,385 775,435 812,485"
+                      fill="none" stroke="#e0f2fe" stroke-width="4" stroke-dasharray="10 14" stroke-linecap="round"/>
+
+                <!-- 渓谷の木橋 -->
+                <g transform="translate(724, 348) rotate(-25)">
+                  <rect x="-24" y="-8" width="48" height="16" rx="3" fill="#b45309" stroke="#78350f" stroke-width="1.8"/>
+                  <line x1="-16" y1="-8" x2="-16" y2="8" stroke="#fde68a" stroke-width="1.5"/>
+                  <line x1="0" y1="-8" x2="0" y2="8" stroke="#fde68a" stroke-width="1.5"/>
+                  <line x1="16" y1="-8" x2="16" y2="8" stroke="#fde68a" stroke-width="1.5"/>
+                </g>
+
+                <!-- 道路ネットワーク（背景の白い街路） -->
+                <g stroke="#dedad0" stroke-width="24" stroke-linecap="round" fill="none">
+                  <!-- 外周・南北道路 -->
+                  <line x1="68" y1="88" x2="18" y2="395"/>
+                  <line x1="278" y1="82" x2="170" y2="495"/>
+                  <line x1="462" y1="72" x2="432" y2="508"/>
+                  <line x1="615" y1="95" x2="555" y2="498"/>
+                  <!-- 東西道路 -->
+                  <line x1="60" y1="142" x2="768" y2="182"/>
+                  <line x1="242" y1="185" x2="682" y2="232"/>
+                  <line x1="35" y1="322" x2="655" y2="395"/>
+                  <line x1="78" y1="440" x2="735" y2="498"/>
+                </g>
+                <g stroke="#ffffff" stroke-width="18" stroke-linecap="round" fill="none">
+                  <line x1="68" y1="88" x2="18" y2="395"/>
+                  <line x1="278" y1="82" x2="170" y2="495"/>
+                  <line x1="462" y1="72" x2="432" y2="508"/>
+                  <line x1="615" y1="95" x2="555" y2="498"/>
+                  <line x1="60" y1="142" x2="768" y2="182"/>
+                  <line x1="242" y1="185" x2="682" y2="232"/>
+                  <line x1="35" y1="322" x2="655" y2="395"/>
+                  <line x1="78" y1="440" x2="735" y2="498"/>
+                </g>
+                <!-- 中央通り強調 -->
+                <line x1="462" y1="72" x2="432" y2="508" stroke="#eef2f6" stroke-width="20" stroke-linecap="round"/>
+                <line x1="462" y1="72" x2="432" y2="508" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 8"/>
+
+                <!-- 街路樹イラスト装飾 -->
+                <g fill="#65a30d" opacity="0.82">
+                  <circle cx="96" cy="175" r="14"/><circle cx="82" cy="272" r="13"/>
+                  <circle cx="212" cy="182" r="12"/><circle cx="385" cy="222" r="13"/>
+                  <circle cx="515" cy="265" r="12"/><circle cx="645" cy="225" r="15"/>
+                  <circle cx="762" cy="248" r="16"/><circle cx="755" cy="368" r="15"/>
+                  <circle cx="485" cy="422" r="12"/><circle cx="230" cy="462" r="12"/>
+                </g>
+
+                <!-- 信号機アイコン -->
+                <g transform="translate(456, 198)">
+                  <rect x="-13" y="-6" width="26" height="12" rx="6" fill="#374151"/>
+                  <circle cx="-7" cy="0" r="3" fill="#22c55e"/>
+                  <circle cx="0" cy="0" r="3" fill="#eab308"/>
+                  <circle cx="7" cy="0" r="3" fill="#ef4444"/>
+                </g>
+                <g transform="translate(445, 372)">
+                  <rect x="-13" y="-6" width="26" height="12" rx="6" fill="#374151"/>
+                  <circle cx="-7" cy="0" r="3" fill="#22c55e"/>
+                  <circle cx="0" cy="0" r="3" fill="#eab308"/>
+                  <circle cx="7" cy="0" r="3" fill="#ef4444"/>
+                </g>
+                <g transform="translate(436, 468)">
+                  <rect x="-13" y="-6" width="26" height="12" rx="6" fill="#374151"/>
+                  <circle cx="-7" cy="0" r="3" fill="#22c55e"/>
+                  <circle cx="0" cy="0" r="3" fill="#eab308"/>
+                  <circle cx="7" cy="0" r="3" fill="#ef4444"/>
+                </g>
+
+                <!-- 方位記号 -->
+                <g transform="translate(34, 46)">
+                  <circle cx="0" cy="0" r="18" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+                  <text x="0" y="-22" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">N</text>
+                  <polygon points="0,-12 6,9 0,4 -6,9" fill="#1e293b"/>
+                </g>
+
+                <!-- 動的レイヤー：おすすめルート・選択中経路・スロープ・注意箇所・施設ピン -->
+                <g id="svg-safe-network"></g>
+                <g id="svg-active-route"></g>
+                <g id="svg-road-ramps"></g>
+                <g id="svg-road-cautions"></g>
+                <g id="svg-spots"></g>
+              </svg>
+            </div>
+
+            <!-- アイコンの見方（凡例） -->
+            <div class="map-legend" aria-label="アイコンの見方">
+              <span class="legend-item"><span class="legend-dot" style="background:var(--cat-park)"></span>公園・休憩場所</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--cat-parent)"></span>子育て支援</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--cat-medical)"></span>医療・生活施設</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--cat-public)"></span>公共施設</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--road-ramp)"></span>スロープ・安心横断</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--road-warn)"></span>坂道・段差注意</span>
+              <span class="legend-item"><span class="legend-line-safe"></span>おすすめルート（バリアフリー）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右/下：選択スポット詳細＆世代別施設一覧 -->
+        <div class="side-column">
+          <div class="detail-card" id="detail-card-container" aria-live="polite"></div>
+
+          <div class="list-card">
+            <div class="section-heading-row">
+              <h2 class="section-label">📍 施設・居場所を探す</h2>
+              <span id="spot-count-badge" class="cat-pill cat-medical">8件の施設</span>
+            </div>
+            <div class="search-input-wrap">
+              <input type="search" id="spot-search-input" class="search-input" placeholder="キーワード検索（例：授乳室、ベンチ、トイレ、スロープ）" aria-label="施設キーワード検索">
+            </div>
+            <div id="spot-list" class="spot-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ビュー2：安心して移動できる道・バリアフリールート案内 -->
+    <section id="view-route" class="view-panel" aria-label="安心ルート案内画面">
+      <div class="route-planner-box">
+        <div class="section-heading-row">
+          <h2 class="section-label">② 安心して移動できる道・バリアフリールート案内</h2>
+          <span style="font-size:0.78rem;color:var(--text-sub);font-weight:600;">急な坂道や段差のある道を避けたルートを提案します</span>
+        </div>
+        <div class="route-form-grid">
+          <div>
+            <label class="field-label" for="route-from-select">出発する施設</label>
+            <select id="route-from-select" class="select-box"></select>
+          </div>
+          <div>
+            <label class="field-label" for="route-to-select">向かう目的地</label>
+            <select id="route-to-select" class="select-box"></select>
+          </div>
+          <div>
+            <button type="button" class="btn-secondary" id="btn-swap-route" title="出発地と目的地を入れ替える">
+              ⇅ 出発・到着を入替
+            </button>
+          </div>
+        </div>
+        <div id="route-result-container" aria-live="polite"></div>
+      </div>
+
+      <!-- ルートマップ表示スロット -->
+      <div id="map-slot-route" style="margin-bottom:1rem;"></div>
+
+      <!-- 段差・坂道・スロープ詳細一覧 -->
+      <div class="list-card">
+        <h3 class="section-label">🛣️ エリア内のスロープ・坂道・段差チェックポイント一覧</h3>
+        <p style="margin:0.25rem 0 0;font-size:0.82rem;color:var(--text-sub);">
+          カードをタップするとマップ上の該当箇所を拡大確認できます。
+        </p>
+        <div id="road-points-grid" class="road-points-grid"></div>
+      </div>
+    </section>
+
+    <!-- ビュー3：紙とスマートフォンの両方で使える（紙マップ＆QRコード配布シート） -->
+    <section id="view-paper" class="view-panel" aria-label="紙マップとQRコード連携画面">
+      <div class="print-only-header">
+        <h2 style="margin:0;font-size:16pt;color:#164e87;">とどろき みんなにやさしい街マップ（紙×スマホ連携シート）</h2>
+        <p style="margin:3px 0 0;font-size:10pt;">スマートフォンのカメラで下のQRコードを読み取ると、世代別情報・段差回避ルートを確認できます。</p>
+      </div>
+
+      <div class="paper-qr-layout">
+        <!-- 左：地域施設に置く紙マップ本体 -->
+        <div class="paper-preview-card">
+          <div class="section-heading-row">
+            <h2 class="section-label">③ 地域施設に設置する「紙の街マップ」</h2>
+            <button type="button" class="btn-primary no-print" id="btn-print-sheet" style="flex:0 0 auto;min-height:38px;padding:0.4rem 0.85rem;">
+              🖨️ A4配布シートを印刷
+            </button>
+          </div>
+          <p style="margin:0 0 0.5rem;font-size:0.85rem;color:var(--text-sub);">
+            スマートフォンを持たない方や施設でさっと全体を見たい方は<strong>紙のマップ</strong>で、詳しい設備・坂道や段差の回避ルートを知りたい方は<strong>QRコードからスマホ版</strong>で確認できます。
+          </p>
+          <div class="paper-map-frame">
+            <img src="assets/paper-map.jpg" alt="とどろき みんなにやさしい街マップ 〜等々力一丁目・周辺エリア〜 紙マップ" class="paper-map-img">
+          </div>
+          <div>
+            <strong style="font-size:0.84rem;">🏢 紙マップ設置・配布スポット（等々力エリア地域施設）：</strong>
+            <div id="placement-spots-list" class="placement-spots"></div>
+          </div>
+        </div>
+
+        <!-- 右：世代別ダイレクトQRコード一覧 -->
+        <div class="qr-hub-card">
+          <div class="section-heading-row">
+            <h2 class="section-label">📱 スマホ連携QRコード（目的別にワンタップ起動）</h2>
+            <a href="mozoshi-qr-sheet.html" target="_blank" class="btn-primary no-print" style="flex:0 0 auto;text-decoration:none;display:inline-flex;align-items:center;min-height:38px;padding:0.4rem 0.85rem;">
+              ✂️ 模造紙貼り付け用QRを印刷
+            </a>
+          </div>
+          <p style="margin:0.35rem 0 0;font-size:0.84rem;color:var(--text-sub);">
+            紙マップの余白や施設窓口に掲示するQRコードです。読み取るだけで、それぞれの世代に必要な情報に絞り込まれた状態でスマホマップが開きます。
+          </p>
+
+          <div id="qr-cards-grid" class="qr-cards-grid"></div>
+
+          <div class="url-config-box no-print">
+            <label class="field-label" for="qr-base-url">🔗 QRコードのリンク先URL（公開サーバーやLANアドレスに合わせて自動再生成）</label>
+            <input type="url" id="qr-base-url" class="search-input" placeholder="https://example.com/todoroki-map/">
+            <p style="margin:0.35rem 0 0;font-size:0.75rem;color:var(--text-sub);">
+              ※ GitHub Pages や学内Wi-Fi上のURLを入力すると、その場で実機スマホで読み取れるQRコードに切り替わります。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 授業用プロトタイプ免責表示 -->
+    <footer style="margin-top:1.25rem;padding:0.75rem 1rem;border-radius:12px;background:#f4efe2;border:1px solid #dfd7c2;font-size:0.78rem;color:#4b5563;">
+      <strong>ℹ️ ご利用にあたって（授業用プロトタイプ）</strong><br>
+      本Webマップは大学のPBL授業における提案用プロトタイプ（試作版）です。掲載されている施設設備や坂道・段差などのルート情報は試作段階のイメージを含みます。実際にお出かけの際は現地の案内や各施設の公式情報をご確認ください。
+    </footer>
+  </main>
+
+  <!-- 下部ナビゲーション（スマートフォン片手操作対応） -->
+  <nav class="bottom-nav" aria-label="メイン画面切り替え">
+    <div class="bottom-nav-inner" role="tablist">
+      <button type="button" class="nav-tab-btn active" data-view="map" role="tab" aria-selected="true">
+        <span class="nav-icon" aria-hidden="true">🗺️</span>
+        <span>世代別マップ</span>
+      </button>
+      <button type="button" class="nav-tab-btn" data-view="route" role="tab" aria-selected="false">
+        <span class="nav-icon" aria-hidden="true">🧭</span>
+        <span>安心ルート・道情報</span>
+      </button>
+      <button type="button" class="nav-tab-btn" data-view="paper" role="tab" aria-selected="false">
+        <span class="nav-icon" aria-hidden="true">📄</span>
+        <span>紙マップ＆QR</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 公開Web上のQRコード限定アクセスゲート（紙マップのQR経由のみ解除） -->
+  <div class="qr-gate-overlay no-print" id="qr-gate-overlay">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:2.2rem;margin-bottom:0.3rem;">🔒</div>
+      <h2 style="margin:0 0 0.5rem;font-size:1.15rem;color:#164e87;">QRコード専用Webマップです</h2>
+      <p style="margin:0 0 0.9rem;font-size:0.86rem;color:var(--text-sub);">
+        このWebマップは模造紙・配布用の「とどろき みんなにやさしい街マップ」に記載されたQRコードからのみ開くことができます。QRコードを読み取ってください。
+      </p>
+      <form id="qr-gate-form" style="display:flex;gap:0.4rem;">
+        <input type="password" id="qr-gate-input" class="search-input" placeholder="授業用アクセスキー（任意）" aria-label="授業用アクセスキー">
+        <button type="submit" class="btn-primary" style="flex:0 0 auto;">解除</button>
+      </form>
+      <p id="qr-gate-error" style="margin:0.4rem 0 0;font-size:0.78rem;color:#dc2626;display:none;">キーが正しくありません。</p>
+    </div>
+  </div>
+
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

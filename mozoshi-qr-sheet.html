@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>模造紙貼り付け用 QRコード印刷シート｜とどろき みんなにやさしい街マップ</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: #f3efe6;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+
+    /* 画面操作バー（印刷時は非表示） */
+    .control-bar {
+      max-width: 840px;
+      margin: 1rem auto;
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .url-input {
+      flex: 1;
+      min-width: 260px;
+      padding: 0.55rem 0.8rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: monospace;
+    }
+    .btn-print {
+      padding: 0.65rem 1.25rem;
+      border: none;
+      border-radius: 12px;
+      background: #1d70b8;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #155a96; }
+    .warn-note {
+      margin-top: 0.6rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+    .ok-note {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    /* A4印刷シート本体 */
+    .a4-sheet {
+      max-width: 210mm;
+      margin: 0 auto 2rem;
+      background: #ffffff;
+      padding: 12mm;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+    }
+
+    .cut-card {
+      position: relative;
+      border: 2px dashed #64748b;
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .cut-mark {
+      position: absolute;
+      top: -11px;
+      left: 16px;
+      background: #ffffff;
+      padding: 0 6px;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    /* 1. 特大メインカード */
+    .hero-sticker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fefce8 100%);
+      border-radius: 12px;
+      padding: 16px 20px;
+      border: 2.5px solid #38bdf8;
+    }
+    .hero-text { flex: 1; }
+    .hero-badge {
+      display: inline-block;
+      background: #164e87;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #164e87;
+      line-height: 1.3;
+    }
+    .hero-points {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .hero-points li { margin-bottom: 3px; }
+    .hero-qr-wrap {
+      text-align: center;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 12px;
+      border: 2px solid #164e87;
+      flex-shrink: 0;
+    }
+    .hero-qr-box {
+      width: 155px;
+      height: 155px;
+    }
+    .hero-qr-box svg { width: 100%; height: 100%; display: block; }
+
+    /* 2. 世代別カード3枚並び */
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .p-sticker-inner {
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      border: 2px solid;
+    }
+    .p-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .p-sub {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      color: #374151;
+      font-weight: 700;
+      min-height: 34px;
+    }
+    .p-qr-box {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+    .p-qr-box svg { width: 100%; height: 100%; display: block; }
+
+    /* 3. コンパクト貼付シール2枚並び（紙マップ余白用） */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .mini-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #fffdf7;
+    }
+    .mini-qr-box {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      background: #ffffff;
+      padding: 3px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .mini-qr-box svg { width: 100%; height: 100%; display: block; }
+
+    @media (max-width: 680px) {
+      .hero-sticker { flex-direction: column; text-align: center; }
+      .hero-points { text-align: left; }
+      .persona-grid, .mini-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 9mm; }
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .a4-sheet {
+        box-shadow: none;
+        margin: 0;
+        padding: 2mm;
+        max-width: none;
+      }
+      .persona-grid { grid-template-columns: repeat(3, 1fr); }
+      .mini-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-sticker { flex-direction: row; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 印刷設定バー（画面のみ表示） -->
+  <div class="control-bar no-print">
+    <div style="margin-bottom:0.5rem;font-weight:800;color:#164e87;font-size:1.05rem;">
+      ✂️ 模造紙貼り付け用 QRコードステッカー印刷ページ
+    </div>
+    <div class="control-row">
+      <input type="url" id="sheet-url-input" class="url-input" placeholder="https://あなたのID.github.io/pbl-map-xxxxxx/">
+      <button type="button" class="btn-print" onclick="window.print()">🖨️ A4で印刷する</button>
+    </div>
+    <div id="url-status-note" class="warn-note"></div>
+  </div>
+
+  <!-- A4 切り取りシート本体 -->
+  <div class="a4-sheet">
+    <!-- ① メイン大型QRラベル（模造紙の目立つ場所に貼る用） -->
+    <div class="cut-card">
+      <span class="cut-mark">✂️ キリトリ線（模造紙のタイトル横・まとめ枠などにおすすめ）</span>
+      <div class="hero-sticker">
+        <div class="hero-text">
+          <span class="hero-badge">📱 カメラで読み取るだけ（アプリ登録不要）</span>
+          <h1 class="hero-title">スマホで体験！<br>「とどろき みんなにやさしい街マップ」Web版</h1>
+          <ul class="hero-points">
+            <li>子育て世帯・高齢者・障害のある方など<strong>世代別に情報を切り替え！</strong></li>
+            <li>段差や急な坂道を避けた<strong>「安心バリアフリールート」</strong>を案内！</li>
+            <li>紙のマップと連動して、詳しい設備や休憩ベンチがすぐわかる！</li>
+          </ul>
+        </div>
+        <div class="hero-qr-wrap">
+          <div class="hero-qr-box" id="qr-hero"></div>
+          <div style="font-size:11px;font-weight:900;color:#164e87;margin-top:3px;">▲ スマホでスキャン</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 世代別ダイレクトQRラベル × 3枚（模造紙の各パートに貼る用） -->
+    <div class="persona-grid">
+      <div class="cut-card">
+        <span class="cut-mark">✂️ キリトリ</span>
+        <div class="p-sticker-inner" style="background:#fdf2f8;border-color:#d6457a;">
+          <h2 class="p-title" style="color:#b83265;">👶 子育て世帯モード</h2>
+          <p class="p-sub">授乳室・おむつ交換台<br>ベビーカー安心ルート</p>
+          <div class="p-qr-box" id="qr-parenting"></div>
+          <div style="font-size:10.5px;font-weight:800;color:#b83265;margin-top:5px;">子育て情報で開く</div>
+        </div>
+      </div>
+
+      <div class="cut-card">
+        <span class="cut-mark">✂️ キリトリ</span>
+        <div class="p-sticker-inner" style="background:#f0fdf4;border-color:#1f8a4c;">
+          <h2 class="p-title" style="color:#166534;">🧓 高齢者モード（大文字）</h2>
+          <p class="p-sub">休憩ベンチ・トイレ・病院<br>大きな文字で読みやすく表示</p>
+          <div class="p-qr-box" id="qr-senior"></div>
+          <div style="font-size:10.5px;font-weight:800;color:#166534;margin-top:5px;">大きい文字で開く</div>
+        </div>
+      </div>
+
+      <div class="cut-card">
+        <span class="cut-mark">✂️ キリトリ</span>
+        <div class="p-sticker-inner" style="background:#f0fdfa;border-color:#0d8a72;">
+          <h2 class="p-title" style="color:#0f766e;">♿ バリアフリーモード</h2>
+          <p class="p-sub">スロープ・多目的トイレ<br>段差・階段の注意箇所を表示</p>
+          <div class="p-qr-box" id="qr-disability"></div>
+          <div style="font-size:10.5px;font-weight:800;color:#0f766e;margin-top:5px;">バリアフリー情報で開く</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ コンパクトQRシール × 2枚（紙マップ画像の角や小スペースに貼る用） -->
+    <div class="mini-grid">
+      <div class="cut-card">
+        <span class="cut-mark">✂️ ミニラベル（紙マップ角用）</span>
+        <div class="mini-inner">
+          <div class="mini-qr-box" id="qr-mini-all"></div>
+          <div>
+            <div style="font-size:13px;font-weight:900;color:#164e87;">📱 Web版 街マップを開く</div>
+            <div style="font-size:11px;color:#475569;font-weight:700;margin-top:2px;">紙マップの施設詳細や道の状態をスマホで確認できます</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cut-card">
+        <span class="cut-mark">✂️ ミニラベル（ルート案内直結）</span>
+        <div class="mini-inner" style="border-color:#f59e0b;background:#fffbeb;">
+          <div class="mini-qr-box" id="qr-mini-route"></div>
+          <div>
+            <div style="font-size:13px;font-weight:900;color:#b45309;">🧭 安心ルート検索をすぐ試す</div>
+            <div style="font-size:11px;color:#475569;font-weight:700;margin-top:2px;">出発地と目的地を選んで坂道・段差を避けたルートを検索！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="qr.js"></script>
+  <script>
+    (function () {
+      const KEY = 'tdrk2026';
+      const input = document.getElementById('sheet-url-input');
+      const note = document.getElementById('url-status-note');
+
+      // 公開URLを標準セット（どこから開いても模造紙用の本番4G/5G対応QRをそのまま印刷可能）
+      const isPublicHttps = window.location.protocol === 'https:';
+      const baseAuto = window.location.href.split('?')[0].replace(/mozoshi-qr-sheet\.html$/, '');
+      input.value = (isPublicHttps && baseAuto.length <= 95)
+        ? baseAuto
+        : 'https://sekiya123.github.io/pbl-map-mzq460/';
+
+      function updateAll() {
+        const raw = input.value.trim() || 'https://todoroki-map.example.jp/';
+        const base = raw.split('?')[0];
+        const isPublicHttps = base.startsWith('https://') && !base.includes('example.jp');
+
+        if (isPublicHttps) {
+          note.className = 'warn-note ok-note';
+          note.innerHTML = '✅ <strong>公開URLが設定されています！</strong> このまま印刷して模造紙に貼れば、授業中に先生やクラスメイトのスマホ（4G/5G回線）から読み取れます。';
+        } else {
+          note.className = 'warn-note';
+          note.innerHTML = '💡 <strong>模造紙に貼る本番印刷の前に：</strong> 授業の教室で誰のスマホ（4G/5G）からでも読み取れるようにするには、先に <code>publish-github.bat</code> で公開して発行された <code>https://〇〇.github.io/...</code> のURLを上の欄に入力してから印刷してください。';
+        }
+
+        const join = base.includes('?') ? '&' : '?';
+        document.getElementById('qr-hero').innerHTML =
+          window.QRGenerator.createQRSVG(`${base}${join}mode=all&k=${KEY}`, { color: '#164e87', margin: 3 });
+        document.getElementById('qr-parenting').innerHTML =
+          window.QRGenerator.createQRSVG(`${base}${join}mode=parenting&k=${KEY}`, { color: '#9d174d', margin: 3 });
+        document.getElementById('qr-senior').innerHTML =
+          window.QRGenerator.createQRSVG(`${base}${join}mode=senior&large=1&k=${KEY}`, { color: '#14532d', margin: 3 });
+        document.getElementById('qr-disability').innerHTML =
+          window.QRGenerator.createQRSVG(`${base}${join}mode=disability&k=${KEY}`, { color: '#115e59', margin: 3 });
+        document.getElementById('qr-mini-all').innerHTML =
+          window.QRGenerator.createQRSVG(`${base}${join}mode=all&k=${KEY}`, { color: '#164e87', margin: 3 });
+        document.getElementById('qr-mini-route').innerHTML =
+          window.QRGenerator.createQRSVG(`${base}${join}view=route&k=${KEY}`, { color: '#9a3412', margin: 3 });
+      }
+
+      input.addEventListener('input', updateAll);
+      updateAll();
+    })();
+  </script>
+</body>
+</html>
