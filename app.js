@@ -706,18 +706,38 @@
 
     L.control.zoom({ position: 'topright' }).addTo(map);
 
-    // 日本語表記が見やすく洗練されたトーンに調整したOpenStreetMapタイル
-    const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // ローカル(file://)でも公開Web(https://)でも403ブロックされず、日本語地名・階段・地形が鮮明な国土地理院「淡色地図」＋Cartoモダン地図
+    const gsiPaleLayer = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+      maxNativeZoom: 18,
       maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
+      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>'
+    });
 
-    // 彩度を少し抑えてカスタムピンとバリアフリールートが美しく際立つように調整
-    tileLayer.on('tileload', (ev) => {
-      if (ev.tile) {
-        ev.tile.style.filter = 'saturate(0.78) contrast(0.97) brightness(1.02)';
+    const cartoVoyagerLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd',
+      maxNativeZoom: 19,
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap &copy; CARTO'
+    });
+
+    // 標準で見やすいモダン街路地図を表示し、右上ボタンで国土地理院の詳細地形図とも切替可能（エラー時は自動フォールバック）
+    let fallbackTriggered = false;
+    cartoVoyagerLayer.on('tileerror', () => {
+      if (!fallbackTriggered && map) {
+        fallbackTriggered = true;
+        map.removeLayer(cartoVoyagerLayer);
+        gsiPaleLayer.addTo(map);
       }
     });
+    cartoVoyagerLayer.addTo(map);
+    L.control.layers(
+      {
+        'モダン地図（見やすい街路）': cartoVoyagerLayer,
+        '詳細地形・施設地図（国土地理院）': gsiPaleLayer
+      },
+      null,
+      { position: 'topright', collapsed: true }
+    ).addTo(map);
 
     // 東急大井町線 路線ガイドライン
     L.polyline(OIMACHI_LINE_COORDS, {
