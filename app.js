@@ -1,356 +1,575 @@
 /**
- * とどろき みんなにやさしい街マップ 〜等々力一丁目・周辺エリア〜
- * スマートフォン＆紙マップ連携プロトタイプ
+ * せたがや・玉川エリア みんなにやさしい街マップ（尾山台・等々力・上野毛・九品仏・深沢・二子玉川）
+ * 世代別フィルタ × 国分寺崖線・坂道/段差バリアフリーナビ × 紙マップQR連携
  */
 (function () {
   'use strict';
 
-  // 1. 世代・対象別モード定義
+  const QR_ACCESS_KEY = 'tdrk2026';
+  const DEFAULT_PUBLIC_URL = 'https://sekiya123.github.io/pbl-map-mzq460/';
+
+  // エリアプリセット（ワンタップで該当地域へスムーズに移動）
+  const AREAS = {
+    all: { label: '世田谷・玉川広域', center: [35.6085, 139.6475], zoom: 14 },
+    oyamadai: { label: '尾山台', center: [35.6052, 139.6534], zoom: 16 },
+    todoroki: { label: '等々力', center: [35.6075, 139.6478], zoom: 15 },
+    kaminoge: { label: '上野毛・二子玉川', center: [35.6112, 139.6335], zoom: 15 },
+    fukasawa: { label: '九品仏・深沢', center: [35.6102, 139.6592], zoom: 15 }
+  };
+
+  // 世代・対象別モード
   const PERSONAS = {
     all: {
       label: 'すべて表示',
-      title: '子どもから高齢者まで、誰もが安心して暮らせる街マップ',
-      summary: '等々力一丁目・周辺エリアの施設情報と、段差・坂道・スロープなどの道の状態をまとめて確認できます。',
-      color: '#1d70b8'
+      title: '世田谷・玉川地域（尾山台〜等々力〜二子玉川・深沢）総合ガイド',
+      summary: '子育て施設・休憩スポット・医療機関から、国分寺崖線特有の急な坂道や段差を避けるフラットルートまで広域で確認できます。',
+      color: '#0f766e'
     },
     parenting: {
       label: '子育て世帯',
-      title: '👶 子育て世帯向け：ベビーカー移動・授乳室・遊び場ガイド',
-      summary: '授乳室・おむつ交換台のある施設や親子の居場所、ベビーカーで段差を避けて通れるフラットな道を強調表示しています。',
-      color: '#d6457a'
+      title: '子育て世帯モード：授乳室・おむつ交換台・ベビーカー安心ルート',
+      summary: '尾山台・等々力・二子玉川周辺の授乳室やおでかけひろば、ベビーカーで段差や急坂を避けて歩ける商店街・緑道ルートを優先表示しています。',
+      color: '#e11d48'
     },
     senior: {
       label: '高齢者',
-      title: '🧓 高齢者向け：休憩ベンチ・緩やかな道・医療＆公共施設ガイド',
-      summary: '途中にベンチやトイレがある休憩スポット、急な坂道を避けた歩きやすいルート、病院・図書館などを優先表示しています。右上の「文字を大きく」もご利用いただけます。',
-      color: '#1f8a4c'
+      title: '高齢者モード：休憩ベンチ・医療機関・坂道を避けた緩やかな道',
+      summary: '木陰のベンチや多目的トイレのある公園・図書館・総合支所と、国分寺崖線の急坂を避けた歩きやすいルートを優先表示しています。',
+      color: '#059669'
     },
     disability: {
       label: '障害のある方',
-      title: '♿ 障害のある方向け：スロープ・車いす対応トイレ・段差回避ガイド',
-      summary: '車いす対応（だれでも）トイレ、スロープ入口、エレベーター完備施設と、階段・段差・急坂の注意箇所をわかりやすく表示しています。',
-      color: '#0d8a72'
+      title: 'バリアフリーモード：スロープ・だれでもトイレ・エレベーター・段差回避',
+      summary: '駅エレベーター・スロープ改札・車いす対応トイレ完備の施設と、階段・狭幅員・急勾配の注意箇所を強調表示しています。',
+      color: '#0284c7'
     }
   };
 
-  // 2. マップ上の施設データ（添付の紙マップ8施設に完全対応）
+  // 世田谷広域 16施設データ（実座標）
   const SPOTS = [
+    // --- 尾山台エリア ---
     {
-      id: 'park-1chome',
-      name: '等々力一丁目公園',
-      shortSub: 'ベンチ・トイレあり',
-      category: 'park',
-      categoryLabel: '公園・休憩場所',
-      icon: '🌳',
-      x: 170,
-      y: 255,
-      nodeId: 'N_PARK1',
+      id: 'oyamadai-st',
+      name: '尾山台駅（東急大井町線）',
+      area: 'oyamadai',
+      areaLabel: '尾山台',
+      shortSub: 'スロープ改札・商店街直結',
+      category: 'station',
+      categoryLabel: '駅・交通',
+      markerGlyph: '🚉',
+      lat: 35.6069,
+      lng: 139.6540,
+      nodeId: 'N_OYA_ST',
       personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: false,
-      description: '木陰のベンチと多目的トイレがあり、お散歩途中の休憩や子どもの外遊びにぴったりの地域公園です。',
-      features: ['ベンチ多数', '多目的トイレ', 'スロープ入口', '遊具あり', '日陰スペース'],
-      mobilityNote: '南東側入口は段差のない緩やかなスロープになっており、ベビーカー・車いす・シルバーカーのまま入園できます。',
-      hours: '終日開放'
+      description: 'ハッピーロード尾山台に直結する地域の玄関口。上下線ホームそれぞれにスロープ改札と多機能トイレが整備されています。',
+      features: ['スロープ改札', '車いす対応トイレ', '商店街フラット直結', '点字ブロック'],
+      mobilityNote: '改札からハッピーロード尾山台・尾山台図書館方面へは段差のない平坦な道が続いています。',
+      hours: '始発〜終電'
     },
     {
-      id: 'babyroom',
-      name: 'ベビールーム等々力',
-      shortSub: '授乳室・おむつ交換台',
-      category: 'parent',
-      categoryLabel: '子育て支援',
-      icon: '🍼',
-      x: 325,
-      y: 162,
-      nodeId: 'N_BABY',
-      personas: ['parenting'],
+      id: 'happy-road',
+      name: 'ハッピーロード尾山台商店街',
+      area: 'oyamadai',
+      areaLabel: '尾山台',
+      shortSub: '平坦な歩道・歩行者天国時間あり',
+      category: 'shopping',
+      categoryLabel: '商店街・生活',
+      markerGlyph: '🛍️',
+      lat: 35.6048,
+      lng: 139.6531,
+      nodeId: 'N_HAPPY',
+      personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: true,
-      description: '授乳室・おむつ交換台・調乳用のお湯を備えた、赤ちゃん連れでのお出かけ時に頼れる立ち寄りスポットです。',
-      features: ['個室授乳室', 'おむつ交換台', '調乳用温水器', 'ベビーカー入室可', '紙マップ配布あり'],
-      mobilityNote: '前面道路は歩道が平坦で、入口は自動ドア（段差なし）のためベビーカーを押したままスムーズに入れます。',
-      hours: '9:00〜17:00'
-    },
-    {
-      id: 'jidokan',
-      name: '等々力児童館',
-      shortSub: '遊び場・交流の場',
-      category: 'parent',
-      categoryLabel: '子育て支援・交流',
-      icon: '🎠',
-      x: 545,
-      y: 172,
-      nodeId: 'N_JIDO',
-      personas: ['parenting', 'senior'],
-      paperMapPlacement: true,
-      description: '乳幼児から小学生の遊び場としてはもちろん、地域の多世代交流イベントも開かれるあたたかい交流拠点です。',
-      features: ['親子ひろば', '多世代交流イベント', 'おむつ交換・授乳可', 'ベビーカー置場', '紙マップ配布あり'],
-      mobilityNote: '入口横にスロープと手すりがあり、中央通りの信号付き横断歩道から平坦な道でアクセスできます。',
-      hours: '9:30〜18:00（月・祝休）'
+      description: '尾山台駅から環八通りまで南北に伸びる温かい商店街。カラー舗装された平坦な通りで、夕方は歩行者専用時間帯もあり安心です。',
+      features: ['平坦ストレート', '夕方歩行者天国(16-18時)', 'ベビーカー歓迎店多数', '休憩スポット'],
+      mobilityNote: '台地上に位置するため勾配がほとんどなく、ベビーカーやシルバーカー、車いすでも快適に移動できます。',
+      hours: '店舗により異なる（歩行者天国 16:00〜18:00）'
     },
     {
       id: 'library',
-      name: '尾山台図書館',
-      shortSub: '学習・読書スペース',
+      name: '世田谷区立 尾山台図書館・地区会館',
+      area: 'oyamadai',
+      areaLabel: '尾山台',
+      shortSub: 'エレベーター・だれでもトイレ・休憩',
       category: 'public',
       categoryLabel: '公共施設',
-      icon: '📖',
-      x: 345,
-      y: 332,
+      markerGlyph: '📖',
+      lat: 35.6060,
+      lng: 139.6537,
       nodeId: 'N_LIB',
       personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: true,
-      description: '絵本コーナーから大活字本、静かな読書・学習スペースまで揃う地域の図書館。涼み処・休憩場所としても安心です。',
-      features: ['エレベーター完備', '車いす対応トイレ', '大活字本・児童書', '休憩ソファ', '紙マップ配布拠点'],
-      mobilityNote: 'エントランスはスロープ＋自動ドア。館内エレベーターと車いす対応トイレがあり、どなたでも安心して利用できます。',
+      description: '尾山台駅すぐ南にある地域の知と憩いの拠点。絵本コーナー・大活字本・読書席があり、外出時の休憩や涼み処としても頼れます。',
+      features: ['エレベーター完備', '車いす対応トイレ', '児童書・絵本コーナー', '大活字本', '紙マップ配布拠点'],
+      mobilityNote: '入口スロープと自動ドアからエレベーターへ段差ゼロで直結しています。',
       hours: '9:00〜19:00（月曜休館）'
     },
     {
-      id: 'keikoku-park',
-      name: '等々力渓谷公園',
-      shortSub: 'ベンチ・車いす対応トイレ',
-      category: 'park',
-      categoryLabel: '公園・休憩場所',
-      icon: '🌲',
-      x: 706,
-      y: 298,
-      nodeId: 'N_KEIKOKU',
-      personas: ['parenting', 'senior', 'disability'],
-      paperMapPlacement: false,
-      description: '豊かな緑と谷沢川のせせらぎを感じられる自然公園。地上広場にはベンチと車いす対応トイレが整備されています。',
-      features: ['ベンチ・東屋', '車いす対応トイレ', '自然散策', '地上広場スロープ'],
-      mobilityNote: '【ご注意】地上広場まではスロープでアクセス可能ですが、川沿いの渓谷遊歩道へ降りる箇所には階段・急坂があります。',
-      hours: '終日開放'
-    },
-    {
-      id: 'hospital',
-      name: '玉川病院',
-      shortSub: '車いす対応・医療機関',
-      category: 'medical',
-      categoryLabel: '医療・生活施設',
-      icon: '🏥',
-      x: 96,
-      y: 426,
-      nodeId: 'N_HOSP',
-      personas: ['senior', 'disability', 'parenting'],
-      paperMapPlacement: true,
-      description: '地域の総合医療機関。車いす対応エントランスや思いやり乗降スペース、貸出用車いすがあり通院時も安心です。',
-      features: ['車いす完全対応', '屋根付きスロープ', '貸出用車いす', '多目的トイレ', '紙マップ配布拠点'],
-      mobilityNote: '北側の細い坂道を避け、中央通り・尾山台図書館前を経由するバリアフリー推奨ルートを通ると傾斜が緩やかで安心です。',
-      hours: '外来 8:30〜17:00（救急対応あり）'
-    },
-    {
-      id: 'hoikuen',
-      name: '等々力保育園',
-      shortSub: '保育施設・子育て相談',
-      category: 'parent',
-      categoryLabel: '子育て支援',
-      icon: '🧒',
-      x: 292,
-      y: 478,
-      nodeId: 'N_HOIKU',
-      personas: ['parenting'],
-      paperMapPlacement: true,
-      description: '地域の認可保育施設。送迎時にベビーカーがすれ違いやすい歩道ルートに面しており、地域の子育て情報も掲示しています。',
-      features: ['地域子育て掲示板', 'ベビーカー送迎対応', '紙マップ配布あり'],
-      mobilityNote: '園の前の通りは段差が少なく見通しの良い平坦ルートです。',
-      hours: '7:15〜19:15（日曜休）'
-    },
-    {
       id: 'odekake-heart',
-      name: 'おでかけひろば はぁと',
-      shortSub: '親子の居場所',
+      name: 'おでかけひろば（尾山台子育て拠点）',
+      area: 'oyamadai',
+      areaLabel: '尾山台',
+      shortSub: '親子の居場所・授乳・おむつ替え',
       category: 'parent',
       categoryLabel: '子育て支援',
-      icon: '💗',
-      x: 562,
-      y: 482,
+      markerGlyph: '💗',
+      lat: 35.6076,
+      lng: 139.6556,
       nodeId: 'N_HEART',
       personas: ['parenting'],
       paperMapPlacement: true,
-      description: '乳幼児と保護者が気軽に立ち寄ってホッと一息つける親子の居場所。スタッフに子育てのちょっとした相談もできます。',
-      features: ['授乳・おむつ替え可', '子育て相談スタッフ', 'おもちゃ・絵本', 'ベビーカー置場', '紙マップ配布拠点'],
-      mobilityNote: '中央通りの南側交差点からフラットな歩道で到着できます。入口にベビーカー置き場とサポート案内があります。',
+      description: '乳幼児と保護者が気軽に立ち寄ってリフレッシュできる親子の居場所。専門スタッフへの子育て相談や地域情報の収集もできます。',
+      features: ['授乳スペース', 'おむつ交換台', 'ベビーカー置場', '子育て相談', '紙マップ配布拠点'],
+      mobilityNote: '尾山台駅から大井町線沿いの平坦な住宅街ルートで段差なくアクセスできます。',
       hours: '10:00〜16:00'
+    },
+    {
+      id: 'tcu-campus',
+      name: '東京都市大学 世田谷キャンパス周辺',
+      area: 'oyamadai',
+      areaLabel: '尾山台・玉川',
+      shortSub: '地域連携拠点・多摩堤通り側フラット',
+      category: 'public',
+      categoryLabel: '大学・地域拠点',
+      markerGlyph: '🎓',
+      lat: 35.5990,
+      lng: 139.6522,
+      nodeId: 'N_TCU',
+      personas: ['parenting', 'senior', 'disability'],
+      paperMapPlacement: true,
+      description: '地域連携イベントや防災拠点としても機能する大学キャンパス周辺エリア。南側の多摩堤通り沿いは平坦な歩道が続きます。',
+      features: ['バリアフリー校舎', '地域開放イベント', '広域避難場所周辺', '紙マップ提案拠点'],
+      mobilityNote: '【坂道注意】尾山台駅方面からは国分寺崖線の下り坂（寮の坂など）があります。車いす・ベビーカーは勾配の緩やかな迂回ルートやバス利用が安心です。',
+      hours: '施設日程に準ずる'
+    },
+
+    // --- 等々力エリア ---
+    {
+      id: 'todoroki-st',
+      name: '等々力駅（東急大井町線）',
+      area: 'todoroki',
+      areaLabel: '等々力',
+      shortSub: 'スロープ改札・渓谷＆支所最寄り',
+      category: 'station',
+      categoryLabel: '駅・交通',
+      markerGlyph: '🚉',
+      lat: 35.6086,
+      lng: 139.6481,
+      nodeId: 'N_TODO_ST',
+      personas: ['parenting', 'senior', 'disability'],
+      paperMapPlacement: false,
+      description: '玉川総合支所や等々力渓谷への最寄り駅。スロープ通路と多機能トイレを備え、駅前の商店街・支所へフラットに移動できます。',
+      features: ['スロープ通路', '多機能トイレ', '音響案内・点字', 'バス乗継拠点'],
+      mobilityNote: '踏切前後の歩道は幅員に注意が必要ですが、玉川総合支所方面へはフラットにアクセス可能です。',
+      hours: '始発〜終電'
+    },
+    {
+      id: 'tamagawa-office',
+      name: '世田谷区 玉川総合支所（ベビールーム等々力）',
+      area: 'todoroki',
+      areaLabel: '等々力',
+      shortSub: '授乳室・福祉相談・だれでもトイレ',
+      category: 'public',
+      categoryLabel: '公共・子育て・福祉',
+      markerGlyph: '🏛️',
+      lat: 35.6094,
+      lng: 139.6476,
+      nodeId: 'N_OFFICE',
+      personas: ['parenting', 'senior', 'disability'],
+      paperMapPlacement: true,
+      description: 'リニューアルされたユニバーサルデザインの新庁舎。清潔な授乳室（ベビールーム）・おむつ交換台、高齢者・障害福祉窓口、休憩ロビーを完備しています。',
+      features: ['個室授乳室・調乳器', 'おむつ交換台', '大型エレベーター', 'だれでもトイレ', '紙マップ主要配布拠点'],
+      mobilityNote: '等々力駅から徒歩2分。広場から段差ゼロのフラットエントランスで、どなたでも安心して来庁できます。',
+      hours: '8:30〜17:00（区民ロビー・一部施設は土日開館あり）'
+    },
+    {
+      id: 'keikoku-park',
+      name: '等々力渓谷公園（地上広場・日本庭園上）',
+      area: 'todoroki',
+      areaLabel: '等々力',
+      shortSub: 'ベンチ・車いす対応トイレ・緑陰',
+      category: 'park',
+      categoryLabel: '公園・休憩場所',
+      markerGlyph: '🌲',
+      lat: 35.6052,
+      lng: 139.6463,
+      nodeId: 'N_KEIKOKU',
+      personas: ['parenting', 'senior', 'disability'],
+      paperMapPlacement: false,
+      description: '東京23区唯一の渓谷として知られる自然公園。地上部の広場や書院周辺にはベンチと車いす対応トイレがあり、豊かな緑を楽しめます。',
+      features: ['木陰ベンチ', '車いす対応トイレ', '自然散策広場'],
+      mobilityNote: '【階段注意】ゴルフ橋脇など渓谷の川沿いへ降りる箇所は急な階段があります。車いす・ベビーカーの方は地上広場ルートをご利用ください。',
+      hours: '終日開放（日本庭園は時間制限あり）'
+    },
+    {
+      id: 'park-1chome',
+      name: '等々力一丁目公園・周辺憩い広場',
+      area: 'todoroki',
+      areaLabel: '等々力',
+      shortSub: 'ベンチ・トイレ・スロープ入口',
+      category: 'park',
+      categoryLabel: '公園・休憩場所',
+      markerGlyph: '🌳',
+      lat: 35.6015,
+      lng: 139.6476,
+      nodeId: 'N_PARK1',
+      personas: ['parenting', 'senior', 'disability'],
+      paperMapPlacement: false,
+      description: '落ち着いた住宅街にある地域の公園。日当たりの良いベンチやトイレ、遊具があり、多世代のちょっとした一休みに最適です。',
+      features: ['休憩ベンチ', 'トイレあり', 'スロープ入口', '子どもの遊具'],
+      mobilityNote: '公園入口の段差が解消されており、ベビーカーやシルバーカーでもスムーズに入園できます。',
+      hours: '終日開放'
+    },
+    {
+      id: 'jidokan',
+      name: '世田谷区立 等々力児童館・子育てひろば',
+      area: 'todoroki',
+      areaLabel: '等々力・中町',
+      shortSub: '遊び場・多世代交流・授乳可',
+      category: 'parent',
+      categoryLabel: '子育て支援・交流',
+      markerGlyph: '🎠',
+      lat: 35.6132,
+      lng: 139.6498,
+      nodeId: 'N_JIDO',
+      personas: ['parenting', 'senior'],
+      paperMapPlacement: true,
+      description: '乳幼児親子から中高生、地域のシニア世代との交流イベントまで行われる地域の児童館。雨の日の遊び場としても人気です。',
+      features: ['乳幼児専用タイム', '授乳・おむつ交換', 'ベビーカー置場', 'スロープ入口', '紙マップ配布拠点'],
+      mobilityNote: '等々力駅から北側の平坦な台地ルート（中町方面）を通って坂道なしで到着できます。',
+      hours: '9:30〜18:00（月・祝休）'
+    },
+    {
+      id: 'hoikuen',
+      name: '等々力保育園（地域子育て支援）',
+      area: 'todoroki',
+      areaLabel: '等々力',
+      shortSub: '保育施設・地域育児相談',
+      category: 'parent',
+      categoryLabel: '子育て支援',
+      markerGlyph: '🧒',
+      lat: 35.6072,
+      lng: 139.6502,
+      nodeId: 'N_HOIKU',
+      personas: ['parenting'],
+      paperMapPlacement: true,
+      description: '等々力と尾山台の中間エリアに位置する保育施設。周辺の落ち着いた生活道路はベビーカー送迎でも通りやすい平坦区間です。',
+      features: ['地域子育て情報', 'ベビーカー送迎対応', '紙マップ配布拠点'],
+      mobilityNote: '尾山台駅・等々力駅の双方から平坦な道でアクセス可能です。',
+      hours: '7:15〜19:15（日曜休）'
+    },
+
+    // --- 上野毛・瀬田・二子玉川エリア ---
+    {
+      id: 'kaminoge-st',
+      name: '上野毛駅（東急大井町線）',
+      area: 'kaminoge',
+      areaLabel: '上野毛',
+      shortSub: 'エレベーター完備・多機能トイレ',
+      category: 'station',
+      categoryLabel: '駅・交通',
+      markerGlyph: '🚉',
+      lat: 35.6120,
+      lng: 139.6389,
+      nodeId: 'N_KAMI_ST',
+      personas: ['parenting', 'senior', 'disability'],
+      paperMapPlacement: false,
+      description: '安藤忠雄氏設計の大屋根が特徴的な駅舎。エレベーターと幅広改札、多機能トイレが整ったバリアフリー対応駅です。',
+      features: ['エレベーター完備', '多機能トイレ', '屋根付き駅前広場', 'バス停直結'],
+      mobilityNote: 'ホームから地上改札口までエレベーター1本で段差なく移動できます。',
+      hours: '始発〜終電'
+    },
+    {
+      id: 'hospital',
+      name: '日産厚生会 玉川病院',
+      area: 'kaminoge',
+      areaLabel: '瀬田・上野毛',
+      shortSub: '地域中核病院・車いす完全対応',
+      category: 'medical',
+      categoryLabel: '医療・生活施設',
+      markerGlyph: '🏥',
+      lat: 35.6119,
+      lng: 139.6274,
+      nodeId: 'N_HOSP',
+      personas: ['senior', 'disability', 'parenting'],
+      paperMapPlacement: true,
+      description: '世田谷区玉川地域を支える総合病院。屋根付きの思いやり乗降場、手すり付きスロープ、貸出用車いす、院内多目的トイレを完備しています。',
+      features: ['屋根付きスロープ', '貸出用車いす', '多目的トイレ・オストメイト', 'コミュニティバス発着', '紙マップ配布拠点'],
+      mobilityNote: '二子玉川駅・上野毛駅方面からのバス路線も充実しており、正面玄関まで段差ゼロで入れます。',
+      hours: '外来 8:30〜17:00（救急対応あり）'
+    },
+    {
+      id: 'futako-park',
+      name: '世田谷区立 二子玉川公園',
+      area: 'kaminoge',
+      areaLabel: '二子玉川',
+      shortSub: 'エレベーター・授乳室・多摩川眺望ベンチ',
+      category: 'park',
+      categoryLabel: '公園・休憩場所',
+      markerGlyph: '🌿',
+      lat: 35.6104,
+      lng: 139.6310,
+      nodeId: 'N_FUTAKO',
+      personas: ['parenting', 'senior', 'disability'],
+      paperMapPlacement: true,
+      description: 'ユニバーサルデザインを取り入れた広大な区立公園。エレベーターや緩やかなスロープ、ビジターセンター内の授乳室、カフェ、眺望ベンチが揃います。',
+      features: ['エレベーター・スロープ完備', '授乳室・おむつ台', 'だれでもトイレ', '多摩川眺望ベンチ', '紙マップ配布拠点'],
+      mobilityNote: '高低差のある河川敷側へも園内エレベーターと長大な緩勾配スロープで安心して移動できます。',
+      hours: '終日開放（ビジターセンター 8:30〜17:00）'
+    },
+
+    // --- 九品仏・深沢エリア ---
+    {
+      id: 'kuhombutsu-st',
+      name: '九品仏駅・浄真寺参道エリア',
+      area: 'fukasawa',
+      areaLabel: '九品仏',
+      shortSub: 'スロープ改札・緑豊かな平坦参道',
+      category: 'park',
+      categoryLabel: '駅・散策・休憩',
+      markerGlyph: '🍁',
+      lat: 35.6068,
+      lng: 139.6605,
+      nodeId: 'N_KUHO',
+      personas: ['parenting', 'senior', 'disability'],
+      paperMapPlacement: false,
+      description: '尾山台の東隣に位置する緑豊かなエリア。駅前から浄真寺へと続く参道は車の進入が少なく平坦で、木陰のベンチで静かに休憩できます。',
+      features: ['スロープ改札', '歩行者中心の平坦参道', '境内ベンチ・緑陰', '多目的トイレ'],
+      mobilityNote: '尾山台駅から線路沿いに東へ約650m、坂道がまったくないフラットなお散歩コースで結ばれています。',
+      hours: '境内 6:00〜16:30'
+    },
+    {
+      id: 'nomikawa-greenway',
+      name: '深沢・呑川緑道（桜並木フラット遊歩道）',
+      area: 'fukasawa',
+      areaLabel: '深沢',
+      shortSub: '車が入らない平坦遊歩道・ベンチ点在',
+      category: 'park',
+      categoryLabel: '緑道・お散歩コース',
+      markerGlyph: '🌸',
+      lat: 35.6145,
+      lng: 139.6572,
+      nodeId: 'N_FUKASAWA',
+      personas: ['parenting', 'senior', 'disability'],
+      paperMapPlacement: false,
+      description: '深沢エリアを流れる呑川沿いに整備された歩行者専用緑道。自動車を気にせずベビーカーやシニアのウォーキングを楽しめる人気の安心ルートです。',
+      features: ['歩行者専用遊歩道', '休憩ベンチ点在', '桜並木の木陰', '緩やかな勾配'],
+      mobilityNote: '車止めポールはベビーカー・車いすが通過しやすい幅に配慮されている区間が多く、安心して散策できます。',
+      hours: '終日開放'
     }
   ];
 
-  // 3. 道の安心・注意ポイント（段差・坂道・スロープ・休憩ベンチ）
+  // 世田谷・玉川エリアの地形（国分寺崖線など）に基づく道路チェックポイント
   const ROAD_POINTS = [
     {
-      id: 'ramp-park1',
-      name: '一丁目公園 緩やかスロープ入口',
+      id: 'rp-happy-flat',
+      name: 'ハッピーロード尾山台 フラット歩行空間',
+      areaLabel: '尾山台',
       type: 'ramp',
-      typeLabel: 'スロープ（安心）',
-      badgeText: 'スロープ',
-      icon: '♿',
-      x: 238,
-      y: 282,
+      typeLabel: '安心フラット区間',
+      shortBadge: '平坦・安心道',
+      lat: 35.6055,
+      lng: 139.6534,
       personas: ['parenting', 'senior', 'disability'],
-      detail: '歩道との段差が0cmに解消された幅広スロープです。ベビーカーや車いす、シルバーカーでも安心して入園できます。'
+      detail: '段差が極めて少なく路面も滑らかな商店街ストリート。16〜18時は歩行者天国となり、ベビーカーや高齢の方も落ち着いて歩けます。'
     },
     {
-      id: 'ramp-lib',
-      name: '尾山台図書館 フラットスロープ',
+      id: 'rp-office-deck',
+      name: '玉川総合支所 バリアフリーエントランス＆音響信号',
+      areaLabel: '等々力',
       type: 'ramp',
-      typeLabel: 'スロープ・自動ドア',
-      badgeText: 'スロープ',
-      icon: '♿',
-      x: 392,
-      y: 356,
+      typeLabel: 'スロープ・音響信号',
+      shortBadge: 'スロープ・信号',
+      lat: 35.6091,
+      lng: 139.6479,
       personas: ['parenting', 'senior', 'disability'],
-      detail: '手すり付きスロープと自動ドアが連続しており、雨の日でも滑りにくい舗装になっています。'
+      detail: '目黒通り・等々力駅前から総合支所へ段差なしで入れる幅広アプローチ。前面交差点には音響信号も整備されています。'
     },
     {
-      id: 'ramp-hosp',
-      name: '玉川病院 屋根付き乗降スロープ',
+      id: 'rp-kaminoge-ev',
+      name: '上野毛駅 大屋根エレベーター＆バス乗継広場',
+      areaLabel: '上野毛',
       type: 'ramp',
-      typeLabel: 'スロープ・手すり',
-      badgeText: 'スロープ',
-      icon: '♿',
-      x: 172,
-      y: 432,
-      personas: ['senior', 'disability', 'parenting'],
-      detail: '正面玄関前に手すり付きスロープと屋根付きの乗降スペースがあり、車いす貸出にも対応しています。'
+      typeLabel: 'エレベーター・屋根付き',
+      shortBadge: 'EV・屋根あり',
+      lat: 35.6117,
+      lng: 139.6386,
+      personas: ['parenting', 'senior', 'disability'],
+      detail: '雨に濡れずに改札・エレベーター・バス乗り場を移動できるユニバーサルデザイン空間です。'
     },
     {
-      id: 'slope-west',
-      name: '病院北側 やや急な坂道（勾配 約8%）',
-      type: 'slope',
-      typeLabel: '坂道注意（迂回推奨）',
-      badgeText: '坂道注意',
-      icon: '⚠️',
-      x: 146,
-      y: 320,
-      personas: ['senior', 'disability', 'parenting'],
-      detail: '勾配約8%の坂道です。車いす・シルバーカー・ベビーカーの方は、東側（尾山台図書館前）のバリアフリー推奨ルートへの迂回がおすすめです。'
+      id: 'rp-futako-ev',
+      name: '二子玉川公園 立体スロープ＆エレベーター棟',
+      areaLabel: '二子玉川',
+      type: 'ramp',
+      typeLabel: 'エレベーター・スロープ',
+      shortBadge: 'EV・スロープ',
+      lat: 35.6108,
+      lng: 139.6316,
+      personas: ['parenting', 'senior', 'disability'],
+      detail: '堤防上の公園広場と地上道路・河川敷の高低差を解消するエレベーターと緩やかなロングスロープが設置されています。'
     },
     {
-      id: 'slope-keikoku',
-      name: '渓谷西アプローチ 緩やかな坂道（勾配 約6%）',
+      id: 'rp-cliff-oyamadai',
+      name: '国分寺崖線の急坂（尾山台2丁目・寮の坂周辺／勾配9%超）',
+      areaLabel: '尾山台',
       type: 'slope',
-      typeLabel: '坂道注意',
-      badgeText: '坂道',
-      icon: '⚠️',
-      x: 588,
-      y: 248,
+      typeLabel: '急な坂道注意（国分寺崖線）',
+      shortBadge: '急坂注意 9%',
+      lat: 35.6016,
+      lng: 139.6524,
+      personas: ['parenting', 'senior', 'disability'],
+      detail: '台地から多摩川低地（都市大・多摩堤通り方面）へ下る国分寺崖線特有の急勾配区間です。車いすやシルバーカーの方は環八・目黒通り側の緩勾配歩道やバスの利用が安心です。'
+    },
+    {
+      id: 'rp-cliff-meguro',
+      name: '目黒通り 等々力〜玉川間の長い坂道（勾配約6〜7%）',
+      areaLabel: '等々力',
+      type: 'slope',
+      typeLabel: '長い坂道注意',
+      shortBadge: '長い坂道',
+      lat: 35.6042,
+      lng: 139.6442,
       personas: ['senior', 'disability'],
-      detail: '谷沢川に向かって緩やかに下る坂道です。お帰りは上り坂になるため、手前の木陰ベンチで一休みすると安心です。'
+      detail: '歩道幅は確保されていますが長い傾斜が続きます。上り移動の際は途中で一休みできる公園ベンチの活用がおすすめです。'
     },
     {
-      id: 'step-keikoku',
-      name: '等々力渓谷 遊歩道下り階段',
+      id: 'rp-keikoku-stairs',
+      name: '等々力渓谷 ゴルフ橋たもとの渓谷下り階段',
+      areaLabel: '等々力',
       type: 'step',
-      typeLabel: '段差・階段あり',
-      badgeText: '階段注意',
-      icon: '🪜',
-      x: 702,
-      y: 368,
+      typeLabel: '階段・段差あり',
+      shortBadge: '階段あり',
+      lat: 35.6074,
+      lng: 139.6468,
       personas: ['parenting', 'senior', 'disability'],
-      detail: '渓谷の川辺へ降りる箇所は石段・階段になっています。車いす・ベビーカーの方は無理をせず、地上広場エリアでお楽しみください。'
+      detail: '渓谷底の遊歩道へ降りる入口は急な石段・階段になっています。ベビーカー・車いすの方は無理をせず地上の公園広場ルートをご利用ください。'
     },
     {
-      id: 'step-east',
-      name: '東側旧歩道 縁石段差（約3cm）・狭幅員',
+      id: 'rp-kaminoge-cliff',
+      name: '上野毛自然公園・稲荷丸周辺の急階段・急坂',
+      areaLabel: '上野毛',
       type: 'step',
-      typeLabel: '段差・狭幅員注意',
-      badgeText: '段差注意',
-      icon: '⚠️',
-      x: 618,
-      y: 392,
-      personas: ['disability', 'parenting', 'senior'],
-      detail: '歩道幅がやや狭く約3cmの縁石段差があります。西側の中央通り（バリアフリー推奨ルート）を通ると段差なく移動できます。'
-    },
-    {
-      id: 'rest-signal',
-      name: '中央通り 音響信号＆木陰ベンチ',
-      type: 'ramp',
-      typeLabel: '安心横断・休憩ベンチ',
-      badgeText: 'ベンチ・音響信号',
-      icon: '🪑',
-      x: 452,
-      y: 295,
-      personas: ['senior', 'disability', 'parenting'],
-      detail: '青信号の時間がゆとりある設定で音響信号も設置。すぐそばの並木に休憩用ベンチがあり安心です。'
+      typeLabel: '急階段・急坂注意',
+      shortBadge: '急階段注意',
+      lat: 35.6096,
+      lng: 139.6372,
+      personas: ['parenting', 'senior', 'disability'],
+      detail: '崖線沿いに急な階段があります。二子玉川方面へ移動する際は北側の台地ルートまたは二子玉川公園エレベーター経由が安全です。'
     }
   ];
 
-  // 4. バリアフリー経路ネットワーク（ノード＆エッジ：段差・急坂ペナルティ付き）
+  // 広域バリアフリー歩行ネットワーク（実座標ノード＆エッジ）
   const GRAPH_NODES = {
-    N_PARK1: { x: 235, y: 280, label: '等々力一丁目公園スロープ口' },
-    N_BABY: { x: 325, y: 192, label: 'ベビールーム等々力前' },
-    N_JIDO: { x: 545, y: 205, label: '等々力児童館前' },
-    N_LIB: { x: 390, y: 362, label: '尾山台図書館前' },
-    N_KEIKOKU: { x: 655, y: 298, label: '等々力渓谷公園（地上広場口）' },
-    N_HOSP: { x: 155, y: 420, label: '玉川病院スロープ口' },
-    N_HOIKU: { x: 288, y: 425, label: '等々力保育園前' },
-    N_HEART: { x: 535, y: 445, label: 'おでかけひろば はぁと前' },
-
-    // 交差点ノード
-    J_NW: { x: 265, y: 185, label: '一丁目公園北交差点' },
-    J_NC: { x: 458, y: 198, label: '中央通り北交差点（信号あり）' },
-    J_NE: { x: 602, y: 210, label: '児童館東交差点' },
-    J_CW: { x: 220, y: 345, label: '公園南交差点' },
-    J_CC: { x: 445, y: 372, label: '中央通り図書館前交差点（音響信号）' },
-    J_CE: { x: 585, y: 385, label: '渓谷西交差点' },
-    J_SC: { x: 435, y: 442, label: '中央通り南交差点（信号あり）' }
+    N_KUHO:     { lat: 35.6068, lng: 139.6605, label: '九品仏駅前・参道口' },
+    N_FUKASAWA: { lat: 35.6145, lng: 139.6572, label: '深沢・呑川緑道ベンチ広場' },
+    N_HEART:    { lat: 35.6076, lng: 139.6556, label: '尾山台おでかけひろば前' },
+    N_OYA_ST:   { lat: 35.6069, lng: 139.6540, label: '尾山台駅スロープ改札前' },
+    N_LIB:      { lat: 35.6060, lng: 139.6537, label: '尾山台図書館前' },
+    N_HAPPY:    { lat: 35.6048, lng: 139.6531, label: 'ハッピーロード尾山台中央' },
+    N_HAPPY_S:  { lat: 35.6028, lng: 139.6520, label: 'ハッピーロード南（環八交差点）' },
+    N_TCU:      { lat: 35.5990, lng: 139.6522, label: '東京都市大学 世田谷キャンパス前' },
+    N_HOIKU:    { lat: 35.6072, lng: 139.6502, label: '等々力保育園前フラット通り' },
+    N_TODO_ST:  { lat: 35.6086, lng: 139.6481, label: '等々力駅前' },
+    N_OFFICE:   { lat: 35.6094, lng: 139.6476, label: '玉川総合支所バリアフリー広場' },
+    N_JIDO:     { lat: 35.6132, lng: 139.6498, label: '等々力児童館前' },
+    N_KEIKOKU:  { lat: 35.6052, lng: 139.6463, label: '等々力渓谷公園（地上広場口）' },
+    N_PARK1:    { lat: 35.6015, lng: 139.6476, label: '等々力一丁目公園前' },
+    N_KAMI_ST:  { lat: 35.6120, lng: 139.6389, label: '上野毛駅エレベーター口' },
+    N_SETA_FLAT:{ lat: 35.6124, lng: 139.6332, label: '瀬田・上野毛通りフラット歩道' },
+    N_FUTAKO:   { lat: 35.6104, lng: 139.6310, label: '二子玉川公園エレベーター広場' },
+    N_HOSP:     { lat: 35.6119, lng: 139.6274, label: '玉川病院正面スロープ口' }
   };
 
-  // dist: 実距離目安(m), safeCost: バリアフリー優先コスト（急坂・段差ルートは高コストにして自動回避）
-  const GRAPH_EDGES = [
-    { from: 'N_PARK1', to: 'J_NW', dist: 95, safe: true, note: '公園沿いの平坦な並木道' },
-    { from: 'J_NW', to: 'N_BABY', dist: 75, safe: true, note: '段差のない広めの歩道' },
-    { from: 'N_BABY', to: 'J_NC', dist: 120, safe: true, note: '見通しの良い平坦ルート' },
-    { from: 'J_NC', to: 'N_JIDO', dist: 85, safe: true, note: '信号付き横断歩道とスロープ歩道' },
-    { from: 'N_JIDO', to: 'J_NE', dist: 65, safe: true, note: '児童館前の平坦歩道' },
-    { from: 'J_NE', to: 'N_KEIKOKU', dist: 110, safe: true, note: '緩やかな並木アプローチ（スロープ対応）' },
-    { from: 'N_PARK1', to: 'J_CW', dist: 70, safe: true, note: '一丁目公園南スロープ前の平坦路' },
-    { from: 'J_CW', to: 'N_LIB', dist: 150, safe: true, note: 'ベンチのある平坦な通り' },
-    { from: 'N_LIB', to: 'J_CC', dist: 60, safe: true, note: '図書館スロープ前の広い歩道' },
-    { from: 'J_NC', to: 'J_CC', dist: 165, safe: true, note: '中央通りバリアフリー歩道（途中に木陰ベンチ・音響信号）' },
-    { from: 'J_CC', to: 'J_CE', dist: 130, safe: true, note: '信号付き横断歩道から東へ向かう歩道' },
-    { from: 'J_CE', to: 'N_KEIKOKU', dist: 115, safe: true, note: '地上広場スロープ入口へ続く道' },
-    { from: 'J_CW', to: 'N_HOIKU', dist: 105, safe: true, note: '段差の少ない住宅街フラットルート' },
-    { from: 'N_HOIKU', to: 'N_HOSP', dist: 125, safe: true, note: '玉川病院正面スロープへ続く緩やかな道' },
-    { from: 'N_HOIKU', to: 'J_SC', dist: 135, safe: true, note: '保育園前の平坦で明るい歩道' },
-    { from: 'J_CC', to: 'J_SC', dist: 85, safe: true, note: '中央通りの広いフラット歩道' },
-    { from: 'J_SC', to: 'N_HEART', dist: 95, safe: true, note: '親子の居場所へ続く段差なし歩道' },
+  // Haversine 距離計算 (m)
+  function calcDistM(a, b) {
+    const R = 6371000;
+    const toRad = (d) => (d * Math.PI) / 180;
+    const dLat = toRad(b.lat - a.lat);
+    const dLng = toRad(b.lng - a.lng);
+    const s =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return Math.round(2 * R * Math.asin(Math.sqrt(s)));
+  }
 
-    // 注意区間（バリアフリー検索では自動回避されるエッジ）
-    { from: 'J_CW', to: 'N_HOSP', dist: 110, safe: false, caution: '勾配約8%の坂道区間' },
-    { from: 'J_CE', to: 'N_HEART', dist: 95, safe: false, caution: '縁石段差（約3cm）・歩道幅が狭い区間' }
+  const RAW_EDGES = [
+    { from: 'N_KUHO', to: 'N_HEART', safe: true, note: '大井町線沿いの平坦で静かな並木通り' },
+    { from: 'N_KUHO', to: 'N_FUKASAWA', safe: true, note: '九品仏川・呑川緑道へ続くフラットな散策道' },
+    { from: 'N_FUKASAWA', to: 'N_JIDO', safe: true, note: '深沢・中町エリアの平坦な生活歩道（ベンチ点在）' },
+    { from: 'N_HEART', to: 'N_OYA_ST', safe: true, note: '尾山台駅北側の段差なし歩道' },
+    { from: 'N_OYA_ST', to: 'N_LIB', safe: true, note: 'ハッピーロード北側のフラット区間' },
+    { from: 'N_LIB', to: 'N_HAPPY', safe: true, note: 'ハッピーロード尾山台のカラー舗装平坦路' },
+    { from: 'N_HAPPY', to: 'N_HAPPY_S', safe: true, note: '商店街南側の見通しの良い平坦歩道' },
+    { from: 'N_OYA_ST', to: 'N_HOIKU', safe: true, note: '尾山台〜等々力を結ぶ台地上の平坦ルート' },
+    { from: 'N_HOIKU', to: 'N_TODO_ST', safe: true, note: '段差の少ない等々力駅東アプローチ' },
+    { from: 'N_TODO_ST', to: 'N_OFFICE', safe: true, note: '玉川総合支所前のバリアフリー幅広歩道' },
+    { from: 'N_OFFICE', to: 'N_JIDO', safe: true, note: '目黒通り北側・中町台地のフラット歩道' },
+    { from: 'N_TODO_ST', to: 'N_KEIKOKU', safe: true, note: '渓谷階段を避けて地上広場へ入るフラット歩道' },
+    { from: 'N_HAPPY_S', to: 'N_KEIKOKU', safe: true, note: '環八通り歩道（押しボタン・音響信号あり）' },
+    { from: 'N_KEIKOKU', to: 'N_PARK1', safe: true, note: '等々力一丁目の緩やかな住宅街ルート' },
+    { from: 'N_PARK1', to: 'N_TCU', safe: true, note: '等々力一丁目〜都市大方面の比較的緩やかな下り歩道' },
+    { from: 'N_OFFICE', to: 'N_KAMI_ST', safe: true, note: '等々力〜上野毛を結ぶ台地上の平坦歩道' },
+    { from: 'N_KAMI_ST', to: 'N_SETA_FLAT', safe: true, note: '上野毛通り沿いの整備されたフラット歩道' },
+    { from: 'N_SETA_FLAT', to: 'N_FUTAKO', safe: true, note: '二子玉川公園エレベーター棟へ接続する緩やかルート' },
+    { from: 'N_SETA_FLAT', to: 'N_HOSP', safe: true, note: '瀬田エリアから玉川病院スロープ玄関へ続く道' },
+    { from: 'N_FUTAKO', to: 'N_HOSP', safe: true, note: '公園北側から病院乗降場へのバリアフリー歩道' },
+
+    // 国分寺崖線の急坂・階段注意エッジ（バリアフリー探索ではペナルティ回避）
+    { from: 'N_HAPPY_S', to: 'N_TCU', safe: false, note: '⚠️ 国分寺崖線の急坂区間（寮の坂周辺・勾配9%超）' },
+    { from: 'N_KAMI_ST', to: 'N_FUTAKO', safe: false, note: '⚠️ 上野毛崖線沿いの急坂・階段区間' }
   ];
 
-  // QRコード専用アクセスキー（公開サーバー上では、このキーを含むQRコード経由の端末のみロック解除）
-  const QR_ACCESS_KEY = 'tdrk2026';
+  const GRAPH_EDGES = RAW_EDGES.map((e) => ({
+    ...e,
+    dist: calcDistM(GRAPH_NODES[e.from], GRAPH_NODES[e.to])
+  }));
 
-  // 状態管理
+  // 東急大井町線 路線ライン（視覚ガイド用）
+  const OIMACHI_LINE_COORDS = [
+    [35.6115, 139.6266], // 二子玉川方面
+    [35.6120, 139.6389], // 上野毛駅
+    [35.6086, 139.6481], // 等々力駅
+    [35.6069, 139.6540], // 尾山台駅
+    [35.6055, 139.6608]  // 九品仏駅
+  ];
+
+  // アプリ状態
   const state = {
-    activeView: 'map', // 'map' | 'route' | 'paper'
+    activeView: 'map',
+    area: 'all',
     persona: 'all',
-    selectedItemId: 'library',
-    selectedItemType: 'spot', // 'spot' | 'road'
+    selectedType: 'spot',
+    selectedId: 'tamagawa-office',
     searchQuery: '',
-    zoom: 1,
     layers: {
       safeRoutes: true,
       cautions: true,
       ramps: true
     },
-    routeFrom: 'library',
-    routeTo: 'hospital'
+    routeFrom: 'oyamadai-st',
+    routeTo: 'tamagawa-office'
   };
 
-  // URLクエリパラメータからの初期状態復元（紙マップのQRコード読み取り連携！）
+  let map = null;
+  let layerGroupNetwork = null;
+  let layerGroupRoute = null;
+  let layerGroupRamps = null;
+  let layerGroupCautions = null;
+  let layerGroupSpots = null;
+  let userLocationMarker = null;
+
+  // URLクエリパラメータ＆QRキーゲート検証
   function applyURLParams() {
     const params = new URLSearchParams(window.location.search);
-
-    // QRコード専用キーの検証・記憶（一度QRで開いたスマホはホーム画面アプリ化後も利用可能）
     const keyParam = params.get('k');
     if (keyParam === QR_ACCESS_KEY) {
       try { localStorage.setItem('todoroki_qr_unlocked', '1'); } catch (_) {}
     }
 
     const host = window.location.hostname;
-    const isLocalEnv =
+    const isLocal =
       window.location.protocol === 'file:' ||
       host === 'localhost' ||
       host === '127.0.0.1' ||
@@ -358,422 +577,444 @@
       host.startsWith('10.') ||
       host.endsWith('.local');
 
-    let isUnlocked = isLocalEnv || keyParam === QR_ACCESS_KEY;
-    if (!isUnlocked) {
-      try {
-        isUnlocked = localStorage.getItem('todoroki_qr_unlocked') === '1';
-      } catch (_) {}
+    let unlocked = isLocal || keyParam === QR_ACCESS_KEY;
+    if (!unlocked) {
+      try { unlocked = localStorage.getItem('todoroki_qr_unlocked') === '1'; } catch (_) {}
     }
-
     const gateEl = document.getElementById('qr-gate-overlay');
-    if (gateEl && !isUnlocked) {
+    if (gateEl && !unlocked) {
       gateEl.classList.add('locked');
     }
 
     const mode = params.get('mode');
-    if (mode && PERSONAS[mode]) {
-      state.persona = mode;
-    }
+    if (mode && PERSONAS[mode]) state.persona = mode;
+
     if (params.get('large') === '1') {
       document.documentElement.classList.add('large-text');
       const btn = document.getElementById('btn-font-size');
       if (btn) btn.setAttribute('aria-pressed', 'true');
     }
+
     const spotParam = params.get('spot');
     if (spotParam && SPOTS.some((s) => s.id === spotParam)) {
-      state.selectedItemId = spotParam;
-      state.selectedItemType = 'spot';
+      state.selectedType = 'spot';
+      state.selectedId = spotParam;
     }
+
     const viewParam = params.get('view');
     if (viewParam === 'paper' || viewParam === 'route' || viewParam === 'map') {
       state.initialView = viewParam;
     }
   }
 
-  // Dijkstra法による安心バリアフリールート探索
-  function findSafeRoute(fromSpotId, toSpotId) {
-    const fromSpot = SPOTS.find((s) => s.id === fromSpotId);
-    const toSpot = SPOTS.find((s) => s.id === toSpotId);
+  // Dijkstra バリアフリー経路探索
+  function findSafeRoute(fromId, toId) {
+    const fromSpot = SPOTS.find((s) => s.id === fromId);
+    const toSpot = SPOTS.find((s) => s.id === toId);
     if (!fromSpot || !toSpot) return null;
     if (fromSpot.id === toSpot.id) {
       return {
         fromSpot,
         toSpot,
         distance: 0,
-        minutesWalk: 0,
-        minutesSlow: 0,
-        points: [[fromSpot.x, fromSpot.y]],
-        steps: ['出発地と目的地が同じ施設です。'],
-        avoidedCautions: []
+        minWalk: 0,
+        minGentle: 0,
+        coords: [[fromSpot.lat, fromSpot.lng]],
+        steps: ['出発地と目的地に同じ施設が選択されています。']
       };
     }
 
-    const start = fromSpot.nodeId;
-    const goal = toSpot.nodeId;
     const adj = {};
     Object.keys(GRAPH_NODES).forEach((k) => { adj[k] = []; });
-
     GRAPH_EDGES.forEach((e) => {
-      const weight = e.safe ? e.dist : e.dist * 6; // 段差・急坂区間を大きくペナルティ付けして回避
+      const weight = e.safe ? e.dist : e.dist * 4.5; // 国分寺崖線の急坂・階段にペナルティを付与し平坦迂回路を優先
       adj[e.from].push({ to: e.to, weight, edge: e });
       adj[e.to].push({ to: e.from, weight, edge: e });
     });
 
-    const distMap = {};
-    const prevMap = {};
+    const dist = {};
+    const prev = {};
     const prevEdge = {};
     const visited = new Set();
-    Object.keys(GRAPH_NODES).forEach((k) => { distMap[k] = Infinity; });
-    distMap[start] = 0;
+    Object.keys(GRAPH_NODES).forEach((k) => { dist[k] = Infinity; });
+    dist[fromSpot.nodeId] = 0;
 
     while (true) {
       let u = null;
       let best = Infinity;
       for (const k of Object.keys(GRAPH_NODES)) {
-        if (!visited.has(k) && distMap[k] < best) {
-          best = distMap[k];
+        if (!visited.has(k) && dist[k] < best) {
+          best = dist[k];
           u = k;
         }
       }
-      if (!u || u === goal) break;
+      if (!u || u === toSpot.nodeId) break;
       visited.add(u);
       for (const nb of adj[u]) {
-        const alt = distMap[u] + nb.weight;
-        if (alt < distMap[nb.to]) {
-          distMap[nb.to] = alt;
-          prevMap[nb.to] = u;
+        const alt = dist[u] + nb.weight;
+        if (alt < dist[nb.to]) {
+          dist[nb.to] = alt;
+          prev[nb.to] = u;
           prevEdge[nb.to] = nb.edge;
         }
       }
     }
 
-    const nodeSeq = [];
-    const edgeSeq = [];
-    let cur = goal;
+    const nodes = [];
+    const edges = [];
+    let cur = toSpot.nodeId;
     while (cur) {
-      nodeSeq.unshift(cur);
-      if (prevEdge[cur]) edgeSeq.unshift(prevEdge[cur]);
-      cur = prevMap[cur];
+      nodes.unshift(cur);
+      if (prevEdge[cur]) edges.unshift(prevEdge[cur]);
+      cur = prev[cur];
     }
 
-    const totalDist = edgeSeq.reduce((acc, e) => acc + e.dist, 0);
-    const points = [
-      [fromSpot.x, fromSpot.y],
-      ...nodeSeq.map((nid) => [GRAPH_NODES[nid].x, GRAPH_NODES[nid].y]),
-      [toSpot.x, toSpot.y]
+    const totalDist = edges.reduce((sum, e) => sum + e.dist, 0);
+    const coords = [
+      [fromSpot.lat, fromSpot.lng],
+      ...nodes.map((nid) => [GRAPH_NODES[nid].lat, GRAPH_NODES[nid].lng]),
+      [toSpot.lat, toSpot.lng]
     ];
 
-    const steps = [
-      `【出発】${fromSpot.name}（${fromSpot.shortSub}）からスタート`
-    ];
-    edgeSeq.forEach((e, idx) => {
-      const targetNode = GRAPH_NODES[nodeSeq[idx + 1]];
-      steps.push(`${e.note}（約${e.dist}m）を進み、${targetNode.label}へ`);
+    const steps = [`【出発】${fromSpot.name}（${fromSpot.areaLabel}）`];
+    edges.forEach((e, i) => {
+      const nextLabel = GRAPH_NODES[nodes[i + 1]].label;
+      steps.push(`${e.note}（約${e.dist}m）を進み、${nextLabel}へ`);
     });
-    steps.push(`【到着】${toSpot.name}に到着！（${toSpot.mobilityNote}）`);
+    steps.push(`【到着】${toSpot.name}（${toSpot.mobilityNote}）`);
 
     return {
       fromSpot,
       toSpot,
       distance: totalDist,
-      minutesWalk: Math.max(1, Math.round(totalDist / 65)),
-      minutesSlow: Math.max(2, Math.round(totalDist / 45)), // ベビーカー・高齢者・車いす目安
-      points,
+      minWalk: Math.max(1, Math.round(totalDist / 75)),
+      minGentle: Math.max(2, Math.round(totalDist / 50)),
+      coords,
       steps
     };
   }
 
-  // SVGマップ上にバリアフリー推奨網・施設ピン・道路状況マーカーを描画
-  function renderMapSVG() {
-    const safeEdgesGroup = document.getElementById('svg-safe-network');
-    const cautionGroup = document.getElementById('svg-road-cautions');
-    const rampGroup = document.getElementById('svg-road-ramps');
-    const activeRouteGroup = document.getElementById('svg-active-route');
-    const spotsGroup = document.getElementById('svg-spots');
+  // Leaflet マップ初期化
+  function initLeafletMap() {
+    if (!window.L) return;
 
-    // 1) おすすめバリアフリールート網（オレンジ点線）
-    safeEdgesGroup.innerHTML = '';
+    map = L.map('setagaya-map', {
+      center: AREAS.all.center,
+      zoom: AREAS.all.zoom,
+      zoomControl: false
+    });
+
+    L.control.zoom({ position: 'topright' }).addTo(map);
+
+    // 日本語表記が見やすく洗練されたトーンに調整したOpenStreetMapタイル
+    const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // 彩度を少し抑えてカスタムピンとバリアフリールートが美しく際立つように調整
+    tileLayer.on('tileload', (ev) => {
+      if (ev.tile) {
+        ev.tile.style.filter = 'saturate(0.78) contrast(0.97) brightness(1.02)';
+      }
+    });
+
+    // 東急大井町線 路線ガイドライン
+    L.polyline(OIMACHI_LINE_COORDS, {
+      color: '#f97316',
+      weight: 3,
+      opacity: 0.55,
+      dashArray: '6, 6'
+    }).addTo(map);
+
+    layerGroupNetwork = L.layerGroup().addTo(map);
+    layerGroupRoute = L.layerGroup().addTo(map);
+    layerGroupRamps = L.layerGroup().addTo(map);
+    layerGroupCautions = L.layerGroup().addTo(map);
+    layerGroupSpots = L.layerGroup().addTo(map);
+
+    renderMapLayers();
+  }
+
+  // マップ上の全レイヤー描画
+  function renderMapLayers() {
+    if (!map) return;
+
+    layerGroupNetwork.clearLayers();
+    layerGroupRoute.clearLayers();
+    layerGroupRamps.clearLayers();
+    layerGroupCautions.clearLayers();
+    layerGroupSpots.clearLayers();
+
+    // 1) バリアフリー推奨ルート網 ＆ 急坂注意区間ライン
     if (state.layers.safeRoutes) {
       GRAPH_EDGES.forEach((e) => {
-        const a = GRAPH_NODES[e.from];
-        const b = GRAPH_NODES[e.to];
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', a.x);
-        line.setAttribute('y1', a.y);
-        line.setAttribute('x2', b.x);
-        line.setAttribute('y2', b.y);
+        const p1 = [GRAPH_NODES[e.from].lat, GRAPH_NODES[e.from].lng];
+        const p2 = [GRAPH_NODES[e.to].lat, GRAPH_NODES[e.to].lng];
         if (e.safe) {
-          line.setAttribute('stroke', '#f59e0b');
-          line.setAttribute('stroke-width', '4');
-          line.setAttribute('stroke-dasharray', '7 6');
-          line.setAttribute('stroke-linecap', 'round');
-          line.setAttribute('opacity', '0.85');
+          L.polyline([p1, p2], {
+            color: '#0d9488',
+            weight: 4,
+            opacity: 0.62,
+            dashArray: '8, 7'
+          }).addTo(layerGroupNetwork);
         } else if (state.layers.cautions) {
-          line.setAttribute('stroke', '#dc2626');
-          line.setAttribute('stroke-width', '3.5');
-          line.setAttribute('stroke-dasharray', '3 6');
-          line.setAttribute('opacity', '0.65');
-        } else {
-          return;
+          L.polyline([p1, p2], {
+            color: '#dc2626',
+            weight: 4,
+            opacity: 0.65,
+            dashArray: '3, 7'
+          }).addTo(layerGroupNetwork);
         }
-        safeEdgesGroup.appendChild(line);
       });
     }
 
-    // 2) 選択中の安心ルートハイライト描画
-    activeRouteGroup.innerHTML = '';
-    const route = findSafeRoute(state.routeFrom, state.routeTo);
-    if (route && route.points.length > 1 && state.activeView === 'route') {
-      const pts = route.points.map((p) => p.join(',')).join(' ');
-      const glow = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-      glow.setAttribute('points', pts);
-      glow.setAttribute('fill', 'none');
-      glow.setAttribute('stroke', '#fed7aa');
-      glow.setAttribute('stroke-width', '13');
-      glow.setAttribute('stroke-linecap', 'round');
-      glow.setAttribute('stroke-linejoin', 'round');
+    // 2) ルート検索モード時のハイライト経路描画
+    if (state.activeView === 'route') {
+      const route = findSafeRoute(state.routeFrom, state.routeTo);
+      if (route && route.coords.length > 1) {
+        L.polyline(route.coords, {
+          color: '#99f6e4',
+          weight: 12,
+          opacity: 0.85,
+          lineCap: 'round'
+        }).addTo(layerGroupRoute);
 
-      const anim = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-      anim.setAttribute('points', pts);
-      anim.setAttribute('fill', 'none');
-      anim.setAttribute('stroke', '#ea580c');
-      anim.setAttribute('stroke-width', '6');
-      anim.setAttribute('stroke-dasharray', '10 8');
-      anim.setAttribute('stroke-linecap', 'round');
-      anim.setAttribute('stroke-linejoin', 'round');
-      anim.setAttribute('class', 'active-route-line');
+        const mainLine = L.polyline(route.coords, {
+          color: '#0f766e',
+          weight: 5.5,
+          opacity: 0.98,
+          lineCap: 'round'
+        }).addTo(layerGroupRoute);
 
-      activeRouteGroup.appendChild(glow);
-      activeRouteGroup.appendChild(anim);
+        map.fitBounds(mainLine.getBounds(), { padding: [45, 45], maxZoom: 16 });
+      }
     }
 
-    // 3) 段差・坂道・スロープマーカー描画
-    cautionGroup.innerHTML = '';
-    rampGroup.innerHTML = '';
+    // 3) 坂道・段差・スロープポイント
     ROAD_POINTS.forEach((rp) => {
       const isRamp = rp.type === 'ramp';
       if (isRamp && !state.layers.ramps) return;
       if (!isRamp && !state.layers.cautions) return;
 
       const matchesPersona = state.persona === 'all' || rp.personas.includes(state.persona);
-      const isSelected = state.selectedItemType === 'road' && state.selectedItemId === rp.id;
+      const bg = rp.type === 'ramp' ? '#0d9488' : rp.type === 'slope' ? '#d97706' : '#dc2626';
+      const prefix = rp.type === 'ramp' ? '♿' : '⚠️';
 
-      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.setAttribute('class', `road-node${matchesPersona ? '' : ' dimmed'}${isSelected ? ' selected' : ''}`);
-      g.setAttribute('transform', `translate(${rp.x}, ${rp.y})`);
-      g.setAttribute('tabindex', '0');
-      g.setAttribute('role', 'button');
-      g.setAttribute('aria-label', `${rp.name}: ${rp.typeLabel}`);
-
-      const fill = rp.type === 'ramp' ? '#0d8a72' : rp.type === 'slope' ? '#d97706' : '#dc2626';
-      g.innerHTML = `
-        <circle class="road-ring" r="15" fill="${fill}" stroke="#ffffff" stroke-width="2.5"/>
-        <text y="5" text-anchor="middle" font-size="13">${rp.icon}</text>
-        <rect x="-34" y="17" width="68" height="17" rx="6" fill="#ffffff" stroke="${fill}" stroke-width="1.2" opacity="0.96"/>
-        <text y="29" text-anchor="middle" font-size="9.5" font-weight="800" fill="${fill}">${rp.badgeText}</text>
-      `;
-
-      g.addEventListener('click', () => selectItem('road', rp.id));
-      g.addEventListener('keydown', (ev) => {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          ev.preventDefault();
-          selectItem('road', rp.id);
-        }
+      const icon = L.divIcon({
+        className: `custom-map-pin${matchesPersona ? '' : ' pin-dimmed'}`,
+        html: `<div class="road-badge-pin" style="background:${bg};">${prefix} ${rp.shortBadge}</div>`,
+        iconSize: [96, 26],
+        iconAnchor: [48, 13]
       });
 
-      if (isRamp) {
-        rampGroup.appendChild(g);
-      } else {
-        cautionGroup.appendChild(g);
-      }
+      const marker = L.marker([rp.lat, rp.lng], { icon });
+      marker.on('click', () => selectEntity('road', rp.id, false));
+      marker.bindTooltip(`${rp.name}`, { direction: 'top', offset: [0, -10] });
+
+      if (isRamp) marker.addTo(layerGroupRamps);
+      else marker.addTo(layerGroupCautions);
     });
 
-    // 4) 8つの地域施設ピン＆吹き出しラベル描画
-    spotsGroup.innerHTML = '';
-    const catColors = {
-      park: { main: '#1f8a4c', bg: '#f0fdf4' },
-      parent: { main: '#d6457a', bg: '#fdf2f8' },
-      medical: { main: '#1967b2', bg: '#eff6ff' },
-      public: { main: '#6347b5', bg: '#f5f3ff' }
+    // 4) 16の地域施設マーカー
+    const colorByCategory = {
+      park: '#059669',
+      parent: '#e11d48',
+      medical: '#2563eb',
+      public: '#6d28d9',
+      station: '#ea580c',
+      shopping: '#ca8a04'
     };
 
     SPOTS.forEach((spot) => {
       const matchesPersona = state.persona === 'all' || spot.personas.includes(state.persona);
-      const isSelected = state.selectedItemType === 'spot' && state.selectedItemId === spot.id;
-      const col = catColors[spot.category] || catColors.public;
+      const matchesArea = state.area === 'all' || spot.area === state.area;
+      const isSelected = state.selectedType === 'spot' && state.selectedId === spot.id;
+      const dimmed = !(matchesPersona && matchesArea) && !isSelected;
+      const pinColor = colorByCategory[spot.category] || '#0f766e';
 
-      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.setAttribute('class', `spot-node${matchesPersona ? '' : ' dimmed'}${isSelected ? ' selected' : ''}`);
-      g.setAttribute('transform', `translate(${spot.x}, ${spot.y})`);
-      g.setAttribute('tabindex', '0');
-      g.setAttribute('role', 'button');
-      g.setAttribute('aria-label', `${spot.name}（${spot.shortSub}）`);
-
-      const boxW = Math.max(122, spot.name.length * 13 + 30);
-      const halfW = boxW / 2;
-
-      g.innerHTML = `
-        <rect class="spot-ring" x="${-halfW}" y="-46" width="${boxW}" height="36" rx="11"
-          fill="${col.bg}" stroke="${col.main}" stroke-width="${isSelected ? 3.2 : 2}"/>
-        <text x="0" y="-30" text-anchor="middle" font-size="12" font-weight="800" fill="#111827">${spot.icon} ${spot.name}</text>
-        <text x="0" y="-16" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col.main}">（${spot.shortSub}）</text>
-        <circle cx="0" cy="0" r="9.5" fill="${col.main}" stroke="#ffffff" stroke-width="2.5"/>
-      `;
-
-      g.addEventListener('click', () => selectItem('spot', spot.id));
-      g.addEventListener('keydown', (ev) => {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          ev.preventDefault();
-          selectItem('spot', spot.id);
-        }
+      const icon = L.divIcon({
+        className: `custom-map-pin${isSelected ? ' pin-selected' : ''}${dimmed ? ' pin-dimmed' : ''}`,
+        html: `
+          <div class="pin-bubble" style="background:${pinColor};">
+            <span class="pin-bubble-inner">${spot.markerGlyph}</span>
+          </div>
+        `,
+        iconSize: [36, 36],
+        iconAnchor: [18, 34]
       });
 
-      spotsGroup.appendChild(g);
+      const marker = L.marker([spot.lat, spot.lng], {
+        icon,
+        zIndexOffset: isSelected ? 900 : matchesPersona ? 300 : 50
+      });
+      marker.bindTooltip(`<strong>${spot.name}</strong><br><span style="font-size:11px;">${spot.shortSub}</span>`, {
+        direction: 'top',
+        offset: [0, -32]
+      });
+      marker.on('click', () => selectEntity('spot', spot.id, false));
+      marker.addTo(layerGroupSpots);
     });
   }
 
-  function selectItem(type, id) {
-    state.selectedItemType = type;
-    state.selectedItemId = id;
-    renderMapSVG();
-    renderDetailCard();
-    renderSpotList();
+  // スポットまたは道路チェックポイントを選択
+  function selectEntity(type, id, flyToTarget = true) {
+    state.selectedType = type;
+    state.selectedId = id;
+    renderMapLayers();
+    renderInspector();
+    renderDirectory();
+
+    if (flyToTarget && map) {
+      const item = type === 'spot'
+        ? SPOTS.find((s) => s.id === id)
+        : ROAD_POINTS.find((r) => r.id === id);
+      if (item) {
+        map.flyTo([item.lat, item.lng], Math.max(map.getZoom(), 15), { duration: 0.6 });
+      }
+    }
   }
 
-  // 選択中スポットまたは道路ポイントの詳細表示
-  function renderDetailCard() {
-    const container = document.getElementById('detail-card-container');
-    if (state.selectedItemType === 'spot') {
-      const spot = SPOTS.find((s) => s.id === state.selectedItemId) || SPOTS[0];
-      const catClass = `cat-${spot.category}`;
-      const tagsHtml = spot.features.map((f) => `<span class="feature-tag">✓ ${f}</span>`).join('');
+  // 右側：選択施設・道路インスペクターカード描画
+  function renderInspector() {
+    const box = document.getElementById('inspector-container');
+    if (state.selectedType === 'spot') {
+      const spot = SPOTS.find((s) => s.id === state.selectedId) || SPOTS[0];
+      const specsHtml = spot.features.map((f) => `<span class="spec-chip">${f}</span>`).join('');
 
-      container.innerHTML = `
-        <div class="detail-badge-row">
-          <span class="cat-pill ${catClass}">${spot.icon} ${spot.categoryLabel}</span>
-          <span style="font-size:0.76rem;color:var(--text-sub);font-weight:700;">🕒 ${spot.hours}</span>
+      box.innerHTML = `
+        <div class="inspector-top">
+          <span class="badge-tag tag-${spot.category}">${spot.markerGlyph} ${spot.categoryLabel}</span>
+          <span class="area-label-muted">📍 世田谷区・${spot.areaLabel}エリア ｜ ${spot.hours}</span>
         </div>
-        <h3 class="detail-title">${spot.name}</h3>
-        <p class="detail-desc">${spot.description}</p>
-        <div class="feature-tags">${tagsHtml}</div>
-        <div class="mobility-note-box">
-          <strong>🛣️ 道の安心ポイント：</strong><br>${spot.mobilityNote}
+        <h3 class="inspector-title">${spot.name}</h3>
+        <p class="inspector-desc">${spot.description}</p>
+        <div class="spec-chips">${specsHtml}</div>
+        <div class="access-callout">
+          <strong>移動・バリアフリー情報</strong><br>
+          ${spot.mobilityNote}
         </div>
-        <div class="detail-actions">
-          <button type="button" class="btn-primary" id="btn-route-to-here">🧭 ここへの安心ルートを見る</button>
-          <button type="button" class="btn-secondary" id="btn-route-from-here">出発地に設定</button>
+        <div class="action-row">
+          <button type="button" class="btn-solid" id="btn-nav-to">ここへの安心ルートを検索</button>
+          <button type="button" class="btn-outline" id="btn-nav-from">出発地に設定</button>
         </div>
       `;
 
-      document.getElementById('btn-route-to-here').addEventListener('click', () => {
+      document.getElementById('btn-nav-to').addEventListener('click', () => {
         state.routeTo = spot.id;
         if (state.routeFrom === spot.id) {
-          state.routeFrom = spot.id === 'library' ? 'park-1chome' : 'library';
+          state.routeFrom = spot.id === 'oyamadai-st' ? 'todoroki-st' : 'oyamadai-st';
         }
         switchView('route');
       });
 
-      document.getElementById('btn-route-from-here').addEventListener('click', () => {
+      document.getElementById('btn-nav-from').addEventListener('click', () => {
         state.routeFrom = spot.id;
         if (state.routeTo === spot.id) {
-          state.routeTo = spot.id === 'hospital' ? 'library' : 'hospital';
+          state.routeTo = spot.id === 'tamagawa-office' ? 'library' : 'tamagawa-office';
         }
         switchView('route');
       });
     } else {
-      const rp = ROAD_POINTS.find((r) => r.id === state.selectedItemId) || ROAD_POINTS[0];
-      const catClass = `cat-${rp.type}`;
-      container.innerHTML = `
-        <div class="detail-badge-row">
-          <span class="cat-pill ${catClass}">${rp.icon} ${rp.typeLabel}</span>
-          <span style="font-size:0.76rem;color:var(--text-sub);font-weight:700;">移動サポート情報</span>
+      const rp = ROAD_POINTS.find((r) => r.id === state.selectedId) || ROAD_POINTS[0];
+      box.innerHTML = `
+        <div class="inspector-top">
+          <span class="badge-tag tag-${rp.type}">${rp.typeLabel}</span>
+          <span class="area-label-muted">📍 ${rp.areaLabel}エリア 地形・道路ポイント</span>
         </div>
-        <h3 class="detail-title">${rp.name}</h3>
-        <div class="mobility-note-box" style="margin-top:0.5rem;">
+        <h3 class="inspector-title">${rp.name}</h3>
+        <div class="access-callout" style="margin-top:0.6rem;">
           ${rp.detail}
         </div>
-        <p style="font-size:0.8rem;color:var(--text-sub);margin:0;">
-          💡 「安心ルート検索」を使うと、急な坂道や段差のある箇所を自動で避けたルートを確認できます。
+        <p style="margin:0;font-size:0.78rem;color:var(--text-muted);">
+          「安心ルート検索」タブでは、国分寺崖線の急な坂道や階段のある区間を自動で避けたフラットルートを確認できます。
         </p>
       `;
     }
   }
 
-  // 世代フィルタ＆キーワード検索に対応した施設・道情報リスト描画
-  function renderSpotList() {
-    const listEl = document.getElementById('spot-list');
-    const countEl = document.getElementById('spot-count-badge');
+  // 右下：施設ディレクトリ一覧描画
+  function renderDirectory() {
+    const listEl = document.getElementById('directory-list');
+    const countBadge = document.getElementById('directory-count');
     const q = state.searchQuery.trim().toLowerCase();
 
-    const filteredSpots = SPOTS.filter((s) => {
-      const personaMatch = state.persona === 'all' || s.personas.includes(state.persona);
-      const queryMatch = !q ||
+    const filtered = SPOTS.filter((s) => {
+      const matchPersona = state.persona === 'all' || s.personas.includes(state.persona);
+      const matchArea = state.area === 'all' || s.area === state.area;
+      const matchQuery = !q ||
         s.name.toLowerCase().includes(q) ||
+        s.areaLabel.toLowerCase().includes(q) ||
         s.shortSub.toLowerCase().includes(q) ||
         s.features.some((f) => f.toLowerCase().includes(q)) ||
         s.description.toLowerCase().includes(q);
-      return personaMatch && queryMatch;
+      return matchPersona && matchArea && matchQuery;
     });
 
-    countEl.textContent = `${filteredSpots.length}件の施設`;
+    countBadge.textContent = `${filtered.length} スポット`;
 
-    if (filteredSpots.length === 0) {
-      listEl.innerHTML = `<p style="font-size:0.86rem;color:var(--text-sub);padding:0.5rem;">該当する施設が見つかりませんでした。検索語や世代モードを変更してお試しください。</p>`;
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<p style="font-size:0.84rem;color:var(--text-muted);padding:0.6rem;">条件に一致するスポットがありません。エリアまたは世代フィルターを「すべて」に戻してお試しください。</p>`;
       return;
     }
 
-    const bgMap = {
-      park: '#e7f6ed',
-      parent: '#fcebf2',
-      medical: '#e6f0fa',
-      public: '#efeafa'
+    const avatarBg = {
+      park: '#ecfdf5',
+      parent: '#fff1f2',
+      medical: '#eff6ff',
+      public: '#f5f3ff',
+      station: '#fff7ed',
+      shopping: '#fefce8'
     };
 
-    listEl.innerHTML = filteredSpots.map((s) => {
-      const active = state.selectedItemType === 'spot' && state.selectedItemId === s.id;
+    listEl.innerHTML = filtered.map((s) => {
+      const active = state.selectedType === 'spot' && state.selectedId === s.id;
       return `
-        <button type="button" class="spot-list-item${active ? ' active' : ''}" data-spot-id="${s.id}">
-          <span class="spot-icon-circle" style="background:${bgMap[s.category] || '#f3f4f6'}">${s.icon}</span>
-          <div class="spot-item-body">
-            <p class="spot-item-title">${s.name}</p>
-            <p class="spot-item-sub">${s.shortSub} ・ ${s.features.slice(0, 3).join(' / ')}</p>
+        <button type="button" class="dir-item${active ? ' active' : ''}" data-spot-id="${s.id}">
+          <span class="dir-avatar" style="background:${avatarBg[s.category] || '#f1f5f9'}">${s.markerGlyph}</span>
+          <div class="dir-body">
+            <div class="dir-title-row">
+              <p class="dir-name">${s.name}</p>
+              <span class="dir-area-badge">${s.areaLabel}</span>
+            </div>
+            <p class="dir-sub">${s.shortSub} ・ ${s.features.slice(0, 2).join(' / ')}</p>
           </div>
         </button>
       `;
     }).join('');
 
-    listEl.querySelectorAll('.spot-list-item').forEach((btn) => {
+    listEl.querySelectorAll('.dir-item').forEach((btn) => {
       btn.addEventListener('click', () => {
-        selectItem('spot', btn.getAttribute('data-spot-id'));
+        selectEntity('spot', btn.getAttribute('data-spot-id'), true);
       });
     });
   }
 
-  // 世代別バナー更新
-  function renderPersonaBanner() {
-    const info = PERSONAS[state.persona] || PERSONAS.all;
-    const banner = document.getElementById('persona-banner');
-    banner.style.borderLeftColor = info.color;
-    banner.innerHTML = `
+  // 世代コンテキストバー更新
+  function renderPersonaBar() {
+    const p = PERSONAS[state.persona] || PERSONAS.all;
+    const bar = document.getElementById('persona-context-bar');
+    bar.style.borderLeftColor = p.color;
+    bar.innerHTML = `
       <div>
-        <strong>${info.title}</strong>
-        <span>${info.summary}</span>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:2px;">${p.title}</strong>
+        <span>${p.summary}</span>
       </div>
     `;
 
-    document.querySelectorAll('.persona-btn').forEach((btn) => {
+    document.querySelectorAll('.persona-pill').forEach((btn) => {
       const active = btn.getAttribute('data-mode') === state.persona;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
   }
 
-  // 安心ルート検索パネルの描画
+  // ルートプランナー画面描画
   function renderRoutePlanner() {
     const fromSel = document.getElementById('route-from-select');
     const toSel = document.getElementById('route-to-select');
     if (fromSel.options.length === 0) {
-      const opts = SPOTS.map((s) => `<option value="${s.id}">${s.icon} ${s.name}（${s.shortSub}）</option>`).join('');
+      const opts = SPOTS.map((s) => `<option value="${s.id}">[${s.areaLabel}] ${s.name}</option>`).join('');
       fromSel.innerHTML = opts;
       toSel.innerHTML = opts;
     }
@@ -781,107 +1022,107 @@
     toSel.value = state.routeTo;
 
     const route = findSafeRoute(state.routeFrom, state.routeTo);
-    const resBox = document.getElementById('route-result-container');
-    if (!route) return;
+    const out = document.getElementById('route-result-container');
+    if (route) {
+      out.innerHTML = `
+        <div class="route-summary-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+            <strong style="font-size:0.98rem;color:var(--text-primary);">
+              推奨バリアフリールート：${route.fromSpot.name} ➔ ${route.toSpot.name}
+            </strong>
+            <span class="badge-tag tag-ramp">✓ 国分寺崖線の急坂・階段を自動回避</span>
+          </div>
+          <div class="kpi-strip">
+            <span class="kpi-pill">移動距離：約 ${route.distance.toLocaleString()} m</span>
+            <span class="kpi-pill">通常徒歩：約 ${route.minWalk} 分</span>
+            <span class="kpi-pill">ベビーカー・シニア・車いす目安：約 ${route.minGentle} 分</span>
+          </div>
+          <ol class="step-timeline">
+            ${route.steps.map((st) => `<li>${st}</li>`).join('')}
+          </ol>
+        </div>
+      `;
+    }
 
-    resBox.innerHTML = `
-      <div class="route-result-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;">
-          <strong style="font-size:1rem;color:#9a3412;">🧡 おすすめバリアフリールート：${route.fromSpot.name} ➔ ${route.toSpot.name}</strong>
-          <span class="cat-pill cat-ramp">✓ 急坂・段差を自動回避</span>
+    const hazardGrid = document.getElementById('road-points-grid');
+    hazardGrid.innerHTML = ROAD_POINTS.map((rp) => `
+      <div class="hazard-card" data-road-id="${rp.id}">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+          <span class="badge-tag tag-${rp.type}">${rp.typeLabel}</span>
+          <span class="area-label-muted">${rp.areaLabel}</span>
         </div>
-        <div class="route-metrics">
-          <span class="metric-chip">📏 距離：約 ${route.distance} m</span>
-          <span class="metric-chip">🚶 徒歩目安：約 ${route.minutesWalk} 分</span>
-          <span class="metric-chip">👶♿ ゆっくり移動：約 ${route.minutesSlow} 分</span>
-        </div>
-        <ol class="route-steps">
-          ${route.steps.map((st) => `<li>${st}</li>`).join('')}
-        </ol>
-      </div>
-    `;
-
-    // 道路状況カード一覧も描画
-    const roadGrid = document.getElementById('road-points-grid');
-    roadGrid.innerHTML = ROAD_POINTS.map((rp) => `
-      <div class="road-point-card" data-road-id="${rp.id}">
-        <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">
-          <span class="cat-pill cat-${rp.type}">${rp.icon} ${rp.typeLabel}</span>
-        </div>
-        <strong style="display:block;font-size:0.92rem;margin-bottom:0.25rem;">${rp.name}</strong>
-        <p style="margin:0;font-size:0.8rem;color:var(--text-sub);">${rp.detail}</p>
+        <strong style="display:block;font-size:0.9rem;margin-bottom:0.3rem;">${rp.name}</strong>
+        <p style="margin:0;font-size:0.8rem;color:var(--text-secondary);">${rp.detail}</p>
       </div>
     `).join('');
 
-    roadGrid.querySelectorAll('.road-point-card').forEach((card) => {
+    hazardGrid.querySelectorAll('.hazard-card').forEach((card) => {
       card.addEventListener('click', () => {
         const rid = card.getAttribute('data-road-id');
         switchView('map');
-        selectItem('road', rid);
+        selectEntity('road', rid, true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
   }
 
-  // 紙マップ＆QRコード連携セクションの描画
+  // 紙マップ＆QRコード画面描画
   function renderPaperAndQR() {
     const input = document.getElementById('qr-base-url');
     if (!input.value) {
       const isPublicHttps = window.location.protocol === 'https:';
       const cleanUrl = window.location.href.split('?')[0].split('#')[0];
-      input.value = (isPublicHttps && cleanUrl.length <= 95)
-        ? cleanUrl
-        : 'https://sekiya123.github.io/pbl-map-mzq460/';
+      input.value = (isPublicHttps && cleanUrl.length <= 95) ? cleanUrl : DEFAULT_PUBLIC_URL;
     }
-    const base = input.value.trim() || 'https://todoroki-map.example.jp/';
+    const base = input.value.trim() || DEFAULT_PUBLIC_URL;
     const joinChar = base.includes('?') ? '&' : '?';
 
     const qrItems = [
       {
-        title: '① 総合デジタルマップ',
-        caption: 'すべての施設・バリアフリー道を表示',
+        title: '① 広域総合マップ',
+        caption: '尾山台〜等々力〜二子玉川・深沢',
         query: `${joinChar}mode=all&k=${QR_ACCESS_KEY}`,
         mode: 'all',
         large: false,
-        color: '#164e87'
+        color: '#0f172a'
       },
       {
-        title: '② 子育て世帯向けQR',
-        caption: '授乳室・おむつ台・ベビーカー道',
+        title: '② 子育て世帯モード',
+        caption: '授乳室・おむつ台・平坦ルート',
         query: `${joinChar}mode=parenting&k=${QR_ACCESS_KEY}`,
         mode: 'parenting',
         large: false,
-        color: '#b83265'
+        color: '#be123c'
       },
       {
-        title: '③ 高齢者向け（大文字）QR',
-        caption: 'ベンチ・休憩所・大きな文字で表示',
+        title: '③ 高齢者モード（大文字）',
+        caption: '休憩ベンチ・急坂回避・拡大文字',
         query: `${joinChar}mode=senior&large=1&k=${QR_ACCESS_KEY}`,
         mode: 'senior',
         large: true,
-        color: '#166534'
+        color: '#047857'
       },
       {
-        title: '④ 車いす・障害のある方向けQR',
-        caption: 'スロープ・多目的トイレ・段差回避',
+        title: '④ バリアフリーモード',
+        caption: 'スロープ・EV・多目的トイレ',
         query: `${joinChar}mode=disability&k=${QR_ACCESS_KEY}`,
         mode: 'disability',
         large: false,
-        color: '#0f766e'
+        color: '#0369a1'
       }
     ];
 
     const grid = document.getElementById('qr-cards-grid');
     grid.innerHTML = qrItems.map((item, idx) => {
-      const targetUrl = `${base}${item.query}`;
-      const svg = window.QRGenerator.createQRSVG(targetUrl, { color: item.color, margin: 3 });
+      const url = `${base}${item.query}`;
+      const svg = window.QRGenerator.createQRSVG(url, { color: item.color, margin: 3 });
       return `
-        <div class="qr-item-card">
-          <p class="qr-item-title" style="color:${item.color}">${item.title}</p>
-          <div class="qr-svg-box">${svg}</div>
-          <p class="qr-item-caption">${item.caption}</p>
-          <button type="button" class="btn-secondary no-print" style="min-height:34px;padding:0.25rem 0.65rem;font-size:0.76rem;" data-qr-idx="${idx}">
-            スマホ画面を試す ➔
+        <div class="qr-tile">
+          <strong style="font-size:0.86rem;color:${item.color};">${item.title}</strong>
+          <div class="qr-frame">${svg}</div>
+          <span style="font-size:0.74rem;color:var(--text-muted);">${item.caption}</span>
+          <button type="button" class="btn-outline no-print" style="min-height:32px;padding:0.2rem 0.65rem;font-size:0.74rem;" data-qr-idx="${idx}">
+            このモードでプレビュー
           </button>
         </div>
       `;
@@ -895,65 +1136,125 @@
           document.documentElement.classList.add('large-text');
           document.getElementById('btn-font-size').setAttribute('aria-pressed', 'true');
         }
-        renderPersonaBanner();
-        renderMapSVG();
-        renderSpotList();
+        renderPersonaBar();
+        renderDirectory();
         switchView('map');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
 
-    // 紙マップ設置施設バッジ描画
     const placementEl = document.getElementById('placement-spots-list');
     placementEl.innerHTML = SPOTS.filter((s) => s.paperMapPlacement)
-      .map((s) => `<span class="placement-badge">${s.icon} ${s.name}</span>`)
+      .map((s) => `<span class="spot-mini-pill">${s.markerGlyph} ${s.name}</span>`)
       .join('');
   }
 
-  // ビュー切り替え（スマホマップ / 安心ルート検索 / 紙マップ＆QR）
+  // ビュー切り替え
   function switchView(viewName) {
     state.activeView = viewName;
     document.querySelectorAll('.view-panel').forEach((el) => {
       el.classList.toggle('active', el.id === `view-${viewName}`);
     });
-    document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+    document.querySelectorAll('.dock-btn').forEach((btn) => {
       const active = btn.getAttribute('data-view') === viewName;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
 
-    // ルート検索画面でも同じインタラクティブマップを上部に共有表示できるようマウント移動
-    const mapCard = document.getElementById('shared-map-card');
-    const slotMap = document.getElementById('map-slot-home');
+    const mapStage = document.getElementById('shared-map-stage');
+    const slotHome = document.getElementById('map-slot-home');
     const slotRoute = document.getElementById('map-slot-route');
+
     if (viewName === 'route') {
-      slotRoute.appendChild(mapCard);
+      slotRoute.appendChild(mapStage);
       renderRoutePlanner();
     } else if (viewName === 'map') {
-      slotMap.appendChild(mapCard);
+      slotHome.appendChild(mapStage);
     } else if (viewName === 'paper') {
       renderPaperAndQR();
     }
-    renderMapSVG();
+
+    if (map) {
+      setTimeout(() => {
+        map.invalidateSize();
+        renderMapLayers();
+      }, 60);
+    }
   }
 
-  // イベント初期化
   function initEvents() {
-    // 世代タブ切り替え
-    document.querySelectorAll('.persona-btn').forEach((btn) => {
+    // 世代ピル切替
+    document.querySelectorAll('.persona-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.persona = btn.getAttribute('data-mode');
-        renderPersonaBanner();
-        renderMapSVG();
-        renderSpotList();
+        renderPersonaBar();
+        renderMapLayers();
+        renderDirectory();
       });
     });
 
-    // 文字サイズ切り替え（高齢者・弱視の方への配慮）
+    // エリアジャンプチップ（広域 / 尾山台 / 等々力 / 上野毛・二子玉川 / 九品仏・深沢）
+    document.querySelectorAll('.area-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const areaKey = chip.getAttribute('data-area');
+        state.area = areaKey;
+        document.querySelectorAll('.area-chip').forEach((c) => {
+          c.classList.toggle('active', c.getAttribute('data-area') === areaKey);
+        });
+        const cfg = AREAS[areaKey] || AREAS.all;
+        if (map) {
+          map.flyTo(cfg.center, cfg.zoom, { duration: 0.65 });
+        }
+        renderMapLayers();
+        renderDirectory();
+      });
+    });
+
+    // レイヤートグル
+    document.querySelectorAll('.layer-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-layer');
+        state.layers[key] = !state.layers[key];
+        btn.classList.toggle('active', state.layers[key]);
+        btn.setAttribute('aria-pressed', state.layers[key] ? 'true' : 'false');
+        renderMapLayers();
+      });
+    });
+
+    // 現在地ボタン（GPS）
+    const gpsBtn = document.getElementById('btn-locate-me');
+    if (gpsBtn) {
+      gpsBtn.addEventListener('click', () => {
+        if (!navigator.geolocation || !map) return;
+        gpsBtn.textContent = '測位中...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            gpsBtn.textContent = '📍 現在地';
+            const latlng = [pos.coords.latitude, pos.coords.longitude];
+            if (userLocationMarker) map.removeLayer(userLocationMarker);
+            userLocationMarker = L.circleMarker(latlng, {
+              radius: 9,
+              fillColor: '#2563eb',
+              color: '#ffffff',
+              weight: 3,
+              fillOpacity: 0.95
+            }).addTo(map).bindPopup('あなたの現在地').openPopup();
+            map.flyTo(latlng, 16);
+          },
+          () => {
+            gpsBtn.textContent = '📍 現在地';
+            alert('現在地を取得できませんでした。端末の位置情報設定をご確認ください。');
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      });
+    }
+
+    // 文字サイズ変更
     const fontBtn = document.getElementById('btn-font-size');
     fontBtn.addEventListener('click', () => {
-      const isLarge = document.documentElement.classList.toggle('large-text');
-      fontBtn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+      const large = document.documentElement.classList.toggle('large-text');
+      fontBtn.setAttribute('aria-pressed', large ? 'true' : 'false');
     });
 
     // ヘッダーQRボタン
@@ -961,76 +1262,43 @@
       switchView('paper');
     });
 
-    // 下部ナビゲーション切り替え
-    document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+    // 下部ドックナビ
+    document.querySelectorAll('.dock-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         switchView(btn.getAttribute('data-view'));
       });
     });
 
-    // マップレイヤートグル
-    document.querySelectorAll('.chip-toggle').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const layer = chip.getAttribute('data-layer');
-        state.layers[layer] = !state.layers[layer];
-        chip.classList.toggle('active', state.layers[layer]);
-        chip.setAttribute('aria-pressed', state.layers[layer] ? 'true' : 'false');
-        renderMapSVG();
-      });
-    });
-
-    // マップ拡大・縮小
-    const svgEl = document.getElementById('todoroki-svg');
-    const applyZoom = () => {
-      svgEl.style.transform = `scale(${state.zoom})`;
-    };
-    document.getElementById('zoom-in').addEventListener('click', () => {
-      state.zoom = Math.min(1.6, +(state.zoom + 0.2).toFixed(1));
-      applyZoom();
-    });
-    document.getElementById('zoom-out').addEventListener('click', () => {
-      state.zoom = Math.max(1.0, +(state.zoom - 0.2).toFixed(1));
-      applyZoom();
-    });
-    document.getElementById('zoom-reset').addEventListener('click', () => {
-      state.zoom = 1.0;
-      applyZoom();
-    });
-
-    // 検索ボックス
+    // 検索入力
     document.getElementById('spot-search-input').addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
-      renderSpotList();
+      renderDirectory();
     });
 
-    // ルート検索フォーム変更
+    // ルート検索操作
     document.getElementById('route-from-select').addEventListener('change', (e) => {
       state.routeFrom = e.target.value;
       renderRoutePlanner();
-      renderMapSVG();
+      renderMapLayers();
     });
     document.getElementById('route-to-select').addEventListener('change', (e) => {
       state.routeTo = e.target.value;
       renderRoutePlanner();
-      renderMapSVG();
+      renderMapLayers();
     });
     document.getElementById('btn-swap-route').addEventListener('click', () => {
       const tmp = state.routeFrom;
       state.routeFrom = state.routeTo;
       state.routeTo = tmp;
       renderRoutePlanner();
-      renderMapSVG();
+      renderMapLayers();
     });
 
-    // QRコードURL更新＆印刷
-    document.getElementById('qr-base-url').addEventListener('input', () => {
-      renderPaperAndQR();
-    });
-    document.getElementById('btn-print-sheet').addEventListener('click', () => {
-      window.print();
-    });
+    // QR URL変更＆印刷
+    document.getElementById('qr-base-url').addEventListener('input', renderPaperAndQR);
+    document.getElementById('btn-print-sheet').addEventListener('click', () => window.print());
 
-    // QRアクセスゲート手動解除フォーム
+    // QRゲート手動解除
     const gateForm = document.getElementById('qr-gate-form');
     if (gateForm) {
       gateForm.addEventListener('submit', (e) => {
@@ -1049,10 +1317,10 @@
   document.addEventListener('DOMContentLoaded', () => {
     applyURLParams();
     initEvents();
-    renderPersonaBanner();
-    renderMapSVG();
-    renderDetailCard();
-    renderSpotList();
+    renderPersonaBar();
+    initLeafletMap();
+    renderInspector();
+    renderDirectory();
     renderPaperAndQR();
     if (state.initialView && state.initialView !== 'map') {
       switchView(state.initialView);
