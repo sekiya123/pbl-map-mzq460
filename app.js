@@ -113,7 +113,7 @@
       categoryLabel: '医療・生活施設',
       glyph: '🏥',
       x: 96,
-      y: 224,
+      y: 210,
       nodeId: 'N_HOSP',
       personas: ['senior', 'disability', 'parenting'],
       paperMapPlacement: true,
@@ -275,7 +275,7 @@
       categoryLabel: '大学・地域拠点',
       glyph: '🎓',
       x: 642,
-      y: 516,
+      y: 502,
       nodeId: 'N_TCU',
       personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: true,
@@ -311,8 +311,8 @@
       typeLabel: 'スロープ・手すり',
       badge: '屋根付スロープ',
       icon: '♿',
-      x: 112,
-      y: 266,
+      x: 136,
+      y: 272,
       personas: ['senior', 'disability', 'parenting'],
       detail: '雨の日も濡れずに車いすやベビーカーで乗降できる手すり付きスロープエントランスです。'
     },
@@ -692,9 +692,34 @@
       }
     }
 
-    // 3) 坂道・階段・スロープポイント
+    // 3) 坂道・階段・スロープポイント（文字なしの小さなピクトグラムイラストで表現）
     rampG.innerHTML = '';
     cautionG.innerHTML = '';
+
+    function getRoadPictogram(rp) {
+      if (rp.id === 'rp-happy-flat') {
+        // ベンチ・平坦プロムナードのミニイラスト
+        return `<path d="M-6,1 H6 M-5,-3 H5 M-4,1 V5 M4,1 V5" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>`;
+      }
+      if (rp.type === 'ramp') {
+        // スロープ（緩やかな傾斜線＋車輪）ミニイラスト
+        return `
+          <path d="M-6,5 L6,0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="-1" cy="-2.5" r="2.6" fill="none" stroke="#ffffff" stroke-width="1.7"/>
+          <circle cx="-1" cy="-6.5" r="1.3" fill="#ffffff"/>
+        `;
+      }
+      if (rp.type === 'slope') {
+        // 坂道注意（斜面の三角形＋上り矢印）ミニイラスト
+        return `
+          <polygon points="-6,5 6,5 6,-4" fill="#ffffff" opacity="0.92"/>
+          <path d="M-5,1 L3,-5 M0,-5 L3,-5 L3,-2" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+      }
+      // 階段・段差注意（3段の階段）ミニイラスト
+      return `<path d="M-6,5 H-2 V1 H2 V-3 H6" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+
     ROAD_POINTS.forEach((rp) => {
       const isRamp = rp.type === 'ramp';
       if (isRamp && !state.layers.ramps) return;
@@ -708,18 +733,18 @@
       g.setAttribute('class', `svg-road-node${matchPersona || isSelected ? '' : ' svg-node-dimmed'}`);
       g.setAttribute('transform', `translate(${rp.x}, ${rp.y})`);
 
-      const pillW = rp.badge.length * 9.5 + 24;
       g.innerHTML = `
-        <rect x="${-pillW / 2}" y="-11" width="${pillW}" height="22" rx="11"
-          fill="${fill}" stroke="${isSelected ? '#0f172a' : '#ffffff'}" stroke-width="${isSelected ? 2.8 : 1.8}"/>
-        <text x="0" y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">${rp.icon} ${rp.badge}</text>
+        <title>${rp.name}（${rp.typeLabel}）</title>
+        ${isSelected ? `<circle r="17.5" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="3 3"/>` : ''}
+        <circle r="13" fill="${fill}" stroke="#ffffff" stroke-width="2.2"/>
+        ${getRoadPictogram(rp)}
       `;
       g.addEventListener('click', () => selectEntity('road', rp.id));
       if (isRamp) rampG.appendChild(g);
       else cautionG.appendChild(g);
     });
 
-    // 4) 12スポットの洗練された吹き出しカード＆ピン
+    // 4) 12スポットのミニイラストバッジ＋短い一言ラベルのみ表示
     spotsG.innerHTML = '';
     const palette = {
       park:     { main: '#059669', bg: '#f0fdf4' },
@@ -730,27 +755,134 @@
       shopping: { main: '#b45309', bg: '#fffbeb' }
     };
 
+    const tinyNames = {
+      'tamagawa-office': '支所・授乳室',
+      'jidokan': '児童館',
+      'todoroki-st': '等々力駅',
+      'hospital': '玉川病院',
+      'keikoku-park': '渓谷公園',
+      'hoikuen': '保育園',
+      'park-1chome': '一丁目公園',
+      'oyamadai-st': '尾山台駅',
+      'odekake-heart': 'はぁと',
+      'library': '図書館',
+      'happy-road': '商店街',
+      'tcu-campus': '都市大'
+    };
+
+    function getSpotMiniIllustration(id) {
+      switch (id) {
+        case 'todoroki-st':
+        case 'oyamadai-st':
+          // 電車の正面ミニイラスト
+          return `
+            <rect x="-9" y="-10" width="18" height="17" rx="4" fill="#fb923c" stroke="#c2410c" stroke-width="1.4"/>
+            <rect x="-6.5" y="-7.5" width="13" height="6" rx="1.5" fill="#e0f2fe"/>
+            <circle cx="-4.5" cy="2.5" r="1.6" fill="#fef08a"/>
+            <circle cx="4.5" cy="2.5" r="1.6" fill="#fef08a"/>
+            <line x1="-6" y1="9.5" x2="-9" y2="12.5" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="6" y1="9.5" x2="9" y2="12.5" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+          `;
+        case 'tamagawa-office':
+          // 哺乳瓶＆庁舎ミニイラスト
+          return `
+            <rect x="-5" y="-4" width="10" height="13" rx="3" fill="#fbcfe8" stroke="#db2777" stroke-width="1.4"/>
+            <path d="M-3,-4 V-7 H3 V-4" fill="#f472b6" stroke="#db2777" stroke-width="1.2"/>
+            <path d="M0,-7 V-10" stroke="#db2777" stroke-width="2" stroke-linecap="round"/>
+            <line x1="-2.5" y1="0" x2="2.5" y2="0" stroke="#db2777" stroke-width="1.2"/>
+            <line x1="-2.5" y1="4" x2="2.5" y2="4" stroke="#db2777" stroke-width="1.2"/>
+          `;
+        case 'hospital':
+          // 病院ビル＋十字ミニイラスト
+          return `
+            <rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+            <path d="M0,-5 V5 M-5,0 H5" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+          `;
+        case 'keikoku-park':
+          // 2本の木とせせらぎミニイラスト
+          return `
+            <polygon points="-4,-10 -10,2 2,2" fill="#16a34a"/>
+            <polygon points="5,-7 -1,4 11,4" fill="#22c55e"/>
+            <rect x="-5" y="2" width="2.2" height="5" fill="#78350f"/>
+            <rect x="4" y="4" width="2.2" height="4" fill="#78350f"/>
+            <path d="M-8,9 Q0,6 8,9" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          `;
+        case 'park-1chome':
+          // 丸い大きな木とベンチミニイラスト
+          return `
+            <rect x="-2" y="2" width="3.5" height="7" fill="#78350f"/>
+            <circle cx="-0.5" cy="-3" r="8" fill="#22c55e"/>
+            <circle cx="-3.5" cy="-5" r="3" fill="#86efac" opacity="0.7"/>
+            <line x1="3" y1="7.5" x2="10" y2="7.5" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/>
+          `;
+        case 'library':
+          // 開いた絵本のミニイラスト
+          return `
+            <path d="M0,-6 Q-6,-8 -10,-5 V7 Q-6,4 0,6 Q6,4 10,7 V-5 Q6,-8 0,-6 Z" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" stroke-linejoin="round"/>
+            <line x1="0" y1="-6" x2="0" y2="6" stroke="#6d28d9" stroke-width="1.4"/>
+          `;
+        case 'jidokan':
+          // 積み木・遊び場ミニイラスト
+          return `
+            <rect x="-9" y="0" width="8" height="8" rx="1.5" fill="#fb7185"/>
+            <rect x="1" y="0" width="8" height="8" rx="1.5" fill="#38bdf8"/>
+            <polygon points="0,-10 -6,-1 6,-1" fill="#fbbf24"/>
+          `;
+        case 'hoikuen':
+          // チューリップのお花ミニイラスト
+          return `
+            <line x1="0" y1="1" x2="0" y2="9" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M0,6 Q5,3 7,5" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M-7,-6 L-4,-1 L0,-7 L4,-1 L7,-6 C7,1 4,3 0,3 C-4,3 -7,1 -7,-6 Z" fill="#f43f5e"/>
+          `;
+        case 'odekake-heart':
+          // やさしいハートミニイラスト
+          return `
+            <path d="M0,8 L-7.5,0.5 A4.8,4.8 0 0,1 -0.5,-6 L0,-5.3 L0.5,-6 A4.8,4.8 0 0,1 7.5,0.5 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.2"/>
+          `;
+        case 'happy-road':
+          // 商店街のテント屋根ショップミニイラスト
+          return `
+            <rect x="-8" y="-2" width="16" height="10" rx="1.5" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+            <path d="M-10,-2 L-7,-8 H7 L10,-2 Z" fill="#f59e0b"/>
+            <line x1="-3.5" y1="-8" x2="-3.5" y2="-2" stroke="#ffffff" stroke-width="2"/>
+            <line x1="3.5" y1="-8" x2="3.5" y2="-2" stroke="#ffffff" stroke-width="2"/>
+          `;
+        default:
+          // キャンパス角帽ミニイラスト
+          return `
+            <polygon points="0,-8 -11,-2 0,4 11,-2" fill="#4f46e5"/>
+            <path d="M-6,1 V6 C-6,8 6,8 6,6 V1" fill="#818cf8"/>
+            <line x1="9" y1="-1" x2="9" y2="6" stroke="#f59e0b" stroke-width="1.6"/>
+          `;
+      }
+    }
+
     SPOTS.forEach((spot) => {
       const matchPersona = state.persona === 'all' || spot.personas.includes(state.persona);
       const matchArea = state.area === 'all' || spot.area === state.area;
       const isSelected = state.selectedType === 'spot' && state.selectedId === spot.id;
       const dimmed = !(matchPersona && matchArea) && !isSelected;
       const col = palette[spot.category] || palette.public;
+      const shortTag = tinyNames[spot.id] || spot.shortName;
+      const tagW = shortTag.length * 10 + 12;
 
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('class', `svg-spot-node${dimmed ? ' svg-node-dimmed' : ''}`);
       g.setAttribute('transform', `translate(${spot.x}, ${spot.y})`);
 
-      const labelText = spot.shortName || spot.name;
-      const boxW = Math.max(120, labelText.length * 11.5 + 32);
-      const halfW = boxW / 2;
-
       g.innerHTML = `
-        <rect x="${-halfW}" y="-45" width="${boxW}" height="35" rx="10"
-          fill="${col.bg}" stroke="${isSelected ? '#0f172a' : col.main}" stroke-width="${isSelected ? 3 : 1.8}"/>
-        <text x="0" y="-29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${spot.glyph} ${labelText}</text>
-        <text x="0" y="-16" text-anchor="middle" font-size="9.2" font-weight="700" fill="${col.main}">${spot.shortSub}</text>
-        <circle cx="0" cy="0" r="${isSelected ? 9.5 : 8}" fill="${col.main}" stroke="#ffffff" stroke-width="2.5"/>
+        <title>${spot.name}（${spot.shortSub}）</title>
+        ${isSelected ? `<circle cx="0" cy="-6" r="24.5" fill="${col.main}" opacity="0.16"/>` : ''}
+        <circle cx="0" cy="-6" r="19.5" fill="#ffffff" stroke="${isSelected ? '#0f172a' : col.main}" stroke-width="${isSelected ? 3 : 2.2}"/>
+        <g transform="translate(0, -6)">
+          ${getSpotMiniIllustration(spot.id)}
+        </g>
+        <rect x="${-tagW / 2}" y="15.5" width="${tagW}" height="15.5" rx="7.5"
+          fill="${isSelected ? '#0f172a' : '#ffffff'}" fill-opacity="0.94"
+          stroke="${isSelected ? '#0f172a' : col.main}" stroke-width="1.2"/>
+        <text x="0" y="26.5" text-anchor="middle" font-size="9.5" font-weight="800"
+          fill="${isSelected ? '#ffffff' : '#1e293b'}">${shortTag}</text>
       `;
       g.addEventListener('click', () => selectEntity('spot', spot.id));
       spotsG.appendChild(g);

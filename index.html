@@ -142,122 +142,160 @@
                 <rect width="920" height="560" fill="#fbf8ef"/>
 
                 <!-- 街区ブロックのやさしい色分け -->
-                <rect x="40" y="60" width="840" height="365" rx="22" fill="#f7f3e6" opacity="0.55"/>
+                <rect x="40" y="55" width="840" height="370" rx="24" fill="#f6f2e4" opacity="0.55"/>
 
-                <!-- 国分寺崖線（台地から多摩堤通り側へ下る傾斜帯のやさしい陰影） -->
-                <path d="M 20,425 Q 320,408 560,422 T 900,435 L 900,478 Q 560,465 320,450 T 20,468 Z" fill="url(#cliffShade)"/>
-                <path d="M 35,432 Q 320,415 560,428 T 885,440" fill="none" stroke="#d6cbb2" stroke-width="2" stroke-dasharray="6 6"/>
-                <text x="485" y="444" font-size="10.5" font-weight="700" fill="#8c7b5d" letter-spacing="0.06em">〜 国分寺崖線（これより南側は下り坂エリア） 〜</text>
+                <!-- 南側の坂道帯（文字ではなくやさしい陰影のみで表現） -->
+                <path d="M 20,428 Q 320,412 560,425 T 900,436 L 900,478 Q 560,465 320,452 T 20,468 Z" fill="url(#cliffShade)"/>
 
-                <!-- 緑地1：等々力渓谷公園（西側中央〜谷沢川沿い） -->
-                <path d="M 162,222 L 325,228 L 340,396 L 155,378 Z" fill="url(#parkFill)" stroke="#9fd683" stroke-width="2" stroke-linejoin="round"/>
+                <!-- 緑地1：等々力渓谷公園 -->
+                <path d="M 158,220 L 326,226 L 340,396 L 152,380 Z" fill="url(#parkFill)" stroke="#a3d987" stroke-width="2" stroke-linejoin="round"/>
 
-                <!-- 緑地2：等々力一丁目公園（南西エリア） -->
-                <rect x="78" y="405" width="175" height="98" rx="24" fill="url(#parkFill)" stroke="#9fd683" stroke-width="2"/>
-                <!-- 公園内の池とベンチ装飾 -->
-                <ellipse cx="132" cy="472" rx="26" ry="12" fill="#bae6fd" opacity="0.85"/>
-                <rect x="195" y="465" width="22" height="8" rx="2" fill="#b45309" opacity="0.7"/>
+                <!-- 緑地2：等々力一丁目公園 -->
+                <rect x="76" y="405" width="180" height="100" rx="26" fill="url(#parkFill)" stroke="#a3d987" stroke-width="2"/>
+                <!-- 公園内の小さな池・すべり台・ベンチのミニイラスト -->
+                <ellipse cx="122" cy="480" rx="24" ry="10" fill="#bae6fd" opacity="0.9"/>
+                <!-- すべり台イラスト -->
+                <g transform="translate(212, 434)">
+                  <line x1="-10" y1="12" x2="-4" y2="-4" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="-8" y1="6" x2="-5" y2="6" stroke="#64748b" stroke-width="1.5"/>
+                  <path d="M -4,-4 Q 4,4 12,12" fill="none" stroke="#f97316" stroke-width="3.2" stroke-linecap="round"/>
+                  <line x1="-4" y1="-4" x2="-4" y2="12" stroke="#94a3b8" stroke-width="1.8"/>
+                </g>
+                <!-- 公園ベンチイラスト -->
+                <g transform="translate(216, 482)">
+                  <rect x="-10" y="-4" width="20" height="4" rx="1.5" fill="#b45309"/>
+                  <rect x="-11" y="1" width="22" height="3" rx="1" fill="#92400e"/>
+                  <line x1="-7" y1="4" x2="-7" y2="8" stroke="#78350f" stroke-width="2"/>
+                  <line x1="7" y1="4" x2="7" y2="8" stroke="#78350f" stroke-width="2"/>
+                </g>
 
-                <!-- 緑地3：尾山台・キャンパス周辺の緑陰 -->
-                <rect x="548" y="478" width="175" height="62" rx="18" fill="#e6f4dc" stroke="#b9e29f" stroke-width="1.5"/>
+                <!-- 緑地3：キャンパス周辺の緑地 -->
+                <rect x="555" y="476" width="170" height="62" rx="20" fill="#e6f4dc" stroke="#bde3a4" stroke-width="1.5"/>
 
-                <!-- 谷沢川（等々力渓谷を流れる川） -->
-                <path d="M 268,35 C 262,130 255,215 266,285 C 278,365 298,445 318,545"
+                <!-- 谷沢川（等々力渓谷を流れる小川） -->
+                <path d="M 268,30 C 262,130 255,215 266,285 C 278,365 298,445 318,548"
                       fill="none" stroke="url(#riverFill)" stroke-width="24" stroke-linecap="round"/>
-                <path d="M 268,35 C 262,130 255,215 266,285 C 278,365 298,445 318,545"
-                      fill="none" stroke="#e0f2fe" stroke-width="3.5" stroke-dasharray="9 13" stroke-linecap="round"/>
-                <text x="292" y="365" font-size="10.5" font-weight="700" fill="#2563eb" opacity="0.85">谷沢川</text>
+                <path d="M 268,30 C 262,130 255,215 266,285 C 278,365 298,445 318,548"
+                      fill="none" stroke="#e0f2fe" stroke-width="3.2" stroke-dasharray="9 14" stroke-linecap="round"/>
 
-                <!-- 主要道路ネットワーク（外枠＋白道路） -->
-                <g stroke="#dfd9c8" stroke-linecap="round" fill="none">
-                  <!-- 目黒通り（上部東西） -->
-                  <line x1="25" y1="108" x2="895" y2="92" stroke-width="26"/>
-                  <!-- 駅南東西連絡道 -->
-                  <line x1="65" y1="246" x2="885" y2="256" stroke-width="20"/>
-                  <!-- 環八通り（中下部東西〜斜め） -->
-                  <line x1="25" y1="382" x2="895" y2="405" stroke-width="26"/>
-                  <!-- 多摩堤通り（南部東西） -->
-                  <line x1="25" y1="518" x2="895" y2="526" stroke-width="22"/>
-                  <!-- 等々力駅前通り（西側南北） -->
-                  <line x1="285" y1="40" x2="245" y2="535" stroke-width="22"/>
-                  <!-- 西側病院通り -->
-                  <line x1="102" y1="85" x2="96" y2="518" stroke-width="18"/>
-                  <!-- 中央連絡通り（等々力〜尾山台間） -->
-                  <line x1="455" y1="55" x2="442" y2="522" stroke-width="20"/>
-                  <!-- ハッピーロード尾山台（尾山台駅から南へ伸びる商店街） -->
-                  <line x1="705" y1="90" x2="662" y2="528" stroke-width="26"/>
-                  <!-- 東側住宅通り -->
-                  <line x1="825" y1="92" x2="808" y2="405" stroke-width="18"/>
+                <!-- 主要道路ネットワーク -->
+                <g stroke="#e0dac9" stroke-linecap="round" fill="none">
+                  <line x1="25" y1="108" x2="895" y2="92" stroke-width="25"/>
+                  <line x1="65" y1="246" x2="885" y2="256" stroke-width="19"/>
+                  <line x1="25" y1="382" x2="895" y2="405" stroke-width="25"/>
+                  <line x1="25" y1="518" x2="895" y2="526" stroke-width="21"/>
+                  <line x1="285" y1="40" x2="245" y2="535" stroke-width="21"/>
+                  <line x1="102" y1="85" x2="96" y2="518" stroke-width="17"/>
+                  <line x1="455" y1="55" x2="442" y2="522" stroke-width="19"/>
+                  <line x1="705" y1="90" x2="662" y2="528" stroke-width="25"/>
+                  <line x1="825" y1="92" x2="808" y2="405" stroke-width="17"/>
                 </g>
 
                 <g stroke="#ffffff" stroke-linecap="round" fill="none">
-                  <line x1="25" y1="108" x2="895" y2="92" stroke-width="20"/>
-                  <line x1="65" y1="246" x2="885" y2="256" stroke-width="14"/>
-                  <line x1="25" y1="382" x2="895" y2="405" stroke-width="20"/>
-                  <line x1="25" y1="518" x2="895" y2="526" stroke-width="16"/>
-                  <line x1="285" y1="40" x2="245" y2="535" stroke-width="16"/>
-                  <line x1="102" y1="85" x2="96" y2="518" stroke-width="13"/>
-                  <line x1="455" y1="55" x2="442" y2="522" stroke-width="14"/>
-                  <line x1="825" y1="92" x2="808" y2="405" stroke-width="13"/>
-                  <line x1="705" y1="90" x2="662" y2="528" stroke-width="20"/>
+                  <line x1="25" y1="108" x2="895" y2="92" stroke-width="19"/>
+                  <line x1="65" y1="246" x2="885" y2="256" stroke-width="13"/>
+                  <line x1="25" y1="382" x2="895" y2="405" stroke-width="19"/>
+                  <line x1="25" y1="518" x2="895" y2="526" stroke-width="15"/>
+                  <line x1="285" y1="40" x2="245" y2="535" stroke-width="15"/>
+                  <line x1="102" y1="85" x2="96" y2="518" stroke-width="12"/>
+                  <line x1="455" y1="55" x2="442" y2="522" stroke-width="13"/>
+                  <line x1="825" y1="92" x2="808" y2="405" stroke-width="12"/>
+                  <line x1="705" y1="90" x2="662" y2="528" stroke-width="19"/>
                 </g>
 
-                <!-- ハッピーロード尾山台（あたたかい石畳カラー舗装表現） -->
-                <line x1="700" y1="202" x2="674" y2="400" stroke="#fef3c7" stroke-width="18" stroke-linecap="round"/>
-                <line x1="700" y1="202" x2="674" y2="400" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 7" opacity="0.55"/>
+                <!-- ハッピーロード尾山台（あたたかい石畳風カラー舗装） -->
+                <line x1="700" y1="202" x2="674" y2="400" stroke="#fef3c7" stroke-width="17" stroke-linecap="round"/>
+                <line x1="700" y1="202" x2="674" y2="400" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 8" opacity="0.5"/>
 
-                <!-- 道路名ラベル -->
-                <text x="145" y="102" font-size="10.5" font-weight="700" fill="#64748b">目黒通り</text>
-                <text x="748" y="92" font-size="10.5" font-weight="700" fill="#64748b">目黒通り</text>
-                <text x="515" y="392" font-size="10.5" font-weight="700" fill="#64748b">環八通り</text>
-                <text x="455" y="516" font-size="10.5" font-weight="700" fill="#64748b">多摩堤通り（多摩川方面）</text>
-                <text x="702" y="366" font-size="10" font-weight="800" fill="#b45309">ハッピーロード尾山台</text>
+                <!-- 街並みの小さな家々・お店のミニイラスト（文字の代わりに街の雰囲気を演出） -->
+                <!-- 住宅イラスト1（北西） -->
+                <g transform="translate(152, 142)">
+                  <rect x="-11" y="-2" width="22" height="15" rx="2" fill="#fffdf7" stroke="#d4c5a9" stroke-width="1.4"/>
+                  <polygon points="-14,-2 0,-13 14,-2" fill="#f9a8d4" stroke="#db2777" stroke-width="1.2" stroke-linejoin="round"/>
+                  <rect x="-3" y="4" width="6" height="9" rx="1" fill="#d4c5a9"/>
+                </g>
+                <!-- 住宅イラスト2（中央北） -->
+                <g transform="translate(565, 138)">
+                  <rect x="-12" y="-2" width="24" height="15" rx="2" fill="#fffdf7" stroke="#d4c5a9" stroke-width="1.4"/>
+                  <polygon points="-15,-2 0,-13 15,-2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" stroke-linejoin="round"/>
+                  <rect x="-7" y="3" width="5" height="5" rx="1" fill="#bae6fd"/>
+                  <rect x="2" y="3" width="5" height="5" rx="1" fill="#bae6fd"/>
+                </g>
+                <!-- 住宅イラスト3（中央南） -->
+                <g transform="translate(382, 342)">
+                  <rect x="-10" y="-2" width="20" height="14" rx="2" fill="#fffdf7" stroke="#d4c5a9" stroke-width="1.4"/>
+                  <polygon points="-13,-2 0,-12 13,-2" fill="#fcd34d" stroke="#d97706" stroke-width="1.2" stroke-linejoin="round"/>
+                  <rect x="-2.5" y="4" width="5" height="8" rx="1" fill="#d4c5a9"/>
+                </g>
+                <!-- 商店街のかわいいテント屋根のお店ミニイラスト（ハッピーロード沿い） -->
+                <g transform="translate(722, 274)">
+                  <rect x="-11" y="-1" width="22" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+                  <path d="M -13,-1 L -9,-8 L 9,-8 L 13,-1 Z" fill="#fb7185"/>
+                  <line x1="-5" y1="-8" x2="-5" y2="-1" stroke="#ffffff" stroke-width="2.2"/>
+                  <line x1="5" y1="-8" x2="5" y2="-1" stroke="#ffffff" stroke-width="2.2"/>
+                </g>
+                <g transform="translate(656, 294)">
+                  <rect x="-10" y="-1" width="20" height="13" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+                  <path d="M -12,-1 L -8,-7 L 8,-7 L 12,-1 Z" fill="#34d399"/>
+                  <line x1="-4" y1="-7" x2="-4" y2="-1" stroke="#ffffff" stroke-width="2"/>
+                  <line x1="4" y1="-7" x2="4" y2="-1" stroke="#ffffff" stroke-width="2"/>
+                </g>
 
-                <!-- ゴルフ橋（等々力渓谷の木橋モチーフ） -->
+                <!-- ゴルフ橋（渓谷の木橋ミニイラスト） -->
                 <g transform="translate(263, 250) rotate(-6)">
-                  <rect x="-24" y="-8" width="48" height="16" rx="4" fill="#c26a1b" stroke="#7c3aed" stroke-opacity="0" />
-                  <rect x="-24" y="-8" width="48" height="16" rx="4" fill="#c26a1b" stroke="#78350f" stroke-width="1.6"/>
-                  <line x1="-14" y1="-8" x2="-14" y2="8" stroke="#fde68a" stroke-width="1.5"/>
-                  <line x1="0" y1="-8" x2="0" y2="8" stroke="#fde68a" stroke-width="1.5"/>
-                  <line x1="14" y1="-8" x2="14" y2="8" stroke="#fde68a" stroke-width="1.5"/>
+                  <rect x="-22" y="-7" width="44" height="14" rx="3.5" fill="#c26a1b" stroke="#78350f" stroke-width="1.5"/>
+                  <line x1="-13" y1="-7" x2="-13" y2="7" stroke="#fde68a" stroke-width="1.4"/>
+                  <line x1="0" y1="-7" x2="0" y2="7" stroke="#fde68a" stroke-width="1.4"/>
+                  <line x1="13" y1="-7" x2="13" y2="7" stroke="#fde68a" stroke-width="1.4"/>
                 </g>
 
-                <!-- 東急大井町線（等々力駅 ━ 尾山台駅を結ぶ路線イラスト） -->
-                <path d="M 20,176 L 900,204" fill="none" stroke="#fed7aa" stroke-width="11"/>
-                <path d="M 20,176 L 900,204" fill="none" stroke="#ea580c" stroke-width="4"/>
-                <path d="M 20,176 L 900,204" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="7 7"/>
-                <rect x="468" y="178" width="96" height="18" rx="9" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
-                <text x="516" y="191" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">東急大井町線</text>
-
-                <!-- 街路樹・緑のあしらい（元のマップのやさしい雰囲気） -->
-                <g fill="#65a30d" opacity="0.78">
-                  <circle cx="178" cy="252" r="13"/><circle cx="172" cy="348" r="14"/>
-                  <circle cx="316" cy="342" r="13"/><circle cx="105" cy="432" r="13"/>
-                  <circle cx="226" cy="482" r="12"/><circle cx="378" cy="152" r="11"/>
-                  <circle cx="545" cy="148" r="12"/><circle cx="628" cy="156" r="11"/>
-                  <circle cx="765" cy="235" r="12"/><circle cx="848" cy="295" r="13"/>
-                  <circle cx="575" cy="498" r="12"/><circle cx="702" cy="498" r="12"/>
+                <!-- 東急大井町線の線路 ＋ かわいい電車のミニイラスト -->
+                <path d="M 20,176 L 900,204" fill="none" stroke="#fed7aa" stroke-width="10"/>
+                <path d="M 20,176 L 900,204" fill="none" stroke="#ea580c" stroke-width="3.6"/>
+                <path d="M 20,176 L 900,204" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="7 7"/>
+                <!-- 走るオレンジ電車のミニイラスト -->
+                <g transform="translate(500, 185) rotate(1.8)">
+                  <rect x="-22" y="-11" width="44" height="16" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+                  <rect x="-21" y="-2" width="42" height="5" rx="1.5" fill="#f97316"/>
+                  <rect x="-16" y="-8" width="8" height="5" rx="1" fill="#bae6fd"/>
+                  <rect x="-4" y="-8" width="8" height="5" rx="1" fill="#bae6fd"/>
+                  <rect x="8" y="-8" width="8" height="5" rx="1" fill="#bae6fd"/>
+                  <circle cx="-13" cy="6.5" r="2.2" fill="#475569"/>
+                  <circle cx="13" cy="6.5" r="2.2" fill="#475569"/>
                 </g>
 
-                <!-- 主要交差点の信号機アイコン -->
+                <!-- 丸くてやさしい街路樹・公園の木のミニイラスト -->
+                <g>
+                  <g transform="translate(180, 256)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#84cc16"/><circle cx="-4" cy="-3" r="4" fill="#bef264" opacity="0.6"/></g>
+                  <g transform="translate(174, 352)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="12" fill="#65a30d"/></g>
+                  <g transform="translate(316, 344)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#84cc16"/></g>
+                  <g transform="translate(104, 434)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#84cc16"/></g>
+                  <g transform="translate(378, 148)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="9.5" fill="#84cc16"/></g>
+                  <g transform="translate(632, 152)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="9.5" fill="#84cc16"/></g>
+                  <g transform="translate(848, 298)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#65a30d"/></g>
+                  <g transform="translate(580, 502)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="10" fill="#84cc16"/></g>
+                  <g transform="translate(702, 502)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="10" fill="#84cc16"/></g>
+                </g>
+
+                <!-- 主要交差点のミニ信号機イラスト -->
                 <g transform="translate(281, 104)">
-                  <rect x="-12" y="-5.5" width="24" height="11" rx="5.5" fill="#334155"/>
-                  <circle cx="-6.5" cy="0" r="2.6" fill="#22c55e"/><circle cx="0" cy="0" r="2.6" fill="#eab308"/><circle cx="6.5" cy="0" r="2.6" fill="#ef4444"/>
+                  <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#334155"/>
+                  <circle cx="-6" cy="0" r="2.3" fill="#22c55e"/><circle cx="0" cy="0" r="2.3" fill="#eab308"/><circle cx="6" cy="0" r="2.3" fill="#ef4444"/>
                 </g>
                 <g transform="translate(446, 391)">
-                  <rect x="-12" y="-5.5" width="24" height="11" rx="5.5" fill="#334155"/>
-                  <circle cx="-6.5" cy="0" r="2.6" fill="#22c55e"/><circle cx="0" cy="0" r="2.6" fill="#eab308"/><circle cx="6.5" cy="0" r="2.6" fill="#ef4444"/>
+                  <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#334155"/>
+                  <circle cx="-6" cy="0" r="2.3" fill="#22c55e"/><circle cx="0" cy="0" r="2.3" fill="#eab308"/><circle cx="6" cy="0" r="2.3" fill="#ef4444"/>
                 </g>
                 <g transform="translate(674, 398)">
-                  <rect x="-12" y="-5.5" width="24" height="11" rx="5.5" fill="#334155"/>
-                  <circle cx="-6.5" cy="0" r="2.6" fill="#22c55e"/><circle cx="0" cy="0" r="2.6" fill="#eab308"/><circle cx="6.5" cy="0" r="2.6" fill="#ef4444"/>
+                  <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#334155"/>
+                  <circle cx="-6" cy="0" r="2.3" fill="#22c55e"/><circle cx="0" cy="0" r="2.3" fill="#eab308"/><circle cx="6" cy="0" r="2.3" fill="#ef4444"/>
                 </g>
 
                 <!-- 方位マーク -->
-                <g transform="translate(42, 42)">
-                  <circle cx="0" cy="0" r="17" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-                  <text x="0" y="-21" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">N</text>
-                  <polygon points="0,-11 5.5,8 0,3.5 -5.5,8" fill="#0f766e"/>
+                <g transform="translate(42, 40)">
+                  <circle cx="0" cy="0" r="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+                  <text x="0" y="-19" text-anchor="middle" font-size="9.5" font-weight="800" fill="#64748b">N</text>
+                  <polygon points="0,-10 5,7 0,3 -5,7" fill="#0f766e"/>
                 </g>
 
                 <!-- 動的インタラクティブレイヤー -->
