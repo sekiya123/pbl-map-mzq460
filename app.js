@@ -8,11 +8,11 @@
   const QR_ACCESS_KEY = 'tdrk2026';
   const DEFAULT_PUBLIC_URL = 'https://sekiya123.github.io/pbl-map-mzq460/';
 
-  // SVG ViewBox プリセット（全体 / 等々力駅周辺 / 尾山台駅周辺）
+  // SVG ViewBox プリセット（1200x720 の広々キャンバス）
   const AREA_VIEWBOX = {
-    all:      { x: 0,   y: 0,  w: 920, h: 560 },
-    todoroki: { x: 10,  y: 25, w: 540, h: 515 },
-    oyamadai: { x: 395, y: 35, w: 515, h: 515 }
+    all:      { x: 0,   y: 0,  w: 1200, h: 720 },
+    todoroki: { x: 15,  y: 30, w: 700,  h: 660 },
+    oyamadai: { x: 510, y: 40, w: 675,  h: 660 }
   };
 
   // 世代・対象別モード
@@ -52,8 +52,8 @@
       category: 'public',
       categoryLabel: '公共・子育て・福祉',
       glyph: '🏛️',
-      x: 225,
-      y: 104,
+      x: 293,
+      y: 134,
       nodeId: 'N_OFFICE',
       personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: true,
@@ -72,8 +72,8 @@
       category: 'parent',
       categoryLabel: '子育て支援・交流',
       glyph: '🎠',
-      x: 455,
-      y: 92,
+      x: 593,
+      y: 118,
       nodeId: 'N_JIDO',
       personas: ['parenting', 'senior'],
       paperMapPlacement: true,
@@ -92,8 +92,8 @@
       category: 'station',
       categoryLabel: '駅・交通',
       glyph: '🚉',
-      x: 285,
-      y: 184,
+      x: 372,
+      y: 237,
       nodeId: 'N_TODO_ST',
       personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: false,
@@ -112,8 +112,8 @@
       category: 'medical',
       categoryLabel: '医療・生活施設',
       glyph: '🏥',
-      x: 96,
-      y: 210,
+      x: 125,
+      y: 270,
       nodeId: 'N_HOSP',
       personas: ['senior', 'disability', 'parenting'],
       paperMapPlacement: true,
@@ -132,8 +132,8 @@
       category: 'park',
       categoryLabel: '公園・休憩場所',
       glyph: '🌲',
-      x: 215,
-      y: 325,
+      x: 280,
+      y: 418,
       nodeId: 'N_KEIKOKU',
       personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: false,
@@ -152,8 +152,8 @@
       category: 'parent',
       categoryLabel: '子育て支援',
       glyph: '🧒',
-      x: 446,
-      y: 322,
+      x: 582,
+      y: 414,
       nodeId: 'N_HOIKU',
       personas: ['parenting'],
       paperMapPlacement: true,
@@ -172,8 +172,8 @@
       category: 'park',
       categoryLabel: '公園・休憩場所',
       glyph: '🌳',
-      x: 162,
-      y: 462,
+      x: 211,
+      y: 594,
       nodeId: 'N_PARK1',
       personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: false,
@@ -194,8 +194,8 @@
       category: 'station',
       categoryLabel: '駅・交通',
       glyph: '🚉',
-      x: 700,
-      y: 198,
+      x: 913,
+      y: 255,
       nodeId: 'N_OYA_ST',
       personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: false,
@@ -214,8 +214,8 @@
       category: 'parent',
       categoryLabel: '子育て支援',
       glyph: '💗',
-      x: 815,
-      y: 142,
+      x: 1063,
+      y: 183,
       nodeId: 'N_HEART',
       personas: ['parenting'],
       paperMapPlacement: true,
@@ -234,8 +234,8 @@
       category: 'public',
       categoryLabel: '公共施設',
       glyph: '📖',
-      x: 558,
-      y: 238,
+      x: 728,
+      y: 306,
       nodeId: 'N_LIB',
       personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: true,
@@ -254,8 +254,8 @@
       category: 'shopping',
       categoryLabel: '商店街・生活',
       glyph: '🛍️',
-      x: 758,
-      y: 325,
+      x: 989,
+      y: 418,
       nodeId: 'N_HAPPY',
       personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: true,
@@ -274,8 +274,8 @@
       category: 'public',
       categoryLabel: '大学・地域拠点',
       glyph: '🎓',
-      x: 642,
-      y: 502,
+      x: 837,
+      y: 645,
       nodeId: 'N_TCU',
       personas: ['parenting', 'senior', 'disability'],
       paperMapPlacement: true,
@@ -297,8 +297,8 @@
       typeLabel: 'スロープ・音響信号',
       badge: 'スロープ・信号',
       icon: '♿',
-      x: 332,
-      y: 128,
+      x: 433,
+      y: 165,
       personas: ['parenting', 'senior', 'disability'],
       detail: '目黒通り交差点の音響信号と、段差ゼロで支所・ベビールームへ入れる幅広スロープ広場が連続しています。'
     },
@@ -311,8 +311,8 @@
       typeLabel: 'スロープ・手すり',
       badge: '屋根付スロープ',
       icon: '♿',
-      x: 136,
-      y: 272,
+      x: 177,
+      y: 350,
       personas: ['senior', 'disability', 'parenting'],
       detail: '雨の日も濡れずに車いすやベビーカーで乗降できる手すり付きスロープエントランスです。'
     },
@@ -325,8 +325,8 @@
       typeLabel: '階段・段差注意',
       badge: '階段注意',
       icon: '⚠️',
-      x: 292,
-      y: 256,
+      x: 381,
+      y: 329,
       personas: ['parenting', 'senior', 'disability'],
       detail: '渓谷の川沿い遊歩道へ降りる入口は急な階段になっています。ベビーカー・車いすの方は地上広場側のフラット歩道をご利用ください。'
     },
@@ -339,8 +339,8 @@
       typeLabel: 'スロープ入口',
       badge: '段差なし入口',
       icon: '♿',
-      x: 252,
-      y: 422,
+      x: 329,
+      y: 543,
       personas: ['parenting', 'senior', 'disability'],
       detail: '歩道と公園の境目に段差がなく、ベビーカー・車いす・シルバーカーのまま園内のベンチやトイレへ進めます。'
     },
@@ -353,8 +353,8 @@
       typeLabel: 'スロープ・EV完備',
       badge: 'スロープ・EV',
       icon: '♿',
-      x: 615,
-      y: 262,
+      x: 802,
+      y: 337,
       personas: ['parenting', 'senior', 'disability'],
       detail: '手すり付きスロープと自動ドアから館内エレベーター・車いす対応トイレへスムーズに移動できます。'
     },
@@ -367,8 +367,8 @@
       typeLabel: '平坦・歩行者天国',
       badge: '平坦・安心道',
       icon: '🪑',
-      x: 682,
-      y: 356,
+      x: 890,
+      y: 458,
       personas: ['parenting', 'senior', 'disability'],
       detail: '段差や傾斜がほとんどない滑らかなカラー舗装ストリート。16〜18時は歩行者天国になりさらに安心です。'
     },
@@ -381,8 +381,8 @@
       typeLabel: '急な坂道注意（迂回推奨）',
       badge: '急坂注意 9%',
       icon: '⚠️',
-      x: 672,
-      y: 446,
+      x: 877,
+      y: 573,
       personas: ['parenting', 'senior', 'disability'],
       detail: '環八通りから南側（都市大・多摩堤通り方面）へ下る国分寺崖線の急な坂道です。中央通り側の緩やかな迂回ルートを通ると安心です。'
     },
@@ -395,36 +395,36 @@
       typeLabel: '坂道注意',
       badge: '坂道注意',
       icon: '⚠️',
-      x: 365,
-      y: 432,
+      x: 476,
+      y: 555,
       personas: ['senior', 'disability'],
       detail: '緩やかに傾斜する坂道区間です。上り移動の際は一丁目公園や図書館のベンチで一休みしながら進むのがおすすめです。'
     }
   ];
 
-  // バリアフリー歩行ネットワーク（SVG座標＋実距離目安m）
+  // バリアフリー歩行ネットワーク（1200x720 SVG座標＋実距離目安m）
   const GRAPH_NODES = {
-    N_HOSP:    { x: 102, y: 246, label: '玉川病院スロープ口' },
-    N_OFFICE:  { x: 282, y: 104, label: '玉川総合支所前広場' },
-    N_JIDO:    { x: 455, y: 100, label: '等々力児童館前' },
-    N_TODO_ST: { x: 280, y: 184, label: '等々力駅スロープ改札前' },
-    N_GOLF_W:  { x: 272, y: 248, label: '等々力通り・渓谷地上口' },
-    N_KEIKOKU: { x: 235, y: 325, label: '等々力渓谷公園（地上広場）' },
-    N_KAN8_W:  { x: 256, y: 386, label: '等々力一丁目北交差点' },
-    N_PARK1:   { x: 248, y: 445, label: '等々力一丁目公園スロープ口' },
-    N_MID_N:   { x: 452, y: 190, label: '大井町線沿い中央フラット道' },
-    N_MID_C:   { x: 450, y: 250, label: '等々力・尾山台連絡歩道' },
-    N_HOIKU:   { x: 446, y: 322, label: '等々力保育園前' },
-    N_KAN8_C:  { x: 445, y: 392, label: '環八中央交差点（音響信号）' },
-    N_SOUTH_C: { x: 442, y: 520, label: '多摩堤通り緩勾配連絡口' },
-    N_LIB:     { x: 585, y: 252, label: '尾山台図書館スロープ前' },
-    N_OYA_N:   { x: 705, y: 95,  label: '尾山台北交差点' },
-    N_HEART:   { x: 822, y: 148, label: 'おでかけひろば はぁと前' },
-    N_OYA_ST:  { x: 700, y: 198, label: '尾山台駅スロープ改札前' },
-    N_HAPPY_N: { x: 694, y: 254, label: 'ハッピーロード北口' },
-    N_HAPPY:   { x: 686, y: 325, label: 'ハッピーロード尾山台中央' },
-    N_KAN8_E:  { x: 676, y: 398, label: 'ハッピーロード南（環八信号）' },
-    N_TCU:     { x: 648, y: 522, label: '東京都市大学正門前' }
+    N_HOSP:    { x: 133,  y: 316, label: '玉川病院スロープ口' },
+    N_OFFICE:  { x: 368,  y: 134, label: '玉川総合支所前広場' },
+    N_JIDO:    { x: 593,  y: 129, label: '等々力児童館前' },
+    N_TODO_ST: { x: 365,  y: 237, label: '等々力駅スロープ改札前' },
+    N_GOLF_W:  { x: 355,  y: 319, label: '等々力通り・渓谷地上口' },
+    N_KEIKOKU: { x: 307,  y: 418, label: '等々力渓谷公園（地上広場）' },
+    N_KAN8_W:  { x: 334,  y: 496, label: '等々力一丁目北交差点' },
+    N_PARK1:   { x: 323,  y: 572, label: '等々力一丁目公園スロープ口' },
+    N_MID_N:   { x: 590,  y: 244, label: '大井町線沿い中央フラット道' },
+    N_MID_C:   { x: 587,  y: 321, label: '等々力・尾山台連絡歩道' },
+    N_HOIKU:   { x: 582,  y: 414, label: '等々力保育園前' },
+    N_KAN8_C:  { x: 580,  y: 504, label: '環八中央交差点（音響信号）' },
+    N_SOUTH_C: { x: 577,  y: 669, label: '多摩堤通り緩勾配連絡口' },
+    N_LIB:     { x: 763,  y: 324, label: '尾山台図書館スロープ前' },
+    N_OYA_N:   { x: 920,  y: 122, label: '尾山台北交差点' },
+    N_HEART:   { x: 1072, y: 190, label: 'おでかけひろば はぁと前' },
+    N_OYA_ST:  { x: 913,  y: 255, label: '尾山台駅スロープ改札前' },
+    N_HAPPY_N: { x: 905,  y: 327, label: 'ハッピーロード北口' },
+    N_HAPPY:   { x: 895,  y: 418, label: 'ハッピーロード尾山台中央' },
+    N_KAN8_E:  { x: 882,  y: 512, label: 'ハッピーロード南（環八信号）' },
+    N_TCU:     { x: 845,  y: 671, label: '東京都市大学正門前' }
   };
 
   const GRAPH_EDGES = [
@@ -533,8 +533,8 @@
     const h = base.h / state.zoomScale;
     const cx = base.x + base.w / 2;
     const cy = base.y + base.h / 2;
-    const vx = Math.max(0, Math.min(920 - w, cx - w / 2));
-    const vy = Math.max(0, Math.min(560 - h, cy - h / 2));
+    const vx = Math.max(0, Math.min(1200 - w, cx - w / 2));
+    const vy = Math.max(0, Math.min(720 - h, cy - h / 2));
     svg.setAttribute('viewBox', `${vx.toFixed(1)} ${vy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
   }
 
