@@ -519,7 +519,7 @@
     }
 
     const viewParam = params.get('view');
-    if (viewParam === 'paper' || viewParam === 'route' || viewParam === 'map') {
+    if (viewParam === 'route' || viewParam === 'map') {
       state.initialView = viewParam;
     }
   }
@@ -954,88 +954,6 @@
     });
   }
 
-  function renderPaperAndQR() {
-    const input = document.getElementById('qr-base-url');
-    if (!input.value) {
-      const isPublicHttps = window.location.protocol === 'https:';
-      const cleanUrl = window.location.href.split('?')[0].split('#')[0];
-      input.value = (isPublicHttps && cleanUrl.length <= 95) ? cleanUrl : DEFAULT_PUBLIC_URL;
-    }
-    const base = input.value.trim() || DEFAULT_PUBLIC_URL;
-    const joinChar = base.includes('?') ? '&' : '?';
-
-    const qrItems = [
-      {
-        title: '① 総合街マップ',
-        caption: '等々力駅〜尾山台駅 全スポット',
-        query: `${joinChar}mode=all&k=${QR_ACCESS_KEY}`,
-        mode: 'all',
-        large: false,
-        color: '#0f172a'
-      },
-      {
-        title: '② 子育て世帯モード',
-        caption: '授乳室・おむつ台・平坦ルート',
-        query: `${joinChar}mode=parenting&k=${QR_ACCESS_KEY}`,
-        mode: 'parenting',
-        large: false,
-        color: '#be123c'
-      },
-      {
-        title: '③ 高齢者モード（大文字）',
-        caption: '休憩ベンチ・急坂回避・拡大文字',
-        query: `${joinChar}mode=senior&large=1&k=${QR_ACCESS_KEY}`,
-        mode: 'senior',
-        large: true,
-        color: '#047857'
-      },
-      {
-        title: '④ バリアフリーモード',
-        caption: 'スロープ・EV・多目的トイレ',
-        query: `${joinChar}mode=disability&k=${QR_ACCESS_KEY}`,
-        mode: 'disability',
-        large: false,
-        color: '#0369a1'
-      }
-    ];
-
-    const grid = document.getElementById('qr-cards-grid');
-    grid.innerHTML = qrItems.map((item, idx) => {
-      const url = `${base}${item.query}`;
-      const svg = window.QRGenerator.createQRSVG(url, { color: item.color, margin: 3 });
-      return `
-        <div class="qr-tile">
-          <strong style="font-size:0.86rem;color:${item.color};">${item.title}</strong>
-          <div class="qr-frame">${svg}</div>
-          <span style="font-size:0.74rem;color:var(--text-muted);">${item.caption}</span>
-          <button type="button" class="btn-outline no-print" style="min-height:32px;padding:0.2rem 0.65rem;font-size:0.74rem;" data-qr-idx="${idx}">
-            このモードでプレビュー
-          </button>
-        </div>
-      `;
-    }).join('');
-
-    grid.querySelectorAll('[data-qr-idx]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = qrItems[Number(btn.getAttribute('data-qr-idx'))];
-        state.persona = item.mode;
-        if (item.large) {
-          document.documentElement.classList.add('large-text');
-          document.getElementById('btn-font-size').setAttribute('aria-pressed', 'true');
-        }
-        renderPersonaBar();
-        renderDirectory();
-        switchView('map');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-
-    const placementEl = document.getElementById('placement-spots-list');
-    placementEl.innerHTML = SPOTS.filter((s) => s.paperMapPlacement)
-      .map((s) => `<span class="spot-mini-pill">${s.glyph} ${s.shortName || s.name}</span>`)
-      .join('');
-  }
-
   function switchView(viewName) {
     state.activeView = viewName;
     document.querySelectorAll('.view-panel').forEach((el) => {
@@ -1060,8 +978,6 @@
       renderRoutePlanner();
     } else if (viewName === 'map') {
       slotHome.appendChild(mapStage);
-    } else if (viewName === 'paper') {
-      renderPaperAndQR();
     }
     renderMapSVG();
   }
@@ -1123,8 +1039,6 @@
       fontBtn.setAttribute('aria-pressed', large ? 'true' : 'false');
     });
 
-    document.getElementById('btn-open-qr').addEventListener('click', () => switchView('paper'));
-
     document.querySelectorAll('.dock-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
     });
@@ -1152,9 +1066,6 @@
       renderMapSVG();
     });
 
-    document.getElementById('qr-base-url').addEventListener('input', renderPaperAndQR);
-    document.getElementById('btn-print-sheet').addEventListener('click', () => window.print());
-
     const gateForm = document.getElementById('qr-gate-form');
     if (gateForm) {
       gateForm.addEventListener('submit', (e) => {
@@ -1178,7 +1089,6 @@
     renderMapSVG();
     renderInspector();
     renderDirectory();
-    renderPaperAndQR();
     if (state.initialView && state.initialView !== 'map') {
       switchView(state.initialView);
     }

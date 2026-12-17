@@ -30,10 +30,6 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
           <span>文字拡大</span>
         </button>
-        <button type="button" class="btn-ghost" id="btn-open-qr" title="紙マップ・QR連携画面を開く">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          <span>紙マップ・QR</span>
-        </button>
       </div>
     </div>
   </header>
@@ -350,56 +346,6 @@
       </div>
     </section>
 
-    <!-- ビュー3：紙マップ＆QRコード連携 -->
-    <section id="view-paper" class="view-panel" aria-label="紙マップとQRコード連携画面">
-      <div class="print-only-header">
-        <h2 style="margin:0;font-size:16pt;color:#0f766e;">みんなにやさしい街マップ（紙×スマホWeb連携シート）</h2>
-        <p style="margin:3px 0 0;font-size:10pt;">QRコードをスマートフォンで読み取ると、等々力駅・尾山台駅周辺の世代別情報と坂道回避ルートを確認できます。</p>
-      </div>
-
-      <div class="paper-bridge-grid">
-        <!-- 左：地域設置の紙マップ -->
-        <div class="surface-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-            <h2 style="margin:0;font-size:0.98rem;font-weight:800;">地域施設に設置する「紙の街マップ」</h2>
-            <button type="button" class="btn-outline no-print" id="btn-print-sheet" style="min-height:36px;padding:0.35rem 0.8rem;">
-              🖨️ このページをA4印刷
-            </button>
-          </div>
-          <p style="margin:0.45rem 0 0;font-size:0.83rem;color:var(--text-secondary);">
-            地域の窓口では親しみやすい<strong>紙のマップ</strong>で全体像をつかみ、等々力駅〜尾山台駅周辺の世代別絞り込みや安心ルート案内は<strong>QRコードからWeb版</strong>で確認できます。
-          </p>
-          <div class="paper-showcase">
-            <img src="assets/paper-map.jpg" alt="とどろき みんなにやさしい街マップ 紙マップ">
-          </div>
-          <div>
-            <strong style="font-size:0.8rem;color:var(--text-primary);">紙マップ設置・配布想定スポット（等々力・尾山台エリア）：</strong>
-            <div id="placement-spots-list" class="spot-pills-wrap"></div>
-          </div>
-        </div>
-
-        <!-- 右：模造紙貼り付け・世代別QRコード -->
-        <div class="surface-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-            <h2 style="margin:0;font-size:0.98rem;font-weight:800;">世代別ダイレクトQRコード</h2>
-            <a href="mozoshi-qr-sheet.html" target="_blank" class="btn-solid no-print" style="flex:0 0 auto;text-decoration:none;display:inline-flex;align-items:center;min-height:36px;padding:0.35rem 0.9rem;">
-              ✂️ 模造紙貼り付け用QRを印刷
-            </a>
-          </div>
-          <p style="margin:0.45rem 0 0;font-size:0.83rem;color:var(--text-secondary);">
-            紙マップや発表用の模造紙に貼り付けるQRコードです。読み取るだけで各世代向けに最適化された状態のWebマップが開きます。
-          </p>
-
-          <div id="qr-cards-grid" class="qr-matrix-grid"></div>
-
-          <div class="no-print" style="margin-top:0.95rem;padding:0.8rem;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border-light);">
-            <label class="input-label" for="qr-base-url">公開URL（QRコード自動生成先）</label>
-            <input type="url" id="qr-base-url" class="search-field" style="padding-left:0.8rem;background:#ffffff;">
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- フッター -->
     <footer class="app-footer">
       <strong>ご利用にあたって（大学PBL授業プロトタイプ）</strong><br>
@@ -417,10 +363,6 @@
       <button type="button" class="dock-btn" data-view="route" role="tab" aria-selected="false">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
         <span>安心ルート検索</span>
-      </button>
-      <button type="button" class="dock-btn" data-view="paper" role="tab" aria-selected="false">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span>紙マップ・QR</span>
       </button>
     </div>
   </nav>
@@ -441,7 +383,6 @@
     </div>
   </div>
 
-  <script src="qr.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
