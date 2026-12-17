@@ -2,354 +2,305 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <title>みんなにやさしい街マップ｜等々力駅・尾山台駅周辺エリア</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <!-- トップバー -->
+<body class="map-fullscreen-active">
+  <!-- コンパクトトップバー -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
             <circle cx="12" cy="10" r="3"/>
           </svg>
         </div>
-        <div class="brand-text-wrap">
-          <span class="brand-eyebrow">TODOROKI &amp; OYAMADAI UNIVERSAL MAP</span>
-          <h1 class="brand-title">みんなにやさしい街マップ <span style="font-weight:500;color:var(--text-muted);font-size:0.86em;">等々力駅・尾山台駅周辺</span></h1>
-        </div>
+        <h1 class="brand-title">みんなにやさしい街マップ <span class="brand-sub-inline">｜等々力駅・尾山台駅</span></h1>
       </div>
 
-      <div class="topbar-controls">
-        <button type="button" class="btn-ghost" id="btn-font-size" aria-pressed="false" title="文字サイズを拡大">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
-          <span>文字拡大</span>
-        </button>
-      </div>
+      <button type="button" class="btn-ghost" id="btn-font-size" aria-pressed="false" title="文字サイズを拡大">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        <span>文字拡大</span>
+      </button>
     </div>
   </header>
 
-  <main class="shell">
-    <!-- 1. 世代・利用シーン別セレクター -->
-    <section class="persona-bar" aria-label="利用対象・世代別フィルター">
-      <div class="persona-header">
-        <h2 class="persona-heading">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          利用シーン・世代に合わせて情報を最適化
-        </h2>
-        <span style="font-size:0.75rem;color:var(--text-muted);">世田谷区 等々力駅〜尾山台駅エリア</span>
-      </div>
-
-      <div class="persona-grid" role="group" aria-label="世代別モード切替">
-        <button type="button" class="persona-pill active" data-mode="all" aria-pressed="true">
-          <span class="persona-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-          </span>
-          <span class="persona-meta">
-            <span class="persona-name">すべて表示</span>
-            <span class="persona-sub">全スポット＆道の安心情報</span>
-          </span>
-        </button>
-
-        <button type="button" class="persona-pill" data-mode="parenting" aria-pressed="false">
-          <span class="persona-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>
-          </span>
-          <span class="persona-meta">
-            <span class="persona-name">子育て世帯</span>
-            <span class="persona-sub">授乳室・おむつ台・平坦路</span>
-          </span>
-        </button>
-
-        <button type="button" class="persona-pill" data-mode="senior" aria-pressed="false">
-          <span class="persona-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-          </span>
-          <span class="persona-meta">
-            <span class="persona-name">高齢者</span>
-            <span class="persona-sub">休憩ベンチ・病院・急坂回避</span>
-          </span>
-        </button>
-
-        <button type="button" class="persona-pill" data-mode="disability" aria-pressed="false">
-          <span class="persona-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M10 9.5v5a2 2 0 0 0 2 2h4.5"/><path d="M14 12.5H10"/><path d="M8.5 13a4.5 4.5 0 1 0 5.3 6.2"/></svg>
-          </span>
-          <span class="persona-meta">
-            <span class="persona-name">障害のある方</span>
-            <span class="persona-sub">スロープ・EV・多目的トイレ</span>
-          </span>
-        </button>
-      </div>
-
-      <div class="persona-context-bar" id="persona-context-bar" aria-live="polite"></div>
-    </section>
-
-    <!-- ビュー1：等々力駅〜尾山台駅 イラスト街マップ -->
-    <section id="view-map" class="view-panel active" aria-label="街マップ画面">
-      <div class="explorer-grid">
-        <div id="map-slot-home">
-          <div class="map-stage-card" id="shared-map-stage">
-            <!-- エリアフォーカス切り替え -->
-            <div class="map-stage-header">
-              <div class="area-chips" role="group" aria-label="エリア表示切り替え">
-                <button type="button" class="area-chip active" data-area="all">全体（等々力〜尾山台）</button>
-                <button type="button" class="area-chip" data-area="todoroki">等々力駅・渓谷周辺</button>
-                <button type="button" class="area-chip" data-area="oyamadai">尾山台駅・ハッピーロード周辺</button>
-              </div>
-            </div>
-
-            <!-- マップ表示レイヤー -->
-            <div class="layer-bar">
-              <div class="layer-pills" role="group" aria-label="表示レイヤー切り替え">
-                <button type="button" class="layer-btn active" data-layer="safeRoutes" aria-pressed="true">
-                  ● おすすめ安心ルート
-                </button>
-                <button type="button" class="layer-btn active" data-layer="ramps" aria-pressed="true">
-                  ♿ スロープ・EV・ベンチ
-                </button>
-                <button type="button" class="layer-btn active" data-layer="cautions" aria-pressed="true">
-                  ⚠️ 坂道・階段注意
-                </button>
-              </div>
-              <span style="font-size:0.72rem;color:var(--text-muted);">スポットをタップして詳細を表示</span>
-            </div>
-
-            <!-- 親しみやすいイラスト背景 × 広々としたベクターSVGマップ（等々力駅〜尾山台駅 1200x720） -->
-            <div class="svg-map-viewport">
-              <svg id="neighborhood-svg" class="illustrated-map-svg" viewBox="0 0 1200 720" role="region" aria-label="等々力駅・尾山台駅周辺 みんなにやさしい街マップ">
-                <defs>
-                  <linearGradient id="parkFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#dcf5c9"/>
-                    <stop offset="100%" stop-color="#bfe7a5"/>
-                  </linearGradient>
-                  <linearGradient id="riverFill" x1="0" y1="0" x2="0.4" y2="1">
-                    <stop offset="0%" stop-color="#93c5fd"/>
-                    <stop offset="100%" stop-color="#60a5fa"/>
-                  </linearGradient>
-                  <linearGradient id="cliffShade" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#efe6cf" stop-opacity="0.75"/>
-                    <stop offset="100%" stop-color="#fbf8ef" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-
-                <!-- 背景イラストレイヤー（1200x720へ広々展開） -->
-                <g transform="scale(1.30435, 1.28571)">
-                  <!-- ベース背景（あたたかいクリーム色の街並み） -->
-                  <rect width="920" height="560" fill="#fbf8ef"/>
-
-                  <!-- 街区ブロックのやさしい色分け -->
-                  <rect x="40" y="55" width="840" height="370" rx="24" fill="#f6f2e4" opacity="0.55"/>
-
-                  <!-- 南側の坂道帯（やさしい陰影のみで表現） -->
-                  <path d="M 20,428 Q 320,412 560,425 T 900,436 L 900,478 Q 560,465 320,452 T 20,468 Z" fill="url(#cliffShade)"/>
-
-                  <!-- 緑地1：等々力渓谷公園 -->
-                  <path d="M 158,220 L 326,226 L 340,396 L 152,380 Z" fill="url(#parkFill)" stroke="#a3d987" stroke-width="1.8" stroke-linejoin="round"/>
-
-                  <!-- 緑地2：等々力一丁目公園 -->
-                  <rect x="76" y="405" width="180" height="100" rx="26" fill="url(#parkFill)" stroke="#a3d987" stroke-width="1.8"/>
-                  <ellipse cx="122" cy="480" rx="24" ry="10" fill="#bae6fd" opacity="0.9"/>
-                  <g transform="translate(212, 434)">
-                    <line x1="-10" y1="12" x2="-4" y2="-4" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
-                    <line x1="-8" y1="6" x2="-5" y2="6" stroke="#64748b" stroke-width="1.4"/>
-                    <path d="M -4,-4 Q 4,4 12,12" fill="none" stroke="#f97316" stroke-width="2.8" stroke-linecap="round"/>
-                    <line x1="-4" y1="-4" x2="-4" y2="12" stroke="#94a3b8" stroke-width="1.6"/>
-                  </g>
-                  <g transform="translate(216, 482)">
-                    <rect x="-10" y="-4" width="20" height="4" rx="1.5" fill="#b45309"/>
-                    <rect x="-11" y="1" width="22" height="3" rx="1" fill="#92400e"/>
-                    <line x1="-7" y1="4" x2="-7" y2="8" stroke="#78350f" stroke-width="1.8"/>
-                    <line x1="7" y1="4" x2="7" y2="8" stroke="#78350f" stroke-width="1.8"/>
-                  </g>
-
-                  <!-- 緑地3：キャンパス周辺の緑地 -->
-                  <rect x="555" y="476" width="170" height="62" rx="20" fill="#e6f4dc" stroke="#bde3a4" stroke-width="1.4"/>
-
-                  <!-- 谷沢川 -->
-                  <path d="M 268,30 C 262,130 255,215 266,285 C 278,365 298,445 318,548"
-                        fill="none" stroke="url(#riverFill)" stroke-width="22" stroke-linecap="round"/>
-                  <path d="M 268,30 C 262,130 255,215 266,285 C 278,365 298,445 318,548"
-                        fill="none" stroke="#e0f2fe" stroke-width="2.8" stroke-dasharray="9 14" stroke-linecap="round"/>
-
-                  <!-- 主要道路ネットワーク -->
-                  <g stroke="#e0dac9" stroke-linecap="round" fill="none">
-                    <line x1="25" y1="108" x2="895" y2="92" stroke-width="23"/>
-                    <line x1="65" y1="246" x2="885" y2="256" stroke-width="17"/>
-                    <line x1="25" y1="382" x2="895" y2="405" stroke-width="23"/>
-                    <line x1="25" y1="518" x2="895" y2="526" stroke-width="19"/>
-                    <line x1="285" y1="40" x2="245" y2="535" stroke-width="19"/>
-                    <line x1="102" y1="85" x2="96" y2="518" stroke-width="15"/>
-                    <line x1="455" y1="55" x2="442" y2="522" stroke-width="17"/>
-                    <line x1="705" y1="90" x2="662" y2="528" stroke-width="23"/>
-                    <line x1="825" y1="92" x2="808" y2="405" stroke-width="15"/>
-                  </g>
-
-                  <g stroke="#ffffff" stroke-linecap="round" fill="none">
-                    <line x1="25" y1="108" x2="895" y2="92" stroke-width="17"/>
-                    <line x1="65" y1="246" x2="885" y2="256" stroke-width="12"/>
-                    <line x1="25" y1="382" x2="895" y2="405" stroke-width="17"/>
-                    <line x1="25" y1="518" x2="895" y2="526" stroke-width="14"/>
-                    <line x1="285" y1="40" x2="245" y2="535" stroke-width="14"/>
-                    <line x1="102" y1="85" x2="96" y2="518" stroke-width="11"/>
-                    <line x1="455" y1="55" x2="442" y2="522" stroke-width="12"/>
-                    <line x1="825" y1="92" x2="808" y2="405" stroke-width="11"/>
-                    <line x1="705" y1="90" x2="662" y2="528" stroke-width="17"/>
-                  </g>
-
-                  <!-- ハッピーロード尾山台 -->
-                  <line x1="700" y1="202" x2="674" y2="400" stroke="#fef3c7" stroke-width="15" stroke-linecap="round"/>
-                  <line x1="700" y1="202" x2="674" y2="400" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4 8" opacity="0.5"/>
-
-                  <!-- 街並みの小さな家々・お店のミニイラスト -->
-                  <g transform="translate(152, 142) scale(0.88)">
-                    <rect x="-11" y="-2" width="22" height="15" rx="2" fill="#fffdf7" stroke="#d4c5a9" stroke-width="1.4"/>
-                    <polygon points="-14,-2 0,-13 14,-2" fill="#f9a8d4" stroke="#db2777" stroke-width="1.2" stroke-linejoin="round"/>
-                    <rect x="-3" y="4" width="6" height="9" rx="1" fill="#d4c5a9"/>
-                  </g>
-                  <g transform="translate(565, 138) scale(0.88)">
-                    <rect x="-12" y="-2" width="24" height="15" rx="2" fill="#fffdf7" stroke="#d4c5a9" stroke-width="1.4"/>
-                    <polygon points="-15,-2 0,-13 15,-2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" stroke-linejoin="round"/>
-                    <rect x="-7" y="3" width="5" height="5" rx="1" fill="#bae6fd"/>
-                    <rect x="2" y="3" width="5" height="5" rx="1" fill="#bae6fd"/>
-                  </g>
-                  <g transform="translate(382, 342) scale(0.88)">
-                    <rect x="-10" y="-2" width="20" height="14" rx="2" fill="#fffdf7" stroke="#d4c5a9" stroke-width="1.4"/>
-                    <polygon points="-13,-2 0,-12 13,-2" fill="#fcd34d" stroke="#d97706" stroke-width="1.2" stroke-linejoin="round"/>
-                    <rect x="-2.5" y="4" width="5" height="8" rx="1" fill="#d4c5a9"/>
-                  </g>
-                  <g transform="translate(722, 274) scale(0.88)">
-                    <rect x="-11" y="-1" width="22" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-                    <path d="M -13,-1 L -9,-8 L 9,-8 L 13,-1 Z" fill="#fb7185"/>
-                    <line x1="-5" y1="-8" x2="-5" y2="-1" stroke="#ffffff" stroke-width="2.2"/>
-                    <line x1="5" y1="-8" x2="5" y2="-1" stroke="#ffffff" stroke-width="2.2"/>
-                  </g>
-                  <g transform="translate(656, 294) scale(0.88)">
-                    <rect x="-10" y="-1" width="20" height="13" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-                    <path d="M -12,-1 L -8,-7 L 8,-7 L 12,-1 Z" fill="#34d399"/>
-                    <line x1="-4" y1="-7" x2="-4" y2="-1" stroke="#ffffff" stroke-width="2"/>
-                    <line x1="4" y1="-7" x2="4" y2="-1" stroke="#ffffff" stroke-width="2"/>
-                  </g>
-
-                  <!-- ゴルフ橋 -->
-                  <g transform="translate(263, 250) rotate(-6) scale(0.92)">
-                    <rect x="-22" y="-7" width="44" height="14" rx="3.5" fill="#c26a1b" stroke="#78350f" stroke-width="1.5"/>
-                    <line x1="-13" y1="-7" x2="-13" y2="7" stroke="#fde68a" stroke-width="1.4"/>
-                    <line x1="0" y1="-7" x2="0" y2="7" stroke="#fde68a" stroke-width="1.4"/>
-                    <line x1="13" y1="-7" x2="13" y2="7" stroke="#fde68a" stroke-width="1.4"/>
-                  </g>
-
-                  <!-- 東急大井町線 ＋ 走るオレンジ電車 -->
-                  <path d="M 20,176 L 900,204" fill="none" stroke="#fed7aa" stroke-width="8.5"/>
-                  <path d="M 20,176 L 900,204" fill="none" stroke="#ea580c" stroke-width="3"/>
-                  <path d="M 20,176 L 900,204" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 7"/>
-                  <g transform="translate(500, 185) rotate(1.8) scale(0.86)">
-                    <rect x="-22" y="-11" width="44" height="16" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
-                    <rect x="-21" y="-2" width="42" height="5" rx="1.5" fill="#f97316"/>
-                    <rect x="-16" y="-8" width="8" height="5" rx="1" fill="#bae6fd"/>
-                    <rect x="-4" y="-8" width="8" height="5" rx="1" fill="#bae6fd"/>
-                    <rect x="8" y="-8" width="8" height="5" rx="1" fill="#bae6fd"/>
-                    <circle cx="-13" cy="6.5" r="2.2" fill="#475569"/>
-                    <circle cx="13" cy="6.5" r="2.2" fill="#475569"/>
-                  </g>
-
-                  <!-- 街路樹・公園の木 -->
-                  <g>
-                    <g transform="translate(180, 256) scale(0.88)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#84cc16"/><circle cx="-4" cy="-3" r="4" fill="#bef264" opacity="0.6"/></g>
-                    <g transform="translate(174, 352) scale(0.88)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="12" fill="#65a30d"/></g>
-                    <g transform="translate(316, 344) scale(0.88)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#84cc16"/></g>
-                    <g transform="translate(104, 434) scale(0.88)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#84cc16"/></g>
-                    <g transform="translate(378, 148) scale(0.88)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="9.5" fill="#84cc16"/></g>
-                    <g transform="translate(632, 152) scale(0.88)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="9.5" fill="#84cc16"/></g>
-                    <g transform="translate(848, 298) scale(0.88)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#65a30d"/></g>
-                    <g transform="translate(580, 502) scale(0.88)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="10" fill="#84cc16"/></g>
-                    <g transform="translate(702, 502) scale(0.88)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="10" fill="#84cc16"/></g>
-                  </g>
-
-                  <!-- ミニ信号機 -->
-                  <g transform="translate(281, 104) scale(0.88)">
-                    <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#334155"/>
-                    <circle cx="-6" cy="0" r="2.3" fill="#22c55e"/><circle cx="0" cy="0" r="2.3" fill="#eab308"/><circle cx="6" cy="0" r="2.3" fill="#ef4444"/>
-                  </g>
-                  <g transform="translate(446, 391) scale(0.88)">
-                    <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#334155"/>
-                    <circle cx="-6" cy="0" r="2.3" fill="#22c55e"/><circle cx="0" cy="0" r="2.3" fill="#eab308"/><circle cx="6" cy="0" r="2.3" fill="#ef4444"/>
-                  </g>
-                  <g transform="translate(674, 398) scale(0.88)">
-                    <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#334155"/>
-                    <circle cx="-6" cy="0" r="2.3" fill="#22c55e"/><circle cx="0" cy="0" r="2.3" fill="#eab308"/><circle cx="6" cy="0" r="2.3" fill="#ef4444"/>
-                  </g>
-                </g>
-
-                <!-- 方位マーク（等倍でシャープに配置） -->
-                <g transform="translate(48, 48)">
-                  <circle cx="0" cy="0" r="17" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-                  <text x="0" y="-21" text-anchor="middle" font-size="10.5" font-weight="800" fill="#64748b">N</text>
-                  <polygon points="0,-10 5.5,7.5 0,3.2 -5.5,7.5" fill="#0f766e"/>
-                </g>
-
-                <!-- 動的インタラクティブレイヤー -->
-                <g id="svg-safe-network"></g>
-                <g id="svg-active-route"></g>
-                <g id="svg-road-ramps"></g>
-                <g id="svg-road-cautions"></g>
-                <g id="svg-spots"></g>
-              </svg>
-
-              <!-- ズーム操作ドック -->
-              <div class="map-zoom-dock" aria-label="地図の表示倍率">
-                <button type="button" class="zoom-ctrl-btn" id="btn-zoom-out" title="縮小">−</button>
-                <button type="button" class="zoom-ctrl-btn" id="btn-zoom-reset" title="全体表示に戻す">全体</button>
-                <button type="button" class="zoom-ctrl-btn" id="btn-zoom-in" title="拡大">＋</button>
-              </div>
-            </div>
-
-            <!-- 凡例 -->
-            <div class="map-legend-bar">
-              <span class="legend-chip"><span class="dot-swatch" style="background:#059669"></span>公園・休憩場所</span>
-              <span class="legend-chip"><span class="dot-swatch" style="background:#e11d48"></span>子育て支援</span>
-              <span class="legend-chip"><span class="dot-swatch" style="background:#6d28d9"></span>公共・大学施設</span>
-              <span class="legend-chip"><span class="dot-swatch" style="background:#2563eb"></span>医療施設</span>
-              <span class="legend-chip"><span class="dot-swatch" style="background:#ea580c"></span>駅・商店街</span>
-              <span class="legend-chip"><span class="line-swatch" style="background:#f59e0b"></span>おすすめ安心ルート</span>
-              <span class="legend-chip"><span class="dot-swatch" style="background:#d97706"></span>坂道・階段注意</span>
-            </div>
-          </div>
+  <!-- =========================================================
+       タブ1：フルスクリーン自由操作マップ（Googleマップ風ジェスチャー対応）
+       ========================================================= -->
+  <section id="view-map" class="view-panel active" aria-label="フルスクリーン街マップ">
+    <div class="fullscreen-map-view">
+      <!-- 上部フローティング操作ピル -->
+      <div class="map-floating-top">
+        <!-- 世代フィルター -->
+        <div class="float-chip-strip" role="group" aria-label="世代別フィルター">
+          <button type="button" class="float-persona-chip active" data-mode="all">すべて</button>
+          <button type="button" class="float-persona-chip" data-mode="parenting">👶 子育て世帯</button>
+          <button type="button" class="float-persona-chip" data-mode="senior">🧓 高齢者</button>
+          <button type="button" class="float-persona-chip" data-mode="disability">♿ 障害のある方</button>
         </div>
 
-        <!-- 右カラム：施設インスペクタ＆リスト -->
-        <div class="inspector-stack">
-          <div class="inspector-card" id="inspector-container" aria-live="polite"></div>
+        <!-- エリア＆表示レイヤー -->
+        <div class="float-chip-strip" role="group" aria-label="エリア移動と表示切替">
+          <button type="button" class="float-sub-chip area-jump-btn active" data-area="all">全体</button>
+          <button type="button" class="float-sub-chip area-jump-btn" data-area="todoroki">等々力駅側</button>
+          <button type="button" class="float-sub-chip area-jump-btn" data-area="oyamadai">尾山台駅側</button>
+          <button type="button" class="float-sub-chip layer-toggle-btn active" data-layer="safeRoutes">● 安心道</button>
+          <button type="button" class="float-sub-chip layer-toggle-btn active" data-layer="cautions">⚠️ 坂・階段</button>
+        </div>
 
-          <div class="directory-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-              <h2 style="margin:0;font-size:0.9rem;font-weight:800;">等々力・尾山台スポット一覧</h2>
-              <span id="directory-count" class="badge-tag tag-public">12 スポット</span>
-            </div>
-
-            <div class="search-box-wrap">
-              <svg class="search-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" id="spot-search-input" class="search-field" placeholder="施設名・設備で検索（例：尾山台、授乳室、ベンチ、トイレ）" aria-label="スポット検索">
-            </div>
-
-            <div id="directory-list" class="directory-list"></div>
-          </div>
+        <!-- ルート表示中フローティングバナー -->
+        <div class="active-route-banner" id="map-route-banner">
+          <span id="map-route-banner-text">安心ルート表示中</span>
+          <button type="button" class="btn-clear-route" id="btn-clear-map-route">ルート解除 ×</button>
         </div>
       </div>
-    </section>
 
-    <!-- ビュー2：安心バリアフリールート＆地形ガイド -->
-    <section id="view-route" class="view-panel" aria-label="安心ルート検索画面">
-      <div class="route-hero-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;">
-          <h2 style="margin:0;font-size:1rem;font-weight:800;">安心して移動できる道・バリアフリールート検索</h2>
-          <span style="font-size:0.77rem;color:var(--text-muted);">急な坂道や渓谷の階段を避けた歩きやすいルートを提案します</span>
+      <!-- 指でピンチ拡大縮小・ドラッグ自由移動できるマップキャンバス -->
+      <div class="gesture-map-canvas" id="gesture-map-canvas">
+        <svg id="neighborhood-svg" class="illustrated-map-svg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet" role="region" aria-label="指で拡大縮小・移動できる等々力・尾山台イラストマップ">
+          <defs>
+            <linearGradient id="parkFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#dcf5c9"/>
+              <stop offset="100%" stop-color="#bfe7a5"/>
+            </linearGradient>
+            <linearGradient id="riverFill" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stop-color="#93c5fd"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+            <linearGradient id="cliffShade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#efe6cf" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#fbf8ef" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 縦長スマホ画面でピンチ・パンしても余白が途切れない広大ベース背景 -->
+          <rect x="-900" y="-900" width="3000" height="2600" fill="#fbf8ef"/>
+
+          <!-- 背景イラストレイヤー（1200x720） -->
+          <g transform="scale(1.30435, 1.28571)">
+            <rect x="40" y="55" width="840" height="370" rx="24" fill="#f6f2e4" opacity="0.55"/>
+            <path d="M -120,428 Q 320,412 560,425 T 1040,436 L 1040,478 Q 560,465 320,452 T -120,468 Z" fill="url(#cliffShade)"/>
+
+            <!-- 緑地1：等々力渓谷公園 -->
+            <path d="M 158,220 L 326,226 L 340,396 L 152,380 Z" fill="url(#parkFill)" stroke="#a3d987" stroke-width="1.8" stroke-linejoin="round"/>
+
+            <!-- 緑地2：等々力一丁目公園 -->
+            <rect x="76" y="405" width="180" height="100" rx="26" fill="url(#parkFill)" stroke="#a3d987" stroke-width="1.8"/>
+            <ellipse cx="122" cy="480" rx="24" ry="10" fill="#bae6fd" opacity="0.9"/>
+            <g transform="translate(212, 434)">
+              <line x1="-10" y1="12" x2="-4" y2="-4" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="-8" y1="6" x2="-5" y2="6" stroke="#64748b" stroke-width="1.4"/>
+              <path d="M -4,-4 Q 4,4 12,12" fill="none" stroke="#f97316" stroke-width="2.8" stroke-linecap="round"/>
+              <line x1="-4" y1="-4" x2="-4" y2="12" stroke="#94a3b8" stroke-width="1.6"/>
+            </g>
+            <g transform="translate(216, 482)">
+              <rect x="-10" y="-4" width="20" height="4" rx="1.5" fill="#b45309"/>
+              <rect x="-11" y="1" width="22" height="3" rx="1" fill="#92400e"/>
+              <line x1="-7" y1="4" x2="-7" y2="8" stroke="#78350f" stroke-width="1.8"/>
+              <line x1="7" y1="4" x2="7" y2="8" stroke="#78350f" stroke-width="1.8"/>
+            </g>
+
+            <!-- 緑地3：キャンパス周辺 -->
+            <rect x="555" y="476" width="170" height="62" rx="20" fill="#e6f4dc" stroke="#bde3a4" stroke-width="1.4"/>
+
+            <!-- 谷沢川 -->
+            <path d="M 272,-120 C 266,30 255,215 266,285 C 278,365 298,465 335,680"
+                  fill="none" stroke="url(#riverFill)" stroke-width="22" stroke-linecap="round"/>
+            <path d="M 272,-120 C 266,30 255,215 266,285 C 278,365 298,465 335,680"
+                  fill="none" stroke="#e0f2fe" stroke-width="2.8" stroke-dasharray="9 14" stroke-linecap="round"/>
+
+            <!-- 主要道路ネットワーク -->
+            <g stroke="#e0dac9" stroke-linecap="round" fill="none">
+              <line x1="-150" y1="112" x2="1080" y2="88" stroke-width="23"/>
+              <line x1="-80" y1="244" x2="1040" y2="258" stroke-width="17"/>
+              <line x1="-150" y1="378" x2="1080" y2="410" stroke-width="23"/>
+              <line x1="-150" y1="516" x2="1080" y2="528" stroke-width="19"/>
+              <line x1="292" y1="-90" x2="236" y2="660" stroke-width="19"/>
+              <line x1="104" y1="-50" x2="94" y2="640" stroke-width="15"/>
+              <line x1="458" y1="-60" x2="438" y2="650" stroke-width="17"/>
+              <line x1="712" y1="-60" x2="652" y2="660" stroke-width="23"/>
+              <line x1="825" y1="92" x2="808" y2="405" stroke-width="15"/>
+            </g>
+
+            <g stroke="#ffffff" stroke-linecap="round" fill="none">
+              <line x1="-150" y1="112" x2="1080" y2="88" stroke-width="17"/>
+              <line x1="-80" y1="244" x2="1040" y2="258" stroke-width="12"/>
+              <line x1="-150" y1="378" x2="1080" y2="410" stroke-width="17"/>
+              <line x1="-150" y1="516" x2="1080" y2="528" stroke-width="14"/>
+              <line x1="292" y1="-90" x2="236" y2="660" stroke-width="14"/>
+              <line x1="104" y1="-50" x2="94" y2="640" stroke-width="11"/>
+              <line x1="458" y1="-60" x2="438" y2="650" stroke-width="12"/>
+              <line x1="825" y1="92" x2="808" y2="405" stroke-width="11"/>
+              <line x1="712" y1="-60" x2="652" y2="660" stroke-width="17"/>
+            </g>
+
+            <!-- ハッピーロード尾山台 -->
+            <line x1="700" y1="202" x2="674" y2="400" stroke="#fef3c7" stroke-width="15" stroke-linecap="round"/>
+            <line x1="700" y1="202" x2="674" y2="400" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4 8" opacity="0.5"/>
+
+            <!-- 街並みの家・お店のミニイラスト -->
+            <g transform="translate(152, 142) scale(0.88)">
+              <rect x="-11" y="-2" width="22" height="15" rx="2" fill="#fffdf7" stroke="#d4c5a9" stroke-width="1.4"/>
+              <polygon points="-14,-2 0,-13 14,-2" fill="#f9a8d4" stroke="#db2777" stroke-width="1.2" stroke-linejoin="round"/>
+              <rect x="-3" y="4" width="6" height="9" rx="1" fill="#d4c5a9"/>
+            </g>
+            <g transform="translate(565, 138) scale(0.88)">
+              <rect x="-12" y="-2" width="24" height="15" rx="2" fill="#fffdf7" stroke="#d4c5a9" stroke-width="1.4"/>
+              <polygon points="-15,-2 0,-13 15,-2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" stroke-linejoin="round"/>
+              <rect x="-7" y="3" width="5" height="5" rx="1" fill="#bae6fd"/>
+              <rect x="2" y="3" width="5" height="5" rx="1" fill="#bae6fd"/>
+            </g>
+            <g transform="translate(382, 342) scale(0.88)">
+              <rect x="-10" y="-2" width="20" height="14" rx="2" fill="#fffdf7" stroke="#d4c5a9" stroke-width="1.4"/>
+              <polygon points="-13,-2 0,-12 13,-2" fill="#fcd34d" stroke="#d97706" stroke-width="1.2" stroke-linejoin="round"/>
+              <rect x="-2.5" y="4" width="5" height="8" rx="1" fill="#d4c5a9"/>
+            </g>
+            <g transform="translate(722, 274) scale(0.88)">
+              <rect x="-11" y="-1" width="22" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+              <path d="M -13,-1 L -9,-8 L 9,-8 L 13,-1 Z" fill="#fb7185"/>
+              <line x1="-5" y1="-8" x2="-5" y2="-1" stroke="#ffffff" stroke-width="2.2"/>
+              <line x1="5" y1="-8" x2="5" y2="-1" stroke="#ffffff" stroke-width="2.2"/>
+            </g>
+            <g transform="translate(656, 294) scale(0.88)">
+              <rect x="-10" y="-1" width="20" height="13" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+              <path d="M -12,-1 L -8,-7 L 8,-7 L 12,-1 Z" fill="#34d399"/>
+              <line x1="-4" y1="-7" x2="-4" y2="-1" stroke="#ffffff" stroke-width="2"/>
+              <line x1="4" y1="-7" x2="4" y2="-1" stroke="#ffffff" stroke-width="2"/>
+            </g>
+
+            <!-- ゴルフ橋 -->
+            <g transform="translate(263, 250) rotate(-6) scale(0.92)">
+              <rect x="-22" y="-7" width="44" height="14" rx="3.5" fill="#c26a1b" stroke="#78350f" stroke-width="1.5"/>
+              <line x1="-13" y1="-7" x2="-13" y2="7" stroke="#fde68a" stroke-width="1.4"/>
+              <line x1="0" y1="-7" x2="0" y2="7" stroke="#fde68a" stroke-width="1.4"/>
+              <line x1="13" y1="-7" x2="13" y2="7" stroke="#fde68a" stroke-width="1.4"/>
+            </g>
+
+            <!-- 東急大井町線 ＋ オレンジ電車 -->
+            <path d="M -150,170 L 1080,210" fill="none" stroke="#fed7aa" stroke-width="8.5"/>
+            <path d="M -150,170 L 1080,210" fill="none" stroke="#ea580c" stroke-width="3"/>
+            <path d="M -150,170 L 1080,210" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="7 7"/>
+            <g transform="translate(500, 185) rotate(1.8) scale(0.86)">
+              <rect x="-22" y="-11" width="44" height="16" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+              <rect x="-21" y="-2" width="42" height="5" rx="1.5" fill="#f97316"/>
+              <rect x="-16" y="-8" width="8" height="5" rx="1" fill="#bae6fd"/>
+              <rect x="-4" y="-8" width="8" height="5" rx="1" fill="#bae6fd"/>
+              <rect x="8" y="-8" width="8" height="5" rx="1" fill="#bae6fd"/>
+              <circle cx="-13" cy="6.5" r="2.2" fill="#475569"/>
+              <circle cx="13" cy="6.5" r="2.2" fill="#475569"/>
+            </g>
+
+            <!-- 街路樹・公園の木 -->
+            <g>
+              <g transform="translate(180, 256) scale(0.88)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#84cc16"/><circle cx="-4" cy="-3" r="4" fill="#bef264" opacity="0.6"/></g>
+              <g transform="translate(174, 352) scale(0.88)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="12" fill="#65a30d"/></g>
+              <g transform="translate(316, 344) scale(0.88)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#84cc16"/></g>
+              <g transform="translate(104, 434) scale(0.88)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#84cc16"/></g>
+              <g transform="translate(378, 148) scale(0.88)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="9.5" fill="#84cc16"/></g>
+              <g transform="translate(632, 152) scale(0.88)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="9.5" fill="#84cc16"/></g>
+              <g transform="translate(848, 298) scale(0.88)"><rect x="-2" y="6" width="4" height="7" fill="#92400e"/><circle r="11" fill="#65a30d"/></g>
+              <g transform="translate(580, 502) scale(0.88)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="10" fill="#84cc16"/></g>
+              <g transform="translate(702, 502) scale(0.88)"><rect x="-1.8" y="5" width="3.6" height="6" fill="#92400e"/><circle r="10" fill="#84cc16"/></g>
+            </g>
+
+            <!-- ミニ信号機 -->
+            <g transform="translate(281, 104) scale(0.88)">
+              <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#334155"/>
+              <circle cx="-6" cy="0" r="2.3" fill="#22c55e"/><circle cx="0" cy="0" r="2.3" fill="#eab308"/><circle cx="6" cy="0" r="2.3" fill="#ef4444"/>
+            </g>
+            <g transform="translate(446, 391) scale(0.88)">
+              <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#334155"/>
+              <circle cx="-6" cy="0" r="2.3" fill="#22c55e"/><circle cx="0" cy="0" r="2.3" fill="#eab308"/><circle cx="6" cy="0" r="2.3" fill="#ef4444"/>
+            </g>
+            <g transform="translate(674, 398) scale(0.88)">
+              <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#334155"/>
+              <circle cx="-6" cy="0" r="2.3" fill="#22c55e"/><circle cx="0" cy="0" r="2.3" fill="#eab308"/><circle cx="6" cy="0" r="2.3" fill="#ef4444"/>
+            </g>
+          </g>
+
+          <!-- 動的レイヤー -->
+          <g id="svg-safe-network"></g>
+          <g id="svg-active-route"></g>
+          <g id="svg-road-ramps"></g>
+          <g id="svg-road-cautions"></g>
+          <g id="svg-spots"></g>
+        </svg>
+      </div>
+
+      <!-- 右側：片手でも操作できる補助ズームボタン -->
+      <div class="map-side-controls" aria-label="ズーム操作">
+        <button type="button" class="fab-ctrl-btn" id="btn-zoom-in" aria-label="拡大">＋</button>
+        <button type="button" class="fab-ctrl-btn" id="btn-zoom-out" aria-label="縮小">−</button>
+        <button type="button" class="fab-ctrl-btn" id="btn-zoom-reset" aria-label="全体に戻す" style="font-size:0.72rem;">全体</button>
+      </div>
+
+      <!-- 左下ミニ凡例 -->
+      <div class="map-mini-legend" id="map-mini-legend">
+        <span><i class="legend-dot" style="background:#059669"></i>公園</span>
+        <span><i class="legend-dot" style="background:#e11d48"></i>子育て</span>
+        <span><i class="legend-dot" style="background:#6d28d9"></i>公共</span>
+        <span><i class="legend-dot" style="background:#2563eb"></i>病院</span>
+        <span><i class="legend-dot" style="background:#0d9488"></i>スロープ</span>
+        <span><i class="legend-dot" style="background:#d97706"></i>坂・階段注意</span>
+      </div>
+
+      <!-- Googleマップ風 下部ポップアップ詳細シート（ピンをタップした時だけスライド表示） -->
+      <div class="map-bottom-sheet" id="map-bottom-sheet" aria-live="polite">
+        <div class="sheet-handle"></div>
+        <button type="button" class="sheet-close-btn" id="btn-close-sheet" aria-label="詳細を閉じる">×</button>
+        <div id="bottom-sheet-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       タブ2：世代別スポット検索・一覧
+       ========================================================= -->
+  <section id="view-list" class="view-panel" aria-label="施設・居場所一覧">
+    <div class="page-container">
+      <div class="surface-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.65rem;">
+          <h2 style="margin:0;font-size:1rem;font-weight:800;">世代別にスポットを探す</h2>
+          <span id="directory-count" class="badge-tag tag-public">12 スポット</span>
         </div>
+
+        <div class="list-persona-strip" role="group" aria-label="一覧の世代フィルター">
+          <button type="button" class="float-persona-chip active" data-mode="all">すべて</button>
+          <button type="button" class="float-persona-chip" data-mode="parenting">👶 子育て世帯</button>
+          <button type="button" class="float-persona-chip" data-mode="senior">🧓 高齢者</button>
+          <button type="button" class="float-persona-chip" data-mode="disability">♿ 障害のある方</button>
+        </div>
+
+        <div class="search-box-wrap">
+          <svg class="search-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="spot-search-input" class="search-field" placeholder="施設名や設備で検索（例：授乳室、ベンチ、トイレ、尾山台）" aria-label="スポット検索">
+        </div>
+
+        <div id="spot-cards-grid" class="spot-cards-grid"></div>
+      </div>
+
+      <footer class="app-footer">
+        <strong>ご利用にあたって（大学PBL授業プロトタイプ）</strong><br>
+        本サイトは大学のPBL授業における地域課題解決提案用の試作Webマップです。等々力駅・尾山台駅周辺の施設設備および坂道・段差回避ルートは提案モデルを含みます。実際の移動時は現地の案内や各施設の公式情報をご確認ください。
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       タブ3：安心バリアフリールート検索 ＆ 坂道・段差一覧
+       ========================================================= -->
+  <section id="view-route" class="view-panel" aria-label="安心ルート検索">
+    <div class="page-container">
+      <div class="surface-card">
+        <h2 style="margin:0 0 0.2rem;font-size:1rem;font-weight:800;">安心して移動できる道・ルート検索</h2>
+        <p style="margin:0;font-size:0.8rem;color:var(--text-muted);">
+          急な坂道（国分寺崖線）や渓谷の階段を自動で避けた、平坦で移動しやすいルートを提案します。
+        </p>
 
         <div class="route-controls-grid">
           <div>
@@ -361,47 +312,43 @@
             <select id="route-to-select" class="modern-select"></select>
           </div>
           <div>
-            <button type="button" class="btn-outline" id="btn-swap-route">⇅ 出発・到着を入替</button>
+            <button type="button" class="btn-outline" id="btn-swap-route">⇅ 入替</button>
           </div>
         </div>
 
         <div id="route-result-container" aria-live="polite"></div>
       </div>
 
-      <div id="map-slot-route" style="margin-bottom:1.1rem;"></div>
-
       <div class="surface-card">
-        <h3 style="margin:0 0 0.25rem;font-size:0.95rem;font-weight:800;">等々力駅〜尾山台駅周辺の坂道・段差・スロープ確認ポイント</h3>
+        <h3 style="margin:0 0 0.25rem;font-size:0.95rem;font-weight:800;">坂道・段差・スロープ確認ポイント</h3>
         <p style="margin:0;font-size:0.8rem;color:var(--text-muted);">
-          カードをクリックすると、イラストマップ上の該当ポイントをハイライト表示します。
+          タップするとマップ画面に切り替わり、該当場所をズームして表示します。
         </p>
         <div id="road-points-grid" class="hazard-cards-grid"></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- フッター -->
-    <footer class="app-footer">
-      <strong>ご利用にあたって（大学PBL授業プロトタイプ）</strong><br>
-      本サイトは大学のPBL授業における地域課題解決提案用の試作Webマップです。等々力駅・尾山台駅周辺の施設設備および坂道・段差回避ルートはデフォルメした提案モデルを含みます。実際の移動時は現地の案内や各施設の公式情報をご確認ください。
-    </footer>
-  </main>
-
-  <!-- ボトムナビゲーション -->
+  <!-- 下部3タブナビゲーション -->
   <nav class="bottom-dock" aria-label="メインナビゲーション">
     <div class="bottom-dock-inner" role="tablist">
       <button type="button" class="dock-btn active" data-view="map" role="tab" aria-selected="true">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-        <span>街マップ</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        <span>マップ</span>
+      </button>
+      <button type="button" class="dock-btn" data-view="list" role="tab" aria-selected="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>施設一覧</span>
       </button>
       <button type="button" class="dock-btn" data-view="route" role="tab" aria-selected="false">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
-        <span>安心ルート検索</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+        <span>安心ルート</span>
       </button>
     </div>
   </nav>
 
   <!-- QR専用アクセスゲート -->
-  <div class="qr-gate-overlay no-print" id="qr-gate-overlay">
+  <div class="qr-gate-overlay" id="qr-gate-overlay">
     <div class="gate-card">
       <div style="font-size:2rem;margin-bottom:0.4rem;">🔒</div>
       <h2 style="margin:0 0 0.5rem;font-size:1.1rem;font-weight:800;">QRコード専用Webマップです</h2>
