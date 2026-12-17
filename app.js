@@ -7,6 +7,13 @@
 
   const QR_ACCESS_KEY = 'tdrk2026';
 
+  const MODE_HINTS = {
+    all: '✨ 指でピンチ拡大・スワイプ移動できます。気になるイラストをタップ！',
+    parenting: '👶 授乳室・おむつ交換台・親子で過ごせる場所をハイライト中',
+    senior: '🪑 休憩ベンチ・トイレ・病院・坂の少ないルート向けスポットを表示中',
+    disability: '♿ 段差なし入口・エレベーター・多目的トイレ対応スポットを表示中'
+  };
+
   // 等々力駅〜尾山台駅周辺 12スポット（1200x720 ワールド座標）
   const SPOTS = [
     {
@@ -23,7 +30,7 @@
       y: 134,
       nodeId: 'N_OFFICE',
       personas: ['parenting', 'senior', 'disability'],
-      description: '等々力駅すぐ北側のバリアフリー新庁舎。個室授乳室（ベビールーム）・おむつ交換台・調乳器、だれでもトイレ、高齢者・障害福祉窓口を完備しています。',
+      description: '等々力駅すぐ北側のバリアフリー新庁舎。個室授乳室（ベビールーム）・おむつ交換台・調乳器、だれでもトイレ、くらし・福祉の相談窓口を完備しています。',
       features: ['個室授乳室・調乳器', 'おむつ交換台', '大型エレベーター', 'だれでもトイレ'],
       mobilityNote: '駅前広場から段差ゼロのフラットエントランス（自動ドア）でスムーズに入館できます。',
       hours: '8:30〜17:00'
@@ -42,7 +49,7 @@
       y: 118,
       nodeId: 'N_JIDO',
       personas: ['parenting', 'senior'],
-      description: '乳幼児から小学生の遊び場としてはもちろん、地域のシニア世代との多世代交流イベントも開かれる地域拠点です。',
+      description: '乳幼児から小学生の遊び場としてはもちろん、地域の幅広い世代が集まる交流イベントも開かれるあたたかい地域拠点です。',
       features: ['親子ひろば', '多世代交流', '授乳・おむつ替え可', 'ベビーカー置場'],
       mobilityNote: '目黒通り北側の平坦な歩道からスロープ入口を通って段差なく入れます。',
       hours: '9:30〜18:00（月・祝休）'
@@ -214,8 +221,8 @@
       nodeId: 'N_HAPPY',
       personas: ['parenting', 'senior', 'disability'],
       description: '尾山台駅から環八通りまで続く活気ある商店街。路面が滑らかで勾配がほとんどなく、16〜18時は歩行者天国になる多世代にやさしい通りです。',
-      features: ['段差の少ないカラー舗装', '歩行者天国(16〜18時)', '休憩スポット'],
-      mobilityNote: 'ベビーカーや車いす、シルバーカーでも安心して移動できる尾山台エリアのメイン安心ルートです。',
+      features: ['段差の少ないカラー舗装', '歩行者天国(16〜18時)', 'ベンチ・休憩スポット'],
+      mobilityNote: 'ベビーカーや車いす、お買い物カートでも安心して移動できる尾山台エリアのメイン安心ルートです。',
       hours: '歩行者天国 16:00〜18:00'
     },
     {
@@ -711,7 +718,9 @@
     if (gateEl && !unlocked) gateEl.classList.add('locked');
 
     const mode = params.get('mode');
-    if (mode && ['all', 'parenting', 'senior', 'disability'].includes(mode)) {
+    if (mode === 'rest') state.persona = 'senior';
+    else if (mode === 'stepfree') state.persona = 'disability';
+    else if (mode && ['all', 'parenting', 'senior', 'disability'].includes(mode)) {
       state.persona = mode;
     }
 
@@ -929,13 +938,16 @@
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('class', `svg-road-node${matchPersona || isSelected ? '' : ' svg-node-dimmed'}`);
       g.setAttribute('transform', `translate(${rp.x}, ${rp.y})`);
+      g.setAttribute('filter', 'url(#pinShadow)');
 
       g.innerHTML = `
         <title>${rp.name}</title>
-        <circle r="21" fill="transparent"/>
-        ${isSelected ? `<circle r="18" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="3 3"/>` : ''}
-        <circle r="13.5" fill="${fill}" stroke="#ffffff" stroke-width="2.2"/>
-        ${getRoadPictogram(rp)}
+        <circle r="24" fill="transparent"/>
+        ${isSelected ? `<circle r="21" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-dasharray="4 3"/>` : ''}
+        <circle r="15.5" fill="${fill}" stroke="#ffffff" stroke-width="2.5"/>
+        <g transform="scale(1.15)">
+          ${getRoadPictogram(rp)}
+        </g>
       `;
       g.addEventListener('click', (ev) => {
         if (wasDragged) return;
@@ -1038,24 +1050,25 @@
       const dimmed = !matchPersona && !isSelected;
       const col = palette[spot.category] || palette.public;
       const shortTag = spot.tinyName;
-      const tagW = shortTag.length * 10 + 12;
+      const tagW = shortTag.length * 13.5 + 18;
 
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('class', `svg-spot-node${dimmed ? ' svg-node-dimmed' : ''}`);
       g.setAttribute('transform', `translate(${spot.x}, ${spot.y})`);
+      g.setAttribute('filter', 'url(#pinShadow)');
 
       g.innerHTML = `
         <title>${spot.name}</title>
-        <circle cx="0" cy="2" r="27" fill="transparent"/>
-        ${isSelected ? `<circle cx="0" cy="-6" r="26" fill="${col.main}" opacity="0.22"/>` : ''}
-        <circle cx="0" cy="-6" r="19.5" fill="#ffffff" stroke="${isSelected ? '#0f172a' : col.main}" stroke-width="${isSelected ? 3.2 : 2.2}"/>
-        <g transform="translate(0, -6)">
+        <circle cx="0" cy="4" r="32" fill="transparent"/>
+        ${isSelected ? `<circle cx="0" cy="-8" r="31" fill="${col.main}" opacity="0.24"/>` : ''}
+        <circle cx="0" cy="-8" r="23.5" fill="#ffffff" stroke="${isSelected ? '#1e293b' : col.main}" stroke-width="${isSelected ? 3.5 : 2.6}"/>
+        <g transform="translate(0, -8) scale(1.2)">
           ${getSpotMiniIllustration(spot.id)}
         </g>
-        <rect x="${-tagW / 2}" y="15.5" width="${tagW}" height="15.5" rx="7.5"
-          fill="${isSelected ? '#0f172a' : '#ffffff'}" fill-opacity="0.95"
-          stroke="${isSelected ? '#0f172a' : col.main}" stroke-width="1.2"/>
-        <text x="0" y="26.5" text-anchor="middle" font-size="9.5" font-weight="800"
+        <rect x="${-tagW / 2}" y="18" width="${tagW}" height="22" rx="11"
+          fill="${isSelected ? '#1e293b' : '#ffffff'}"
+          stroke="${isSelected ? '#1e293b' : col.main}" stroke-width="1.6"/>
+        <text x="0" y="33.5" text-anchor="middle" font-size="13" font-weight="900"
           fill="${isSelected ? '#ffffff' : '#1e293b'}">${shortTag}</text>
       `;
       g.addEventListener('click', (ev) => {
@@ -1084,17 +1097,17 @@
       }
       const chips = spot.features.map((f) => `<span class="spec-chip">${f}</span>`).join('');
       body.innerHTML = `
-        <div style="display:flex;align-items:center;gap:0.45rem;margin-bottom:0.25rem;padding-right:28px;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;padding-right:34px;">
           <span class="badge-tag tag-${spot.category}">${spot.glyph} ${spot.categoryLabel}</span>
-          <span style="font-size:0.72rem;color:var(--text-muted);font-weight:600;">${spot.hours}</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);font-weight:700;">${spot.hours}</span>
         </div>
-        <h3 style="margin:0 0 0.25rem;font-size:1.05rem;font-weight:800;">${spot.name}</h3>
-        <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">${spot.description}</p>
+        <h3 style="margin:0 0 0.35rem;font-size:1.18rem;font-weight:900;">${spot.name}</h3>
+        <p style="margin:0;font-size:0.92rem;color:var(--text-secondary);">${spot.description}</p>
         <div class="spec-chips">${chips}</div>
-        <div style="font-size:0.78rem;color:var(--text-secondary);background:var(--bg-subtle);padding:0.5rem 0.65rem;border-radius:8px;margin-bottom:0.65rem;">
-          <strong style="color:var(--text-primary);">道の状態：</strong>${spot.mobilityNote}
+        <div style="font-size:0.88rem;color:var(--text-primary);background:var(--bg-warm-tint);border:1px solid #f3e3c3;padding:0.6rem 0.75rem;border-radius:10px;margin-bottom:0.8rem;">
+          <strong>🛣️ 道のあんしん情報：</strong>${spot.mobilityNote}
         </div>
-        <div style="display:flex;gap:0.5rem;">
+        <div style="display:flex;gap:0.55rem;">
           <button type="button" class="btn-solid" style="flex:1;" id="sheet-route-to">🧭 ここへ安心ルート案内</button>
           <button type="button" class="btn-outline" id="sheet-route-from">出発地に設定</button>
         </div>
@@ -1122,11 +1135,11 @@
         animateCameraTo(rp.x, rp.y + 30, Math.max(cam.zoom, 1.55), 300);
       }
       body.innerHTML = `
-        <div style="margin-bottom:0.3rem;padding-right:28px;">
+        <div style="margin-bottom:0.35rem;padding-right:34px;">
           <span class="badge-tag tag-${rp.type}">${rp.typeLabel}</span>
         </div>
-        <h3 style="margin:0 0 0.35rem;font-size:1.02rem;font-weight:800;">${rp.name}</h3>
-        <p style="margin:0;font-size:0.83rem;color:var(--text-secondary);">${rp.detail}</p>
+        <h3 style="margin:0 0 0.4rem;font-size:1.14rem;font-weight:900;">${rp.name}</h3>
+        <p style="margin:0;font-size:0.92rem;color:var(--text-secondary);">${rp.detail}</p>
       `;
     }
 
@@ -1188,21 +1201,21 @@
     grid.innerHTML = filtered.map((s) => `
       <div class="spot-card-item">
         <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;margin-bottom:0.35rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;margin-bottom:0.4rem;">
             <span class="badge-tag tag-${s.category}">${s.glyph} ${s.categoryLabel}</span>
-            <span style="font-size:0.72rem;color:var(--text-muted);font-weight:700;">${s.areaLabel}</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">${s.areaLabel}</span>
           </div>
-          <h3 style="margin:0 0 0.25rem;font-size:0.98rem;font-weight:800;">${s.name}</h3>
-          <p style="margin:0;font-size:0.8rem;color:var(--text-secondary);">${s.description}</p>
+          <h3 style="margin:0 0 0.3rem;font-size:1.08rem;font-weight:900;">${s.name}</h3>
+          <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">${s.description}</p>
           <div class="spec-chips">
             ${s.features.map((f) => `<span class="spec-chip">${f}</span>`).join('')}
           </div>
         </div>
-        <div style="display:flex;gap:0.45rem;">
-          <button type="button" class="btn-solid" style="flex:1;min-height:38px;font-size:0.8rem;" data-jump-spot="${s.id}">
+        <div style="display:flex;gap:0.5rem;">
+          <button type="button" class="btn-solid" style="flex:1;" data-jump-spot="${s.id}">
             🗺️ マップで見る
           </button>
-          <button type="button" class="btn-outline" style="min-height:38px;font-size:0.8rem;" data-route-spot="${s.id}">
+          <button type="button" class="btn-outline" data-route-spot="${s.id}">
             🧭 ルート
           </button>
         </div>
@@ -1253,9 +1266,9 @@
             <span class="badge-tag tag-ramp">✓ 急坂・渓谷階段を自動回避</span>
           </div>
           <div class="kpi-strip">
-            <span class="kpi-pill">距離：約 ${route.distance.toLocaleString()} m</span>
-            <span class="kpi-pill">通常徒歩：約 ${route.minWalk} 分</span>
-            <span class="kpi-pill">ベビーカー・シニア・車いす：約 ${route.minGentle} 分</span>
+            <span class="kpi-pill">📏 距離：約 ${route.distance.toLocaleString()} m</span>
+            <span class="kpi-pill">🚶 徒歩：約 ${route.minWalk} 分</span>
+            <span class="kpi-pill">🌿 ゆっくり・ベビーカー・車いす：約 ${route.minGentle} 分</span>
           </div>
           <ol class="step-timeline">
             ${route.steps.map((st) => `<li>${st}</li>`).join('')}
@@ -1292,11 +1305,15 @@
     });
   }
 
-  // 世代チップの同期更新
+  // スタイル切替チップ＆ヒントバーの同期更新
   function syncPersonaChips() {
     document.querySelectorAll('.float-persona-chip').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-mode') === state.persona);
     });
+    const hintEl = document.getElementById('map-mode-hint');
+    if (hintEl) {
+      hintEl.textContent = MODE_HINTS[state.persona] || MODE_HINTS.all;
+    }
   }
 
   // タブ切り替え
