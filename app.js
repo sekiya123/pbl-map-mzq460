@@ -26,8 +26,8 @@
       category: 'public',
       categoryLabel: '公共・子育て・福祉',
       glyph: '🏛️',
-      x: 293,
-      y: 134,
+      x: 376,
+      y: 160,
       nodeId: 'N_OFFICE',
       personas: ['parenting', 'senior', 'disability'],
       description: '等々力駅すぐ北側のバリアフリー新庁舎。個室授乳室（ベビールーム）・おむつ交換台・調乳器、だれでもトイレ、くらし・福祉の相談窓口を完備しています。',
@@ -45,8 +45,8 @@
       category: 'parent',
       categoryLabel: '子育て支援・交流',
       glyph: '🎠',
-      x: 593,
-      y: 118,
+      x: 486,
+      y: 150,
       nodeId: 'N_JIDO',
       personas: ['parenting', 'senior'],
       description: '乳幼児から小学生の遊び場としてはもちろん、地域の幅広い世代が集まる交流イベントも開かれるあたたかい地域拠点です。',
@@ -64,8 +64,8 @@
       category: 'station',
       categoryLabel: '駅・交通',
       glyph: '🚉',
-      x: 372,
-      y: 237,
+      x: 318,
+      y: 238,
       nodeId: 'N_TODO_ST',
       personas: ['parenting', 'senior', 'disability'],
       description: '玉川総合支所や等々力渓谷の最寄り駅。スロープ改札と多機能トイレがあり、総合支所や渓谷地上広場へ歩いてアクセスできます。',
@@ -83,8 +83,8 @@
       category: 'medical',
       categoryLabel: '医療・生活施設',
       glyph: '🏥',
-      x: 125,
-      y: 270,
+      x: 115,
+      y: 288,
       nodeId: 'N_HOSP',
       personas: ['senior', 'disability', 'parenting'],
       description: '地域の安心を支える総合医療機関。屋根付きの乗降スペースや手すり付きスロープ、貸出用車いす、院内多目的トイレを備えています。',
@@ -102,8 +102,8 @@
       category: 'park',
       categoryLabel: '公園・休憩場所',
       glyph: '🌲',
-      x: 280,
-      y: 418,
+      x: 234,
+      y: 392,
       nodeId: 'N_KEIKOKU',
       personas: ['parenting', 'senior', 'disability'],
       description: '豊かな緑と谷沢川のせせらぎを感じられる自然公園。地上部の広場には木陰のベンチと車いす対応トイレが整備されています。',
@@ -121,8 +121,8 @@
       category: 'parent',
       categoryLabel: '子育て支援',
       glyph: '🧒',
-      x: 582,
-      y: 414,
+      x: 464,
+      y: 412,
       nodeId: 'N_HOIKU',
       personas: ['parenting'],
       description: '等々力駅と尾山台駅の中間の落ち着いた住宅街にある認可保育施設。ベビーカー送迎でも通りやすい平坦な生活道路に面しています。',
@@ -140,8 +140,8 @@
       category: 'park',
       categoryLabel: '公園・休憩場所',
       glyph: '🌳',
-      x: 211,
-      y: 594,
+      x: 342,
+      y: 556,
       nodeId: 'N_PARK1',
       personas: ['parenting', 'senior', 'disability'],
       description: '日当たりの良いベンチとトイレ、遊具が揃う地域公園。お散歩途中の休憩や子どもの外遊びにぴったりの憩いスポットです。',
@@ -159,8 +159,8 @@
       category: 'station',
       categoryLabel: '駅・交通',
       glyph: '🚉',
-      x: 913,
-      y: 255,
+      x: 870,
+      y: 256,
       nodeId: 'N_OYA_ST',
       personas: ['parenting', 'senior', 'disability'],
       description: 'ハッピーロード尾山台商店街に直結する駅。上下線ホームそれぞれにスロープ改札と車いす対応トイレがあり、段差なく街へ出られます。',
@@ -178,8 +178,8 @@
       category: 'parent',
       categoryLabel: '子育て支援',
       glyph: '💗',
-      x: 1063,
-      y: 183,
+      x: 1038,
+      y: 148,
       nodeId: 'N_HEART',
       personas: ['parenting'],
       description: '乳幼児と保護者が気軽に立ち寄ってホッと一息つける親子の居場所。おもちゃや絵本があり、スタッフに子育て相談もできます。',
@@ -197,8 +197,8 @@
       category: 'public',
       categoryLabel: '公共施設',
       glyph: '📖',
-      x: 728,
-      y: 306,
+      x: 732,
+      y: 326,
       nodeId: 'N_LIB',
       personas: ['parenting', 'senior', 'disability'],
       description: '尾山台駅すぐ近くにある地域の図書館。絵本コーナー・大活字本・静かな読書席があり、外出時の休憩や涼み処としても安心です。',
@@ -216,8 +216,8 @@
       category: 'shopping',
       categoryLabel: '商店街・生活',
       glyph: '🛍️',
-      x: 989,
-      y: 418,
+      x: 922,
+      y: 402,
       nodeId: 'N_HAPPY',
       personas: ['parenting', 'senior', 'disability'],
       description: '尾山台駅から環八通りまで続く活気ある商店街。路面が滑らかで勾配がほとんどなく、16〜18時は歩行者天国になる多世代にやさしい通りです。',
@@ -235,8 +235,8 @@
       category: 'public',
       categoryLabel: '大学・地域拠点',
       glyph: '🎓',
-      x: 837,
-      y: 645,
+      x: 868,
+      y: 634,
       nodeId: 'N_TCU',
       personas: ['parenting', 'senior', 'disability'],
       description: '尾山台駅から南へ進んだ多摩堤通り近くにある大学キャンパス。地域開放イベントや防災拠点としても親しまれています。',
@@ -246,18 +246,18 @@
     }
   ];
 
-  // 坂道・段差・スロープ確認ポイント
+  // 坂道・段差・スロープ確認ポイント（詳細街路の交差点・橋・坂道上に正確配置）
   const ROAD_POINTS = [
     {
       id: 'rp-office-ramp',
-      name: '玉川総合支所 フラット広場＆音響信号',
+      name: '玉川総合支所前 フラット交差点＆音響信号',
       areaLabel: '等々力駅周辺',
       type: 'ramp',
       typeLabel: 'スロープ・音響信号',
-      x: 433,
-      y: 165,
+      x: 320,
+      y: 128,
       personas: ['parenting', 'senior', 'disability'],
-      detail: '目黒通り交差点の音響信号と、段差ゼロで支所・ベビールームへ入れる幅広スロープ広場が連続しています。'
+      detail: '目黒通り×等々力通りの音響信号付き横断歩道と、段差ゼロで支所・授乳室へ入れる幅広歩道が連続しています。'
     },
     {
       id: 'rp-hosp-ramp',
@@ -265,8 +265,8 @@
       areaLabel: '等々力・西エリア',
       type: 'ramp',
       typeLabel: '屋根付きスロープ',
-      x: 177,
-      y: 350,
+      x: 114,
+      y: 356,
       personas: ['senior', 'disability', 'parenting'],
       detail: '雨の日も濡れずに車いすやベビーカーで乗降できる手すり付きスロープエントランスです。'
     },
@@ -276,10 +276,10 @@
       areaLabel: '等々力駅周辺',
       type: 'step',
       typeLabel: '階段・段差注意',
-      x: 381,
-      y: 329,
+      x: 276,
+      y: 326,
       personas: ['parenting', 'senior', 'disability'],
-      detail: '渓谷の川沿い遊歩道へ降りる入口は急な階段になっています。ベビーカー・車いすの方は地上広場側のフラット歩道をご利用ください。'
+      detail: 'ゴルフ橋脇から渓谷底の川沿い遊歩道へ降りる入口は急な階段です。ベビーカー・車いすの方は地上側の公園通りをご利用ください。'
     },
     {
       id: 'rp-park1-ramp',
@@ -287,10 +287,21 @@
       areaLabel: '等々力駅周辺',
       type: 'ramp',
       typeLabel: '段差なしスロープ口',
-      x: 329,
-      y: 543,
+      x: 392,
+      y: 558,
       personas: ['parenting', 'senior', 'disability'],
-      detail: '歩道と公園の境目に段差がなく、ベビーカー・車いす・押し車のまま園内のベンチやトイレへ進めます。'
+      detail: '生活道路から段差なしで公園内へ入れるスロープ入口。ベビーカー・車いす・押し車のままベンチやトイレへ進めます。'
+    },
+    {
+      id: 'rp-kan8-cross',
+      name: '環八通り 信号付きフラット横断歩道',
+      areaLabel: '等々力〜尾山台間',
+      type: 'ramp',
+      typeLabel: '安心横断ポイント',
+      x: 566,
+      y: 480,
+      personas: ['parenting', 'senior', 'disability'],
+      detail: '交通量の多い環八通りを安全に東西横断できる押しボタン・音響対応の信号交差点です。歩道切り下げも滑らかです。'
     },
     {
       id: 'rp-lib-ramp',
@@ -298,10 +309,10 @@
       areaLabel: '尾山台駅周辺',
       type: 'ramp',
       typeLabel: 'スロープ・EV完備',
-      x: 802,
-      y: 337,
+      x: 763,
+      y: 362,
       personas: ['parenting', 'senior', 'disability'],
-      detail: '手すり付きスロープと自動ドアから館内エレベーター・車いす対応トイレへスムーズに移動できます。'
+      detail: '尾山台図書館前の交差点角。手すり付きスロープと自動ドアから館内エレベーター・多目的トイレへ直結しています。'
     },
     {
       id: 'rp-happy-flat',
@@ -309,91 +320,140 @@
       areaLabel: '尾山台駅周辺',
       type: 'ramp',
       typeLabel: '平坦・歩行者天国',
-      x: 890,
-      y: 458,
+      x: 858,
+      y: 365,
       personas: ['parenting', 'senior', 'disability'],
-      detail: '段差や傾斜がほとんどない滑らかなカラー舗装ストリート。16〜18時は歩行者天国になりさらに安心です。'
+      detail: '段差や傾斜がほとんどない石畳風カラー舗装の商店街。16〜18時は歩行者天国になりさらに安心して歩けます。'
     },
     {
       id: 'rp-cliff-slope',
-      name: '国分寺崖線の急坂（寮の坂周辺・勾配約9%）',
+      name: '国分寺崖線の急坂（寮の坂・勾配約9%）',
       areaLabel: '尾山台・南エリア',
       type: 'slope',
       typeLabel: '急な坂道注意（迂回推奨）',
-      x: 877,
-      y: 573,
+      x: 850,
+      y: 552,
       personas: ['parenting', 'senior', 'disability'],
-      detail: '環八通りから南側（都市大・多摩堤通り方面）へ下る急な坂道です。中央通り側の緩やかな迂回ルートを通ると安心です。'
+      detail: 'ハッピーロード南端から都市大・多摩堤通りへ一気に下る国分寺崖線の急坂です。西側の緩勾配ルートへの迂回がおすすめです。'
     },
     {
       id: 'rp-west-slope',
-      name: '渓谷南エリアの坂道（勾配約6%）',
+      name: '等々力二丁目南の坂道（勾配約6%）',
       areaLabel: '等々力駅周辺',
       type: 'slope',
       typeLabel: '坂道注意',
-      x: 476,
-      y: 555,
+      x: 391,
+      y: 504,
       personas: ['senior', 'disability'],
-      detail: '緩やかに傾斜する坂道区間です。上り移動の際は一丁目公園や図書館のベンチで一休みしながら進むのがおすすめです。'
+      detail: '台地から南側へ緩やかに下る坂道区間です。上り移動の際はすぐ南の一丁目公園ベンチでの小休止がおすすめです。'
     }
   ];
 
-  // バリアフリー経路ネットワーク
+  // バリアフリー経路ネットワーク（すべてのノード・エッジが実際の道路中心線に完全一致！）
   const GRAPH_NODES = {
-    N_HOSP:    { x: 133,  y: 316, label: '玉川病院スロープ口' },
-    N_OFFICE:  { x: 368,  y: 134, label: '玉川総合支所前広場' },
-    N_JIDO:    { x: 593,  y: 129, label: '等々力児童館前' },
-    N_TODO_ST: { x: 365,  y: 237, label: '等々力駅スロープ改札前' },
-    N_GOLF_W:  { x: 355,  y: 319, label: '等々力通り・渓谷地上口' },
-    N_KEIKOKU: { x: 307,  y: 418, label: '等々力渓谷公園（地上広場）' },
-    N_KAN8_W:  { x: 334,  y: 496, label: '等々力一丁目北交差点' },
-    N_PARK1:   { x: 323,  y: 572, label: '等々力一丁目公園スロープ口' },
-    N_MID_N:   { x: 590,  y: 244, label: '大井町線沿い中央フラット道' },
-    N_MID_C:   { x: 587,  y: 321, label: '等々力・尾山台連絡歩道' },
-    N_HOIKU:   { x: 582,  y: 414, label: '等々力保育園前' },
-    N_KAN8_C:  { x: 580,  y: 504, label: '環八中央交差点（音響信号）' },
-    N_SOUTH_C: { x: 577,  y: 669, label: '多摩堤通り緩勾配連絡口' },
-    N_LIB:     { x: 763,  y: 324, label: '尾山台図書館スロープ前' },
-    N_OYA_N:   { x: 920,  y: 122, label: '尾山台北交差点' },
-    N_HEART:   { x: 1072, y: 190, label: 'おでかけひろば はぁと前' },
-    N_OYA_ST:  { x: 913,  y: 255, label: '尾山台駅スロープ改札前' },
-    N_HAPPY_N: { x: 905,  y: 327, label: 'ハッピーロード北口' },
-    N_HAPPY:   { x: 895,  y: 418, label: 'ハッピーロード尾山台中央' },
-    N_KAN8_E:  { x: 882,  y: 512, label: 'ハッピーロード南（環八信号）' },
-    N_TCU:     { x: 845,  y: 671, label: '東京都市大学正門前' }
+    N_MEGURO_W: { x: 115, y: 140, label: '目黒通り西交差点' },
+    N_HOSP:     { x: 114, y: 336, label: '玉川病院前通り' },
+    N_WEST_S:   { x: 112, y: 482, label: '等々力西住宅街交差点' },
+    N_MEGURO_T: { x: 320, y: 128, label: '玉川総合支所北交差点（目黒通り）' },
+    N_OFFICE:   { x: 320, y: 188, label: '玉川総合支所・授乳室入口前' },
+    N_JIDO_N:   { x: 429, y: 122, label: '児童館北交差点' },
+    N_JIDO:     { x: 430, y: 188, label: '等々力児童館前通り' },
+    N_KAN8_N:   { x: 542, y: 114, label: '等々力三丁目交差点（目黒通り×環八）' },
+    N_KAN8_C1:  { x: 548, y: 176, label: '環八北横断口' },
+    N_TODO_ST:  { x: 318, y: 275, label: '等々力駅南スロープ改札口' },
+    N_GOLF:     { x: 263, y: 315, label: 'ゴルフ橋（地上歩道）' },
+    N_KEIKOKU:  { x: 196, y: 395, label: '等々力渓谷公園・西側地上広場口' },
+    N_KEIKOKU_S:{ x: 184, y: 482, label: '渓谷南交差点' },
+    N_TODO_C:   { x: 386, y: 356, label: '等々力二丁目交差点' },
+    N_TODO_S:   { x: 390, y: 480, label: '等々力一丁目北交差点' },
+    N_PARK1:    { x: 393, y: 558, label: '等々力一丁目公園スロープ口' },
+    N_TAMA_W:   { x: 396, y: 652, label: '多摩堤通り等々力交差点' },
+    N_RAIL_T:   { x: 462, y: 279, label: '大井町線南沿いフラット通り' },
+    N_HOIKU_N:  { x: 463, y: 358, label: '等々力保育園北角' },
+    N_HOIKU:    { x: 464, y: 414, label: '等々力保育園前' },
+    N_HOIKU_S:  { x: 464, y: 480, label: '保育園南交差点' },
+    N_KAN8_RAIL:{ x: 554, y: 282, label: '環八・大井町線南交差点' },
+    N_KAN8_MID: { x: 559, y: 360, label: '環八中央横断歩道' },
+    N_KAN8_S:   { x: 566, y: 480, label: '環八南信号横断歩道' },
+    N_OYA3_W:   { x: 764, y: 176, label: '尾山台三丁目交差点' },
+    N_OYA_N:    { x: 882, y: 96,  label: '尾山台北口交差点（目黒通り）' },
+    N_OYA_NK:   { x: 876, y: 176, label: '尾山台駅北通り' },
+    N_HEART:    { x: 984, y: 176, label: 'おでかけひろば はぁと前通り' },
+    N_OYA_ST:   { x: 868, y: 292, label: '尾山台駅スロープ改札・商店街北口' },
+    N_LIB_N:    { x: 764, y: 289, label: '図書館北角（線路沿い通り）' },
+    N_LIB:      { x: 763, y: 362, label: '尾山台図書館スロープ前交差点' },
+    N_LIB_S:    { x: 762, y: 480, label: '尾山台二丁目交差点' },
+    N_SLOPE_TOP:{ x: 680, y: 480, label: '緩勾配うかい坂入口' },
+    N_SLOPE_MID:{ x: 718, y: 575, label: '緩勾配坂道（中間）' },
+    N_TAMA_C:   { x: 752, y: 678, label: '多摩堤通りキャンパス西口' },
+    N_HAPPY:    { x: 859, y: 365, label: 'ハッピーロード尾山台中央' },
+    N_HAPPY_S:  { x: 848, y: 480, label: 'ハッピーロード南端広場' },
+    N_TCU:      { x: 852, y: 686, label: '東京都市大学正門前（多摩堤通り）' }
   };
 
   const GRAPH_EDGES = [
-    { from: 'N_HOSP', to: 'N_GOLF_W', dist: 240, safe: true, note: '段差の少ない病院連絡歩道' },
-    { from: 'N_HOSP', to: 'N_OFFICE', dist: 260, safe: true, note: '目黒通り沿いの幅広歩道' },
-    { from: 'N_OFFICE', to: 'N_TODO_ST', dist: 120, safe: true, note: '総合支所〜等々力駅のフラット広場' },
-    { from: 'N_OFFICE', to: 'N_JIDO', dist: 250, safe: true, note: '目黒通り北側の平坦な歩道' },
-    { from: 'N_TODO_ST', to: 'N_GOLF_W', dist: 110, safe: true, note: '等々力駅南側の歩道（渓谷階段を避けて地上側へ）' },
-    { from: 'N_GOLF_W', to: 'N_KEIKOKU', dist: 110, safe: true, note: '渓谷公園の地上広場アプローチ（段差なし）' },
-    { from: 'N_KEIKOKU', to: 'N_KAN8_W', dist: 120, safe: true, note: '緑陰のある緩やかな公園沿い歩道' },
-    { from: 'N_KAN8_W', to: 'N_PARK1', dist: 95, safe: true, note: '等々力一丁目公園スロープ入口への道' },
-    { from: 'N_TODO_ST', to: 'N_MID_N', dist: 310, safe: true, note: '等々力駅〜尾山台方面を結ぶ台地上の平坦路' },
-    { from: 'N_JIDO', to: 'N_MID_N', dist: 150, safe: true, note: '児童館南側の静かなフラット通り' },
-    { from: 'N_MID_N', to: 'N_MID_C', dist: 100, safe: true, note: '見通しの良い平坦な住宅街歩道' },
-    { from: 'N_GOLF_W', to: 'N_MID_C', dist: 280, safe: true, note: '段差の少ない東西連絡ルート' },
-    { from: 'N_MID_C', to: 'N_HOIKU', dist: 110, safe: true, note: '保育園前の明るい平坦歩道' },
-    { from: 'N_HOIKU', to: 'N_KAN8_C', dist: 115, safe: true, note: '環八交差点（音響信号）へ続く平坦歩道' },
-    { from: 'N_KAN8_W', to: 'N_KAN8_C', dist: 290, safe: true, note: '環八通り沿いの整備された広い歩道' },
-    { from: 'N_MID_C', to: 'N_LIB', dist: 210, safe: true, note: '尾山台図書館スロープ口へ続くフラット歩道' },
-    { from: 'N_MID_N', to: 'N_OYA_ST', dist: 380, safe: true, note: '大井町線沿いの坂がない快適ルート' },
-    { from: 'N_JIDO', to: 'N_OYA_N', dist: 370, safe: true, note: '台地上の平坦な並木道' },
-    { from: 'N_OYA_N', to: 'N_HEART', dist: 180, safe: true, note: 'おでかけひろばへ続く平坦な歩道' },
-    { from: 'N_OYA_N', to: 'N_OYA_ST', dist: 160, safe: true, note: '尾山台駅北側のフラット通り' },
-    { from: 'N_HEART', to: 'N_OYA_ST', dist: 190, safe: true, note: 'ベビーカーで通りやすい駅北東アプローチ' },
-    { from: 'N_OYA_ST', to: 'N_HAPPY_N', dist: 90, safe: true, note: '尾山台駅改札からハッピーロード直結区間' },
-    { from: 'N_LIB', to: 'N_HAPPY_N', dist: 150, safe: true, note: '図書館〜商店街を結ぶ段差なし歩道' },
-    { from: 'N_HAPPY_N', to: 'N_HAPPY', dist: 120, safe: true, note: 'ハッピーロード尾山台のカラー舗装平坦路' },
-    { from: 'N_HAPPY', to: 'N_KAN8_E', dist: 125, safe: true, note: '商店街南側のフラット歩行空間' },
-    { from: 'N_KAN8_C', to: 'N_KAN8_E', dist: 320, safe: true, note: '環八通りの広い歩道' },
-    { from: 'N_KAN8_C', to: 'N_SOUTH_C', dist: 230, safe: true, note: '急坂を避けた比較的緩やかな連絡歩道' },
-    { from: 'N_PARK1', to: 'N_SOUTH_C', dist: 290, safe: true, note: '多摩堤通り沿いの平坦な歩道' },
-    { from: 'N_SOUTH_C', to: 'N_TCU', dist: 280, safe: true, note: '多摩堤通りのフラットなキャンパス前歩道' },
-    { from: 'N_KAN8_E', to: 'N_TCU', dist: 210, safe: false, note: '⚠️ 国分寺崖線の急坂（寮の坂周辺・勾配約9%）' }
+    // 西エリア・目黒通り・玉川総合支所まわり
+    { from: 'N_MEGURO_W', to: 'N_MEGURO_T', dist: 230, safe: true, note: '目黒通りの幅広歩道' },
+    { from: 'N_MEGURO_W', to: 'N_HOSP',     dist: 210, safe: true, note: '病院前の平坦な生活通り' },
+    { from: 'N_HOSP',     to: 'N_WEST_S',   dist: 160, safe: true, note: '見通しの良い住宅街歩道' },
+    { from: 'N_HOSP',     to: 'N_GOLF',     dist: 170, safe: true, note: 'ゴルフ橋西側の連絡歩道' },
+    { from: 'N_WEST_S',   to: 'N_KEIKOKU_S',dist: 90,  safe: true, note: '公園西側の平坦路' },
+    { from: 'N_MEGURO_T', to: 'N_OFFICE',   dist: 75,  safe: true, note: '総合支所・授乳室前のフラット歩道' },
+    { from: 'N_OFFICE',   to: 'N_TODO_ST',  dist: 95,  safe: true, note: '等々力駅前のバリアフリー歩道' },
+    { from: 'N_MEGURO_T', to: 'N_JIDO_N',   dist: 130, safe: true, note: '目黒通り北側歩道' },
+    { from: 'N_JIDO_N',   to: 'N_JIDO',     dist: 80,  safe: true, note: '児童館前の静かな通り' },
+    { from: 'N_OFFICE',   to: 'N_JIDO',     dist: 125, safe: true, note: '支所〜児童館を結ぶ平坦な裏通り' },
+    { from: 'N_JIDO_N',   to: 'N_KAN8_N',   dist: 130, safe: true, note: '等々力三丁目交差点への歩道' },
+    { from: 'N_JIDO',     to: 'N_KAN8_C1',  dist: 135, safe: true, note: '環八北横断口へのフラット歩道' },
+    { from: 'N_KAN8_N',   to: 'N_KAN8_C1',  dist: 75,  safe: true, note: '環八通りの整備された広い歩道' },
+
+    // 等々力駅南・渓谷地上ルート・一丁目公園
+    { from: 'N_TODO_ST',  to: 'N_GOLF',     dist: 85,  safe: true, note: '等々力通り歩道（渓谷階段を降りずに橋の上へ）' },
+    { from: 'N_GOLF',     to: 'N_KEIKOKU',  dist: 110, safe: true, note: '渓谷公園の西側地上フラット園路' },
+    { from: 'N_KEIKOKU',  to: 'N_KEIKOKU_S',dist: 100, safe: true, note: '木陰ベンチのある公園西通り' },
+    { from: 'N_KEIKOKU_S',to: 'N_TODO_S',   dist: 220, safe: true, note: '崖線上の平坦な東西通り' },
+    { from: 'N_GOLF',     to: 'N_TODO_C',   dist: 145, safe: true, note: 'ゴルフ橋東側の緩やかな連絡道' },
+    { from: 'N_TODO_ST',  to: 'N_RAIL_T',   dist: 160, safe: true, note: '大井町線沿いの平坦で歩きやすい道' },
+    { from: 'N_TODO_C',   to: 'N_TODO_S',   dist: 135, safe: true, note: '等々力二丁目の静かな住宅街通り' },
+    { from: 'N_TODO_S',   to: 'N_PARK1',    dist: 90,  safe: true, note: '一丁目公園スロープ口へ続く道' },
+    { from: 'N_PARK1',    to: 'N_TAMA_W',   dist: 105, safe: true, note: '公園南側から多摩堤通りへの連絡道' },
+
+    // 保育園・環八横断（等々力 ⇔ 尾山台）
+    { from: 'N_RAIL_T',   to: 'N_HOIKU_N',  dist: 90,  safe: true, note: '住宅街の平坦な南北通り' },
+    { from: 'N_TODO_C',   to: 'N_HOIKU_N',  dist: 90,  safe: true, note: '見通しの良い東西生活道路' },
+    { from: 'N_HOIKU_N',  to: 'N_HOIKU',    dist: 65,  safe: true, note: '等々力保育園前の平坦歩道' },
+    { from: 'N_HOIKU',    to: 'N_HOIKU_S',  dist: 75,  safe: true, note: '保育園南側のフラット通り' },
+    { from: 'N_TODO_S',   to: 'N_HOIKU_S',  dist: 85,  safe: true, note: '段差の少ない東西通り' },
+    { from: 'N_RAIL_T',   to: 'N_KAN8_RAIL',dist: 105, safe: true, note: '線路南沿いの平坦ルート' },
+    { from: 'N_HOIKU_N',  to: 'N_KAN8_MID', dist: 110, safe: true, note: '環八中央横断歩道への道' },
+    { from: 'N_HOIKU_S',  to: 'N_KAN8_S',   dist: 115, safe: true, note: '環八南信号交差点への平坦道' },
+    { from: 'N_KAN8_RAIL',to: 'N_KAN8_MID', dist: 90,  safe: true, note: '環八通りの広いフラット歩道' },
+    { from: 'N_KAN8_MID', to: 'N_KAN8_S',   dist: 130, safe: true, note: '環八通りの広いフラット歩道' },
+
+    // 尾山台駅・図書館・おでかけひろば・ハッピーロード
+    { from: 'N_KAN8_C1',  to: 'N_OYA3_W',   dist: 230, safe: true, note: '尾山台三丁目の平坦な住宅街通り' },
+    { from: 'N_OYA3_W',   to: 'N_OYA_NK',   dist: 125, safe: true, note: '尾山台駅北通りへの平坦路' },
+    { from: 'N_OYA_N',    to: 'N_OYA_NK',   dist: 90,  safe: true, note: '尾山台北口通りのカラー舗装路' },
+    { from: 'N_OYA_NK',   to: 'N_HEART',    dist: 120, safe: true, note: 'おでかけひろば はぁと前の平坦通り' },
+    { from: 'N_OYA_NK',   to: 'N_OYA_ST',   dist: 130, safe: true, note: '尾山台駅踏切・スロープ改札前' },
+    { from: 'N_KAN8_RAIL',to: 'N_LIB_N',    dist: 230, safe: true, note: '大井町線南沿いの坂がない快適ルート' },
+    { from: 'N_LIB_N',    to: 'N_OYA_ST',   dist: 115, safe: true, note: '尾山台駅西側のフラット歩道' },
+    { from: 'N_LIB_N',    to: 'N_LIB',      dist: 85,  safe: true, note: '尾山台図書館前の平坦通り' },
+    { from: 'N_KAN8_MID', to: 'N_LIB',      dist: 225, safe: true, note: '環八から図書館スロープ口へ直進する平坦路' },
+    { from: 'N_LIB',      to: 'N_HAPPY',    dist: 110, safe: true, note: '図書館〜ハッピーロード連絡道' },
+    { from: 'N_OYA_ST',   to: 'N_HAPPY',    dist: 85,  safe: true, note: 'ハッピーロード尾山台（平坦石畳・夕方歩行者天国）' },
+    { from: 'N_HAPPY',    to: 'N_HAPPY_S',  dist: 130, safe: true, note: 'ハッピーロード尾山台南区間（ベンチ・商店多数）' },
+    { from: 'N_LIB',      to: 'N_LIB_S',    dist: 130, safe: true, note: '尾山台二丁目の落ち着いた平坦路' },
+    { from: 'N_LIB_S',    to: 'N_HAPPY_S',  dist: 95,  safe: true, note: 'ハッピーロード南端へのフラット通り' },
+    { from: 'N_KAN8_S',   to: 'N_SLOPE_TOP',dist: 125, safe: true, note: '環八南信号から東へ進む平坦歩道' },
+    { from: 'N_SLOPE_TOP',to: 'N_LIB_S',    dist: 90,  safe: true, note: '尾山台二丁目の東西フラット通り' },
+
+    // 崖線下り〜多摩堤通り・東京都市大学（急坂回避うかいルート vs 寮の坂直進急坂）
+    { from: 'N_SLOPE_TOP',to: 'N_SLOPE_MID',dist: 120, safe: true, note: '急坂を避けた西側の比較的緩やかな坂道' },
+    { from: 'N_SLOPE_MID',to: 'N_TAMA_C',   dist: 125, safe: true, note: '多摩堤通りへ下る緩勾配アプローチ' },
+    { from: 'N_TAMA_W',   to: 'N_TAMA_C',   dist: 380, safe: true, note: '多摩堤通り沿いの平坦な歩道' },
+    { from: 'N_TAMA_C',   to: 'N_TCU',      dist: 110, safe: true, note: '多摩堤通りのキャンパス前フラット歩道' },
+    { from: 'N_HAPPY_S',  to: 'N_TCU',      dist: 220, safe: false, note: '⚠️ 国分寺崖線の急坂（寮の坂・勾配約9%）' }
   ];
 
   // アプリ状態
@@ -418,8 +478,8 @@
   // マルチタッチ対応 カメラ＆ジェスチャーエンジン
   // =========================================================
   const cam = {
-    cx: 600,
-    cy: 365,
+    cx: 590,
+    cy: 380,
     zoom: 1.0,
     minZoom: 0.72,
     maxZoom: 4.5,
@@ -440,13 +500,11 @@
     const aspect = cw / Math.max(1, ch);
 
     let baseW, baseH;
-    if (aspect >= 1200 / 720) {
-      // 横長画面（PC・タブレット横）
-      baseH = 740;
+    if (aspect >= 1200 / 760) {
+      baseH = 775;
       baseW = baseH * aspect;
     } else {
-      // 縦長スマホ画面：等々力駅〜尾山台駅の両方が見渡せて、ピンチ拡大もしやすい初期スケール
-      baseW = cw < 560 ? 1050 : 1200;
+      baseW = cw < 560 ? 1060 : 1200;
       baseH = baseW / aspect;
     }
     return { vw: baseW / zoom, vh: baseH / zoom };
@@ -1361,11 +1419,11 @@
           b.classList.toggle('active', b.getAttribute('data-area') === area);
         });
         if (area === 'todoroki') {
-          animateCameraTo(330, 340, 1.4, 280);
+          animateCameraTo(335, 360, 1.45, 280);
         } else if (area === 'oyamadai') {
-          animateCameraTo(860, 340, 1.4, 280);
+          animateCameraTo(855, 365, 1.45, 280);
         } else {
-          animateCameraTo(600, 365, 1.0, 280);
+          animateCameraTo(590, 380, 1.0, 280);
         }
       });
     });
@@ -1396,7 +1454,7 @@
     document.getElementById('btn-zoom-reset').addEventListener('click', () => {
       state.area = 'all';
       document.querySelectorAll('.area-jump-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-area') === 'all'));
-      animateCameraTo(600, 365, 1.0, 260);
+      animateCameraTo(590, 380, 1.0, 260);
     });
 
     // ボトムシート閉じるボタン
