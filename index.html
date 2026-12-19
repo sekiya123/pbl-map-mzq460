@@ -8,11 +8,11 @@
   <title>みんなにやさしい街マップ｜等々力駅・尾山台駅周辺エリア</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="map-fullscreen-active">
-  <!-- あたたかみのあるトップバー -->
+<body class="">
+  <!-- あたたかみのあるトップバー（PC用グローバルナビ付き） -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <div class="brand" id="brand-home-trigger" role="button" tabindex="0" title="ホーム画面へ戻る">
         <div class="brand-mark" aria-hidden="true">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
@@ -20,22 +20,314 @@
           </svg>
         </div>
         <div class="brand-title-col">
-          <span class="brand-kicker">等々力駅 〜 尾山台駅 おでかけガイド</span>
+          <span class="brand-kicker">等々力駅 〜 尾山台駅 おでかけポータル</span>
           <h1 class="brand-title">みんなにやさしい街マップ</h1>
         </div>
       </div>
 
-      <button type="button" class="btn-ghost" id="btn-font-size" aria-pressed="false" title="文字をさらに大きくする">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
-        <span>さらに大きく</span>
-      </button>
+      <div class="topbar-right">
+        <nav class="desktop-topnav" aria-label="PC用メインメニュー">
+          <button type="button" class="topnav-link active" data-view="home">ホーム・ガイド</button>
+          <button type="button" class="topnav-link" data-view="map">街マップ</button>
+          <button type="button" class="topnav-link" data-view="list">スポット一覧</button>
+          <button type="button" class="topnav-link" data-view="route">安心ルート検索</button>
+        </nav>
+
+        <button type="button" class="btn-ghost" id="btn-font-size" aria-pressed="false" title="文字をさらに大きくする">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <span>さらに大きく</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- =========================================================
+       タブ0：公式ポータル ホーム＆ガイド画面（トップページ）
+       ========================================================= -->
+  <section id="view-home" class="view-panel active" aria-label="ホーム・プロジェクトガイド">
+    <div class="portal-wrap">
+      <!-- ヒーローエリア -->
+      <div class="portal-hero">
+        <div class="hero-deco-circle"></div>
+        <div class="hero-layout">
+          <div>
+            <span class="hero-eyebrow">🌿 世田谷区 等々力・尾山台エリア 地域街づくり提案</span>
+            <h2 class="hero-headline">
+              だれもが、自分の歩幅で<br>
+              <span class="hero-headline-accent">安心して出かけられる街へ。</span>
+            </h2>
+            <p class="hero-lead">
+              ベビーカーを押す日も、ベンチで休みながら歩きたい日も、段差のないフラットな道を選びたい日も。<br>
+              地域施設の「紙のマップ」と連動し、必要な設備や<strong>坂道・階段を避ける安心ルート</strong>がひと目でわかるデジタル街マップです。
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-hero-primary" id="hero-open-map">
+                🗺️ 街マップをひらいて探す
+              </button>
+              <button type="button" class="btn-hero-secondary" id="hero-open-route">
+                🧭 坂道・段差回避ルート検索
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual-card">
+            <div style="display:flex;align-items:center;gap:0.65rem;padding-bottom:0.75rem;border-bottom:1px solid #e2e8f0;">
+              <div style="width:44px;height:44px;border-radius:12px;background:#e6f7f5;display:grid;place-items:center;font-size:1.4rem;flex-shrink:0;">🌈</div>
+              <div>
+                <strong style="display:block;font-size:0.94rem;color:#0f172a;">紙マップ × Web デジタルガイド</strong>
+                <span style="font-size:0.78rem;color:var(--text-muted);">アプリ登録不要・QRからすぐ利用可能</span>
+              </div>
+            </div>
+            <p style="margin:0.75rem 0 0;font-size:0.83rem;color:var(--text-secondary);line-height:1.65;">
+              東急大井町線「等々力駅」〜「尾山台駅」周辺の公共施設・公園・子育てひろば・病院と、国分寺崖線特有の坂道・スロープ情報を収録しています。
+            </p>
+            <div class="hero-stats-row">
+              <div class="hero-stat-box">
+                <span class="hero-stat-num">12</span>
+                <span class="hero-stat-label">地域スポット</span>
+              </div>
+              <div class="hero-stat-box">
+                <span class="hero-stat-num">9</span>
+                <span class="hero-stat-label">坂・段差・スロープ</span>
+              </div>
+              <div class="hero-stat-box">
+                <span class="hero-stat-num">3</span>
+                <span class="hero-stat-label">安心モデルコース</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- セクション1：おでかけスタイルから探す -->
+      <div class="portal-section">
+        <div class="portal-sec-header">
+          <span class="portal-sec-kicker">CHOOSE YOUR STYLE</span>
+          <h3 class="portal-sec-title">今日のおでかけスタイルからマップを開く</h3>
+          <p class="portal-sec-desc">タップすると、それぞれの目的に合わせたスポットと道がハイライトされた状態で街マップが開きます。</p>
+        </div>
+
+        <div class="style-entry-grid">
+          <button type="button" class="style-entry-card style-card-kids" data-home-mode="parenting">
+            <div>
+              <div class="style-entry-icon" style="background:#fce7f3;">👶</div>
+              <h4 class="style-entry-title">お子さまと一緒におでかけ</h4>
+              <p class="style-entry-text">個室授乳室・おむつ交換台・調乳器のある施設や親子の居場所、ベビーカーで押しやすい平坦な商店街ルートを案内します。</p>
+            </div>
+            <span class="style-entry-cta" style="color:var(--style-kids);">このスタイルでマップを開く ➔</span>
+          </button>
+
+          <button type="button" class="style-entry-card style-card-rest" data-home-mode="senior">
+            <div>
+              <div class="style-entry-icon" style="background:#dcfce7;">🪑</div>
+              <h4 class="style-entry-title">ゆっくり散歩・途中でひと休み</h4>
+              <p class="style-entry-text">木陰のベンチやトイレがある公園・図書館の休憩スペース・病院と、急な上り下りを避けた穏やかな道を中心に表示します。</p>
+            </div>
+            <span class="style-entry-cta" style="color:var(--style-rest);">このスタイルでマップを開く ➔</span>
+          </button>
+
+          <button type="button" class="style-entry-card style-card-flat" data-home-mode="disability">
+            <div>
+              <div class="style-entry-icon" style="background:#e0f2fe;">♿</div>
+              <h4 class="style-entry-title">段差なし・スロープで快適移動</h4>
+              <p class="style-entry-text">駅のスロープ改札・エレベーター完備施設・車いす対応（だれでも）トイレと、渓谷の階段や急坂の注意箇所をわかりやすく表示します。</p>
+            </div>
+            <span class="style-entry-cta" style="color:var(--style-flat);">このスタイルでマップを開く ➔</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- セクション2：おすすめ安心お散歩モデルコース -->
+      <div class="portal-section">
+        <div class="portal-sec-header">
+          <span class="portal-sec-kicker">RECOMMENDED COURSES</span>
+          <h3 class="portal-sec-title">目的別 おすすめ安心おでかけモデルコース</h3>
+          <p class="portal-sec-desc">急な坂道や階段を通らずに等々力・尾山台の魅力を楽しめる3つの推奨コースです。ボタンを押すとマップ上にコース全体を描画します。</p>
+        </div>
+
+        <div class="courses-grid">
+          <!-- コース1 -->
+          <div class="course-card">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;margin-bottom:0.45rem;">
+                <span class="badge-tag tag-parent">👶 親子・ベビーカー向け</span>
+                <span style="font-size:0.76rem;font-weight:800;color:var(--text-muted);">ゆっくり約18分</span>
+              </div>
+              <h4 style="margin:0 0 0.35rem;font-size:1.02rem;font-weight:900;">ハッピーロード＆絵本ひろばコース</h4>
+              <div class="course-flow">
+                <span>尾山台駅</span><span class="course-arrow">▸</span>
+                <span>はぁと</span><span class="course-arrow">▸</span>
+                <span>尾山台図書館</span><span class="course-arrow">▸</span>
+                <span>商店街</span>
+              </div>
+              <p style="margin:0;font-size:0.83rem;color:var(--text-secondary);">
+                授乳・おむつ替えができる2拠点を巡りながら、段差の少ない石畳風カラー舗装の商店街をのんびり歩ける平坦コースです。
+              </p>
+            </div>
+            <button type="button" class="btn-solid" style="width:100%;" data-course-id="kids-course">
+              🗺️ このコースをマップで見る
+            </button>
+          </div>
+
+          <!-- コース2 -->
+          <div class="course-card">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;margin-bottom:0.45rem;">
+                <span class="badge-tag tag-park">🪑 緑とベンチ休憩向け</span>
+                <span style="font-size:0.76rem;font-weight:800;color:var(--text-muted);">ゆっくり約20分</span>
+              </div>
+              <h4 style="margin:0 0 0.35rem;font-size:1.02rem;font-weight:900;">渓谷の緑陰＆公園ベンチ散策コース</h4>
+              <div class="course-flow">
+                <span>等々力駅</span><span class="course-arrow">▸</span>
+                <span>総合支所</span><span class="course-arrow">▸</span>
+                <span>渓谷地上広場</span><span class="course-arrow">▸</span>
+                <span>一丁目公園</span>
+              </div>
+              <p style="margin:0;font-size:0.83rem;color:var(--text-secondary);">
+                ゴルフ橋脇の急な階段を降りずに地上側のフラット園路から渓谷の緑を楽しみ、木陰のベンチと多目的トイレのある公園を巡ります。
+              </p>
+            </div>
+            <button type="button" class="btn-solid" style="width:100%;" data-course-id="green-course">
+              🗺️ このコースをマップで見る
+            </button>
+          </div>
+
+          <!-- コース3 -->
+          <div class="course-card">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;margin-bottom:0.45rem;">
+                <span class="badge-tag tag-ramp">♿ 完全フラット連絡</span>
+                <span style="font-size:0.76rem;font-weight:800;color:var(--text-muted);">ゆっくり約22分</span>
+              </div>
+              <h4 style="margin:0 0 0.35rem;font-size:1.02rem;font-weight:900;">尾山台〜等々力 台地上フラットコース</h4>
+              <div class="course-flow">
+                <span>尾山台駅</span><span class="course-arrow">▸</span>
+                <span>尾山台図書館</span><span class="course-arrow">▸</span>
+                <span>線路沿い平坦道</span><span class="course-arrow">▸</span>
+                <span>玉川総合支所</span>
+              </div>
+              <p style="margin:0;font-size:0.83rem;color:var(--text-secondary);">
+                南側の国分寺崖線の坂道を完全に避け、スロープ改札・エレベーター・だれでもトイレが揃う主要公共施設どうしを平坦に結びます。
+              </p>
+            </div>
+            <button type="button" class="btn-solid" style="width:100%;" data-course-id="flat-course">
+              🗺️ このコースをマップで見る
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- セクション3：街づくりの背景と3つのコンセプト -->
+      <div class="portal-section">
+        <div class="portal-sec-header">
+          <span class="portal-sec-kicker">OUR CONCEPT</span>
+          <h3 class="portal-sec-title">「みんなにやさしい街マップ」3つの特徴</h3>
+          <p class="portal-sec-desc">少子高齢化が進むなか、子どもから大人まで誰もが外出を楽しめる地域を目指して設計しました。</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-num">POINT 01</span>
+            <h4 class="pillar-title">人それぞれの「必要な情報」がすぐ見つかる</h4>
+            <p class="pillar-desc">
+              授乳室・おむつ交換台、途中で一休みできる木陰のベンチ、車いす対応トイレやエレベーターなど、一般的な地図では分かりにくい安心設備をひと目で探せるようにまとめました。
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-num">POINT 02</span>
+            <h4 class="pillar-title">坂道・段差・スロープを「見える化」</h4>
+            <p class="pillar-desc">
+              等々力〜尾山台エリア南側に連なる「国分寺崖線」の急坂や渓谷の階段を事前にマップ上で可視化。移動するときの不安を減らし、迂回できる平坦ルートを提案します。
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-num">POINT 03</span>
+            <h4 class="pillar-title">紙マップとスマートフォンのハイブリッド</h4>
+            <p class="pillar-desc">
+              図書館や支所・病院などに置く親しみやすい「紙のマップ」と、QRコードをかざすだけでインストール不要で開ける「Webマップ」を組み合わせ、誰ひとり取り残さない仕組みをつくります。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- セクション4：使い方ガイド ＆ よくある質問 -->
+      <div class="portal-section">
+        <div class="portal-sec-header">
+          <span class="portal-sec-kicker">USER GUIDE &amp; FAQ</span>
+          <h3 class="portal-sec-title">かんたん使い方ガイド ＆ よくあるご質問</h3>
+        </div>
+
+        <div class="howto-steps-grid">
+          <div class="howto-box">
+            <span class="howto-step-badge">1</span>
+            <div>
+              <strong style="display:block;font-size:0.94rem;margin-bottom:0.2rem;">スタイルを選ぶ</strong>
+              <span style="font-size:0.82rem;color:var(--text-secondary);">その日の移動スタイル（お子さま連れ・ゆっくり休憩・段差なし）をタップします。</span>
+            </div>
+          </div>
+          <div class="howto-box">
+            <span class="howto-step-badge">2</span>
+            <div>
+              <strong style="display:block;font-size:0.94rem;margin-bottom:0.2rem;">指で拡大・ピンをタップ</strong>
+              <span style="font-size:0.82rem;color:var(--text-secondary);">2本指ピンチで地図を拡大し、気になるイラストをタップすると設備詳細が開きます。</span>
+            </div>
+          </div>
+          <div class="howto-box">
+            <span class="howto-step-badge">3</span>
+            <div>
+              <strong style="display:block;font-size:0.94rem;margin-bottom:0.2rem;">安心ルートで移動</strong>
+              <span style="font-size:0.82rem;color:var(--text-secondary);">出発地と目的地を選ぶと、急な坂や階段を自動で避けた平坦な道順を確認できます。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Q. 専用アプリのインストールや会員登録は必要ですか？</span>
+              <span class="faq-chevron">▼</span>
+            </summary>
+            <div class="faq-answer">
+              一切不要です。地域の施設やポスターにある紙マップのQRコードをスマートフォンのカメラで読み取るだけで、お使いのブラウザ（Safari・Chrome等）ですぐにご利用いただけます。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Q. なぜ等々力・尾山台エリアでは「坂道・階段」の案内が重要なのですか？</span>
+              <span class="faq-chevron">▼</span>
+            </summary>
+            <div class="faq-answer">
+              東急大井町線（等々力駅〜尾山台駅）周辺は平坦な台地ですが、南側の多摩堤通り・多摩川方面へ向かう境界に「国分寺崖線（こくぶんじがいせん）」と呼ばれる高低差のある急な坂道（寮の坂など）や等々力渓谷の階段が存在します。事前に坂の位置を知り、緩やかな道を選ぶことでベビーカーや車いすでも安心して移動できます。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Q. 文字が小さくて読みづらいときはどうすればいいですか？</span>
+              <span class="faq-chevron">▼</span>
+            </summary>
+            <div class="faq-answer">
+              画面右上の「さらに大きく」ボタンを押すと、サイト全体の文字サイズをワンタップで拡大できます。また「街マップ」画面では2本指でピンチアウト（広げる操作）すると地図を最大4.5倍まで拡大できます。
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- ポータルフッター -->
+      <footer class="app-footer">
+        <strong>みんなにやさしい街マップ（等々力駅・尾山台駅周辺デジタルポータル）｜大学PBL授業プロトタイプ</strong><br>
+        本Webサイトは、誰もが快適に住み続けられる街づくりをテーマにした大学PBL授業の提案用プロトタイプ（試作版）です。掲載されている施設情報や推奨ルートは提案モデルを含みますので、実際にお出かけの際は現地の案内標識や各施設の最新公式情報をご確認ください。
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
        タブ1：フルスクリーン自由操作マップ（Googleマップ風ジェスチャー対応）
        ========================================================= -->
-  <section id="view-map" class="view-panel active" aria-label="フルスクリーン街マップ">
+  <section id="view-map" class="view-panel" aria-label="フルスクリーン街マップ">
     <div class="fullscreen-map-view">
       <!-- 上部フローティング操作ピル（属性ではなく「今日の移動スタイル・目的」で選べる表現） -->
       <div class="map-floating-top">
@@ -530,19 +822,23 @@
     </div>
   </section>
 
-  <!-- 下部3タブナビゲーション -->
+  <!-- 下部4タブナビゲーション -->
   <nav class="bottom-dock" aria-label="メインナビゲーション">
     <div class="bottom-dock-inner" role="tablist">
-      <button type="button" class="dock-btn active" data-view="map" role="tab" aria-selected="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      <button type="button" class="dock-btn active" data-view="home" role="tab" aria-selected="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>ホーム</span>
+      </button>
+      <button type="button" class="dock-btn" data-view="map" role="tab" aria-selected="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
         <span>街マップ</span>
       </button>
       <button type="button" class="dock-btn" data-view="list" role="tab" aria-selected="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        <span>スポット一覧</span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>スポット</span>
       </button>
       <button type="button" class="dock-btn" data-view="route" role="tab" aria-selected="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
         <span>安心ルート</span>
       </button>
     </div>

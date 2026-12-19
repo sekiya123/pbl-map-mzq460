@@ -456,9 +456,28 @@
     { from: 'N_HAPPY_S',  to: 'N_TCU',      dist: 220, safe: false, note: '⚠️ 国分寺崖線の急坂（寮の坂・勾配約9%）' }
   ];
 
+  // おすすめモデルコース定義（複数スポットを順番に結ぶ周遊安心ルート）
+  const MODEL_COURSES = {
+    'kids-course': {
+      title: '👶 ハッピーロード＆絵本ひろばコース（ゆっくり約18分）',
+      persona: 'parenting',
+      stops: ['oyamadai-st', 'odekake-heart', 'library', 'happy-road']
+    },
+    'green-course': {
+      title: '🪑 渓谷の緑陰＆公園ベンチ散策コース（ゆっくり約20分）',
+      persona: 'senior',
+      stops: ['todoroki-st', 'tamagawa-office', 'keikoku-park', 'park-1chome']
+    },
+    'flat-course': {
+      title: '♿ 尾山台〜等々力 台地上フラットコース（ゆっくり約22分）',
+      persona: 'disability',
+      stops: ['oyamadai-st', 'library', 'tamagawa-office']
+    }
+  };
+
   // アプリ状態
   const state = {
-    activeView: 'map', // 'map' | 'list' | 'route'
+    activeView: 'home', // 'home' | 'map' | 'list' | 'route'
     area: 'all',
     persona: 'all',
     selectedType: null, // 'spot' | 'road' | null
@@ -471,7 +490,8 @@
     },
     routeFrom: 'oyamadai-st',
     routeTo: 'tamagawa-office',
-    showRouteOnMap: false
+    showRouteOnMap: false,
+    activeCourseId: null
   };
 
   // =========================================================
@@ -792,11 +812,15 @@
     if (spotParam && SPOTS.some((s) => s.id === spotParam)) {
       state.selectedType = 'spot';
       state.selectedId = spotParam;
+      state.initialView = 'map';
     }
 
     const viewParam = params.get('view');
-    if (viewParam === 'route' || viewParam === 'list' || viewParam === 'map') {
+    if (viewParam === 'home' || viewParam === 'route' || viewParam === 'list' || viewParam === 'map') {
       state.initialView = viewParam;
+    } else if (mode && mode !== 'all') {
+      // スタイル別QRコードからアクセスした時は直接フィルター済み街マップを表示
+      state.initialView = 'map';
     }
   }
 
@@ -924,13 +948,33 @@
       });
     }
 
-    // 2) アクティブ安心ルートハイライト
+    // 2) アクティブ安心ルートまたはモデルコースのハイライト描画
     routeG.innerHTML = '';
     const banner = document.getElementById('map-route-banner');
     if (state.showRouteOnMap) {
-      const route = findSafeRoute(state.routeFrom, state.routeTo);
-      if (route && route.points.length > 1) {
-        const pts = route.points.map((p) => p.join(',')).join(' ');
+      let polyPoints = [];
+      let bannerText = '';
+
+      if (state.activeCourseId && MODEL_COURSES[state.activeCourseId]) {
+        const course = MODEL_COURSES[state.activeCourseId];
+        for (let i = 0; i < course.stops.length - 1; i++) {
+          const leg = findSafeRoute(course.stops[i], course.stops[i + 1]);
+          if (leg && leg.points.length > 0) {
+            if (polyPoints.length > 0) polyPoints.push(...leg.points.slice(1));
+            else polyPoints.push(...leg.points);
+          }
+        }
+        bannerText = course.title;
+      } else {
+        const route = findSafeRoute(state.routeFrom, state.routeTo);
+        if (route && route.points.length > 1) {
+          polyPoints = route.points;
+          bannerText = `🧭 ${route.fromSpot.tinyName} ➔ ${route.toSpot.tinyName}（約${route.distance}m / ゆっくり約${route.minGentle}分）`;
+        }
+      }
+
+      if (polyPoints.length > 1) {
+        const pts = polyPoints.map((p) => p.join(',')).join(' ');
         const glow = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
         glow.setAttribute('points', pts);
         glow.setAttribute('fill', 'none');
@@ -952,8 +996,7 @@
         routeG.appendChild(glow);
         routeG.appendChild(line);
 
-        document.getElementById('map-route-banner-text').textContent =
-          `🧭 ${route.fromSpot.tinyName} ➔ ${route.toSpot.tinyName}（約${route.distance}m / ゆっくり約${route.minGentle}分）`;
+        document.getElementById('map-route-banner-text').textContent = bannerText;
         banner.classList.add('visible');
       }
     } else if (banner) {
@@ -1213,23 +1256,50 @@
 
   // ルートをマップ上に描画して経路全体が見える位置へスムーズにカメラ移動
   function showRouteDirectlyOnMap() {
+    state.activeCourseId = null;
     state.showRouteOnMap = true;
     closeBottomSheet();
     switchView('map');
     const route = findSafeRoute(state.routeFrom, state.routeTo);
     if (route && route.points.length > 1) {
-      const xs = route.points.map((p) => p[0]);
-      const ys = route.points.map((p) => p[1]);
-      const minX = Math.min(...xs), maxX = Math.max(...xs);
-      const minY = Math.min(...ys), maxY = Math.max(...ys);
-      const cx = (minX + maxX) / 2;
-      const cy = (minY + maxY) / 2;
-      const spanW = Math.max(380, (maxX - minX) * 1.45);
-      const baseSize = getViewSize(1.0);
-      const fitZoom = clamp(baseSize.vw / spanW, 0.85, 2.0);
-      animateCameraTo(cx, cy, fitZoom, 340);
+      framePointsOnCamera(route.points);
     }
     renderMapSVG();
+  }
+
+  // モデルコースをマップ上に描画してコース全体を見渡せる位置へ移動
+  function showModelCourseOnMap(courseId) {
+    const course = MODEL_COURSES[courseId];
+    if (!course) return;
+    state.activeCourseId = courseId;
+    state.showRouteOnMap = true;
+    state.persona = course.persona;
+    syncPersonaChips();
+    closeBottomSheet();
+    switchView('map');
+
+    const allPts = [];
+    for (let i = 0; i < course.stops.length - 1; i++) {
+      const leg = findSafeRoute(course.stops[i], course.stops[i + 1]);
+      if (leg && leg.points.length > 0) allPts.push(...leg.points);
+    }
+    if (allPts.length > 1) {
+      framePointsOnCamera(allPts);
+    }
+    renderMapSVG();
+  }
+
+  function framePointsOnCamera(points) {
+    const xs = points.map((p) => p[0]);
+    const ys = points.map((p) => p[1]);
+    const minX = Math.min(...xs), maxX = Math.max(...xs);
+    const minY = Math.min(...ys), maxY = Math.max(...ys);
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    const spanW = Math.max(360, (maxX - minX) * 1.48);
+    const baseSize = getViewSize(1.0);
+    const fitZoom = clamp(baseSize.vw / spanW, 0.85, 2.0);
+    animateCameraTo(cx, cy, fitZoom, 340);
   }
 
   // タブ2：施設一覧カード描画
@@ -1374,7 +1444,7 @@
     }
   }
 
-  // タブ切り替え
+  // タブ切り替え（ホーム / 街マップ / スポット一覧 / 安心ルート）
   function switchView(viewName) {
     state.activeView = viewName;
     document.body.classList.toggle('map-fullscreen-active', viewName === 'map');
@@ -1382,19 +1452,26 @@
     document.querySelectorAll('.view-panel').forEach((el) => {
       el.classList.toggle('active', el.id === `view-${viewName}`);
     });
-    document.querySelectorAll('.dock-btn').forEach((btn) => {
+    document.querySelectorAll('.dock-btn, .topnav-link').forEach((btn) => {
       const active = btn.getAttribute('data-view') === viewName;
       btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (btn.hasAttribute('role')) {
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      }
     });
 
     if (viewName === 'map') {
-      applyCamera();
-      renderMapSVG();
+      requestAnimationFrame(() => {
+        applyCamera();
+        renderMapSVG();
+      });
     } else if (viewName === 'list') {
       renderSpotListTab();
+      window.scrollTo({ top: 0 });
     } else if (viewName === 'route') {
       renderRouteTab();
+      window.scrollTo({ top: 0 });
+    } else if (viewName === 'home') {
       window.scrollTo({ top: 0 });
     }
   }
@@ -1441,7 +1518,41 @@
     // ルート表示解除ボタン
     document.getElementById('btn-clear-map-route').addEventListener('click', () => {
       state.showRouteOnMap = false;
+      state.activeCourseId = null;
       renderMapSVG();
+    });
+
+    // ホーム画面のブランドロゴ・ヒーローCTA・スタイル別カード・モデルコース連動
+    const brandHome = document.getElementById('brand-home-trigger');
+    if (brandHome) {
+      brandHome.addEventListener('click', () => switchView('home'));
+      brandHome.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          switchView('home');
+        }
+      });
+    }
+
+    const heroMapBtn = document.getElementById('hero-open-map');
+    if (heroMapBtn) heroMapBtn.addEventListener('click', () => switchView('map'));
+
+    const heroRouteBtn = document.getElementById('hero-open-route');
+    if (heroRouteBtn) heroRouteBtn.addEventListener('click', () => switchView('route'));
+
+    document.querySelectorAll('[data-home-mode]').forEach((card) => {
+      card.addEventListener('click', () => {
+        state.persona = card.getAttribute('data-home-mode');
+        syncPersonaChips();
+        renderSpotListTab();
+        switchView('map');
+      });
+    });
+
+    document.querySelectorAll('[data-course-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        showModelCourseOnMap(btn.getAttribute('data-course-id'));
+      });
     });
 
     // 補助ズームボタン
@@ -1467,8 +1578,8 @@
       fontBtn.setAttribute('aria-pressed', large ? 'true' : 'false');
     });
 
-    // 下部3タブ切り替え
-    document.querySelectorAll('.dock-btn').forEach((btn) => {
+    // 下部4タブ＆PC上部メニュー切り替え
+    document.querySelectorAll('.dock-btn, .topnav-link').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
     });
 
@@ -1520,11 +1631,11 @@
     renderSpotListTab();
     renderRouteTab();
 
-    if (state.selectedId && state.selectedType === 'spot') {
-      openEntitySheet('spot', state.selectedId, true);
-    }
-    if (state.initialView && state.initialView !== 'map') {
+    if (state.initialView && state.initialView !== 'home') {
       switchView(state.initialView);
+      if (state.selectedId && state.selectedType === 'spot') {
+        setTimeout(() => openEntitySheet('spot', state.selectedId, true), 50);
+      }
     }
   });
 })();
